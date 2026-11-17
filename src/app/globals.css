@@ -1,0 +1,479 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-fraunces);
+  --font-serif: var(--font-fraunces);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@theme {
+  /* ---- Rich paint palette (vintage oil landscape) ---- */
+  /* Canvas & grounds */
+  --color-canvas: #101b0e; /* deep green-black ground */
+  --color-canvas-deep: #0a1209; /* darker vignette */
+  --color-panel: #1a2a14; /* painted panel base */
+  --color-panel-warm: #24150d; /* warm umber panel */
+
+  /* Greens */
+  --color-pine: #2e4a1e; /* dark forest green */
+  --color-fern: #5a6e2e; /* mid olive */
+  --color-moss: #8a9a3a; /* sunlit yellow-green */
+
+  /* Lights */
+  --color-cream: #f5e6c8; /* warm cream — primary highlight */
+  --color-haze: #e8d9a8; /* golden haze */
+  --color-daisy: #f5f2e8; /* daisy white */
+  --color-ink: #e9dfc3; /* body text cream */
+  --color-ink-dim: #b0a88b; /* muted text */
+
+  /* Accents from the painting */
+  --color-lavender: #b8a8d0; /* distant mountain */
+  --color-aqua: #7ac4ce; /* pool turquoise */
+  --color-teal: #3e8898; /* deep pool */
+  --color-rust: #c4523f; /* red-brown rock */
+  --color-sienna: #a85e42; /* warm rust highlight */
+  --color-bark: #4a3428; /* umber */
+  --color-rose: #d8a0c0; /* rhododendron pink */
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #101b0e;
+  --foreground: #e9dfc3;
+  --card: #1a2a14;
+  --card-foreground: #e9dfc3;
+  --popover: #141f10;
+  --popover-foreground: #e9dfc3;
+  --primary: #f5e6c8;
+  --primary-foreground: #101b0e;
+  --secondary: #223318;
+  --secondary-foreground: #e9dfc3;
+  --muted: #1e2c16;
+  --muted-foreground: #b0a88b;
+  --accent: #26391c;
+  --accent-foreground: #f5e6c8;
+  --destructive: #c4523f;
+  --border: rgba(245, 230, 200, 0.12);
+  --input: rgba(245, 230, 200, 0.14);
+  --ring: #8a9a3a;
+  --chart-1: #8a9a3a;
+  --chart-2: #7ac4ce;
+  --chart-3: #c4523f;
+  --chart-4: #b8a8d0;
+  --chart-5: #d8a0c0;
+  --sidebar: #16220f;
+  --sidebar-foreground: #e9dfc3;
+  --sidebar-primary: #f5e6c8;
+  --sidebar-primary-foreground: #101b0e;
+  --sidebar-accent: #223318;
+  --sidebar-accent-foreground: #f5e6c8;
+  --sidebar-border: rgba(245, 230, 200, 0.12);
+  --sidebar-ring: #8a9a3a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a1209;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3a5224, #22361a);
+  border-radius: 999px;
+  border: 2px solid #0a1209;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5a6e2e, #3a5224);
+}
+::selection {
+  background: #8a9a3a;
+  color: #0a1209;
+}
+
+/* ---------- Painted surface layers ---------- */
+/* Fixed oil-paint texture laid over the whole page */
+.paint-surface {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("/images/paint-texture.jpg");
+  background-size: 900px 900px;
+}
+
+/* Canvas weave grain */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 81;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 190px 190px;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .paint-surface,
+  .grain {
+    display: none;
+  }
+}
+
+/* ---------- Display type helpers ---------- */
+.font-painterly {
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1,
+    "opsz" 144;
+}
+.font-painterly-gentle {
+  font-variation-settings:
+    "SOFT" 80,
+    "WONK" 0,
+    "opsz" 60;
+}
+
+/* ---------- Painted panels ---------- */
+.painted-panel {
+  position: relative;
+  background:
+    linear-gradient(160deg, rgba(245, 230, 200, 0.045), rgba(245, 230, 200, 0.012) 55%),
+    linear-gradient(180deg, #1c2c16, #16220f);
+  border: 1px solid rgba(245, 230, 200, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 230, 200, 0.07),
+    inset 0 -14px 34px rgba(6, 10, 5, 0.5),
+    0 18px 44px rgba(5, 9, 4, 0.45);
+}
+.painted-panel-warm {
+  background:
+    linear-gradient(160deg, rgba(245, 230, 200, 0.05), rgba(245, 230, 200, 0.01) 55%),
+    linear-gradient(180deg, #2a1a10, #1c110a);
+}
+/* Impasto dab in the corner of a panel, like a loaded brush touched down */
+.paint-dab::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 22px;
+  width: 46px;
+  height: 12px;
+  border-radius: 999px 60% 55% 70%;
+  background: linear-gradient(90deg, var(--dab, #8a9a3a), color-mix(in srgb, var(--dab, #8a9a3a) 55%, #f5e6c8));
+  opacity: 0.85;
+  filter: blur(0.4px);
+  transform: rotate(-3deg);
+}
+
+/* ---------- Paint button (hand-painted edge) ---------- */
+.btn-paint {
+  position: relative;
+  isolation: isolate;
+  border-radius: 2px;
+  transition:
+    transform 0.35s cubic-bezier(0.21, 0.65, 0.16, 1),
+    box-shadow 0.35s ease;
+  box-shadow: 0 10px 26px rgba(5, 9, 4, 0.4);
+}
+.btn-paint:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(5, 9, 4, 0.5);
+}
+.btn-paint:active {
+  transform: translateY(0);
+}
+.btn-paint:focus-visible {
+  outline: 2px solid #8a9a3a;
+  outline-offset: 3px;
+}
+.btn-paint .btn-paint-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #f5e6c8;
+  filter: url(#rough-edge);
+  transition: background 0.35s ease;
+}
+.btn-paint:hover .btn-paint-bg {
+  background: #fff0d2;
+}
+.btn-paint:active .btn-paint-bg {
+  filter: url(#rough-edge-hover);
+}
+/* Rust variant */
+.btn-paint-rust .btn-paint-bg {
+  background: #c4523f;
+}
+.btn-paint-rust:hover .btn-paint-bg {
+  background: #d0644f;
+}
+/* Outline variant — cream stroke on canvas */
+.btn-paint-outline {
+  box-shadow: none;
+}
+.btn-paint-outline:hover {
+  box-shadow: 0 12px 28px rgba(5, 9, 4, 0.35);
+}
+.btn-paint-outline .btn-paint-bg {
+  background: rgba(245, 230, 200, 0.04);
+  box-shadow: inset 0 0 0 1.5px rgba(245, 230, 200, 0.5);
+}
+.btn-paint-outline:hover .btn-paint-bg {
+  background: rgba(245, 230, 200, 0.1);
+}
+
+/* ---------- Brush underline ---------- */
+.brush-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.3, 1) 0.25s;
+}
+.brush-in .brush-path {
+  stroke-dashoffset: 0;
+}
+
+/* ---------- Masks ---------- */
+.mask-fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+}
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.mask-fade-edges {
+  -webkit-mask-image: radial-gradient(ellipse 94% 90% at 50% 50%, black 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 94% 90% at 50% 50%, black 62%, transparent 100%);
+}
+
+/* ---------- Gallery frame ---------- */
+.gallery-frame {
+  padding: 12px;
+  background:
+    linear-gradient(150deg, #3a2c1a, #241a10 40%, #2e2214);
+  border: 1px solid rgba(245, 230, 200, 0.22);
+  box-shadow:
+    inset 0 0 0 1px rgba(245, 230, 200, 0.1),
+    inset 0 2px 10px rgba(0, 0, 0, 0.55),
+    0 30px 60px rgba(4, 8, 3, 0.6);
+}
+.gallery-frame img {
+  box-shadow: inset 0 0 24px rgba(8, 14, 6, 0.5);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes kenburns {
+  from {
+    transform: scale(1.02) translate(0, 0);
+  }
+  to {
+    transform: scale(1.12) translate(-1.2%, 1.2%);
+  }
+}
+@keyframes drift-y {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  70% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+@keyframes mist-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateX(-2%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(2%) scale(1.06);
+  }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .animate-kenburns {
+    animation: kenburns 32s ease-in-out infinite alternate;
+  }
+  .animate-drift-y {
+    animation: drift-y 7s ease-in-out infinite;
+  }
+  .animate-mist {
+    animation: mist-breathe 9s ease-in-out infinite;
+  }
+  .scroll-cue-dot {
+    animation: scroll-cue 1.9s ease-in-out infinite;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .hover-lift {
+    transition:
+      transform 0.5s cubic-bezier(0.21, 0.65, 0.16, 1),
+      box-shadow 0.5s ease,
+      border-color 0.5s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- Icon stroke-draw (painted icons) ---------- */
+.icon-draw svg :is(path, circle, line, polyline, rect, polygon) {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+}
+.icon-draw.icon-draw-run svg :is(path, circle, line, polyline, rect, polygon) {
+  animation: icon-draw 0.95s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.icon-draw.icon-draw-run svg > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.icon-draw.icon-draw-run svg > :nth-child(3) {
+  animation-delay: 0.18s;
+}
+.icon-draw.icon-draw-run svg > :nth-child(4) {
+  animation-delay: 0.26s;
+}
+.icon-draw.icon-draw-run svg > :nth-child(5) {
+  animation-delay: 0.34s;
+}
+.icon-draw.icon-draw-run svg > :nth-child(6) {
+  animation-delay: 0.42s;
+}
+@keyframes icon-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Playful icon spring on parent group hover */
+.icon-wiggle {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.group:hover .icon-wiggle {
+  transform: rotate(-9deg) scale(1.14);
+}
+
+/* ---------- Footer showcase ground ---------- */
+.footer-ground {
+  background:
+    radial-gradient(
+      ellipse 62% 40% at 50% 32%,
+      rgba(138, 154, 58, 0.13),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 130% 95% at 50% 108%,
+      rgba(7, 12, 6, 0.9),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #101b0e 0%, #0e1a10 45%, #0a1209 100%);
+}
+
+/* Thin inner scrollbars for long lists */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 230, 200, 0.16);
+  border: none;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-drift-y,
+  .animate-mist,
+  .scroll-cue-dot {
+    animation: none !important;
+  }
+  .brush-path {
+    transition: none;
+    stroke-dashoffset: 0;
+  }
+  .icon-draw svg :is(path, circle, line, polyline, rect, polygon) {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .icon-wiggle {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
