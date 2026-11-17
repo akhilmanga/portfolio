@@ -57,3 +57,6 @@ server.log
 
 # export bundles
 *.zip
+
+# local source bundle (served for download, never deployed)
+public/*.zip

@@ -10,6 +10,7 @@ import { Footer } from "@/components/portfolio/footer";
 import { BranchDivider } from "@/components/portfolio/branch-divider";
 import { PaintFilters } from "@/components/portfolio/paint-filters";
 import { ResumeViewerProvider } from "@/components/portfolio/resume-viewer";
+import { DownloadCode } from "@/components/portfolio/download-code";
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
           <Contact />
         </main>
         <Footer />
+        <DownloadCode />
       </div>
     </ResumeViewerProvider>
   );
