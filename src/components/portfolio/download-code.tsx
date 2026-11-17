@@ -28,8 +28,13 @@ export function DownloadCode() {
       download="akhil-manga-portfolio.zip"
       aria-label="Download the complete source code as a zip file"
       title="Download the complete source code"
-      className="btn-paint fixed bottom-5 right-5 z-[70] inline-flex items-center gap-2.5 px-5 py-2.5 text-[13px] font-semibold tracking-tight text-canvas-deep shadow-[0_10px_30px_rgba(5,10,4,0.45)]"
-      style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}
+      className="btn-paint inline-flex items-center gap-2.5 px-5 py-2.5 text-[13px] font-semibold tracking-tight text-canvas-deep"
+      style={{
+        position: "fixed",
+        bottom: "calc(1.25rem + env(safe-area-inset-bottom))",
+        right: "1.25rem",
+        zIndex: 70,
+      }}
     >
       <span className="btn-paint-bg" aria-hidden="true" />
       <Download className="h-4 w-4" aria-hidden="true" />
