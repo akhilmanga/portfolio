@@ -63,6 +63,17 @@ void main() {
   if (uArches > 0.5 && scale.y < 1.0) {
     uv.y += (1.0 - scale.y / 1.075) * 0.32;
   }
+  float archFade = 1.0;
+  // On portrait screens, show the full landscape below the heading.
+  if (uArches > 0.5 && screenAspect < 1.0) {
+    float visibleWidth = 0.90;
+    float bandHeight = screenAspect / uImageAspect / visibleWidth;
+    if (bandHeight < 0.85) {
+      float centerY = 0.025 + bandHeight * 0.5;
+      uv = vec2((vUv.x - 0.5) * visibleWidth + 0.5, (vUv.y - centerY) / bandHeight + 0.5);
+      archFade = smoothstep(0.0, 0.10, uv.y) * (1.0 - smoothstep(0.94, 1.0, uv.y));
+    }
+  }
   vec2 top = vec2(uv.x, 1.0 - uv.y);
 
   // Foreground edges move farther than the distant canopy.
@@ -142,8 +153,13 @@ void main() {
     float localShade = 1.0 - smoothstep(0.35, 1.15, length(reading));
     float mobileShade = step(screenAspect, 1.4);
     float shade = mix(0.12 + localShade * 0.80, mix(0.20, 0.90, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
+    if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) shade = 0.08;
     c = mix(c, vec3(0.0196, 0.0392, 0.0275), shade);
-    float edges = max(1.0 - smoothstep(0.0, 0.25, vUv.y), smoothstep(0.85, 1.0, vUv.y));
+    if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) {
+      c = mix(vec3(0.0196, 0.0392, 0.0275), c, archFade);
+    }
+    float bottomEdge = screenAspect < 1.0 ? 0.10 : 0.25;
+    float edges = max(1.0 - smoothstep(0.0, bottomEdge, vUv.y), smoothstep(0.85, 1.0, vUv.y));
     c = mix(c, vec3(0.0196, 0.0392, 0.0275), edges);
   }
 

@@ -944,3 +944,23 @@ body {
       linear-gradient(180deg, #050a07 0%, transparent 18%, transparent 75%, #050a07 100%);
   }
 }
+
+@media (max-width: 767px) {
+  .ai-forest-vista {
+    min-height: 650px;
+    padding-bottom: 300px;
+  }
+  .ai-forest-vista .forest-background {
+    top: auto;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    bottom: 16px;
+    object-fit: cover;
+    object-position: center !important;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 85%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 22%, #000 85%, transparent);
+  }
+  .ai-forest-shade {
+    background: linear-gradient(180deg, #050a07 0%, #050a07 48%, rgba(5,10,7,.15) 65%, rgba(5,10,7,.05) 88%, #050a07 100%);
+  }
+}
