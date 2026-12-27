@@ -269,7 +269,7 @@ export function ForestMonkey() {
         }
         // A critically damped spring gives each climb acceleration and braking.
         const sinceScroll = now - lastMovement;
-        const omega = sinceScroll > 450 ? 22 : direction === "down" ? 13 : 15;
+        const omega = sinceScroll > 300 ? 24 : direction === "down" ? 16 : 18;
         const offset = currentY - targetY;
         const temp = (velocity + omega * offset) * dt;
         const decay = Math.exp(-omega * dt);
@@ -316,10 +316,10 @@ export function ForestMonkey() {
         // Settle onto the branch, raise a hand, wave, and lower it before resting.
         const period = 6200;
         const t = elapsed % period;
-        if (reduced || (t >= 280 && t < 3080)) {
+        if (reduced || (t >= 100 && t < 3080)) {
           pose = "wave-a";
           waving = true;
-          wave = reduced ? 0 : smooth(280, 580, t) * (1 - smooth(2780, 3080, t));
+          wave = reduced ? 0 : smooth(100, 400, t) * (1 - smooth(2780, 3080, t));
           monkey!.dataset.state = "greeting";
         } else {
           monkey!.dataset.state = "resting";
@@ -384,9 +384,11 @@ export function ForestMonkey() {
 
       greeting!.style.opacity = waving ? "1" : "0";
       if (waving) {
-        // Place the greeting to the right of the monkey, clear of its raised hand.
-        const gx = Math.max(8, x + frameSize * (mobile ? .43 : .40));
-        const gy = clamp(y - frameSize * .48, 76, height - 48);
+        // On narrow screens, keep the greeting above the monkey along the left edge.
+        const gx = mobile ? 4 : Math.max(8, x + frameSize * .40);
+        const gy = mobile
+          ? (y - frameSize * .43 - 30 >= 76 ? y - frameSize * .43 - 30 : y + frameSize * .46)
+          : clamp(y - frameSize * .48, 76, height - 48);
         greeting!.style.transform = `translate3d(${gx.toFixed(2)}px, ${gy.toFixed(2)}px, 0)`;
       }
 

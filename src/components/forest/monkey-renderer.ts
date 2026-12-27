@@ -178,7 +178,7 @@ export class MonkeyRenderer {
     const turning = this.previous && (
       (this.previous.startsWith("down-") !== pose.startsWith("down-"))
     );
-    const duration = turning ? 170 : 105;
+    const duration = turning ? 120 : 75;
     const blend = reduced ? 1 : smooth(0, 1, (now - this.changedAt) / duration);
     if (this.previous && blend < 1) {
       // Composite both poses additively so overlapping fur stays opaque.
