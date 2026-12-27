@@ -1503,3 +1503,20 @@ html[data-forest-theme="day"] .forest-ambient { opacity: .95; }
 @media (prefers-reduced-motion: reduce) {
   html[data-forest-theme="day"] .forest-ambient { opacity: .65; }
 }
+
+.forest-jungle-photo {
+  max-width: none;
+  inset: -4%;
+}
+#about > div.relative::before,
+#experience > div.relative::before,
+#projects > div.relative::before,
+#contact > div.relative::before {
+  background: radial-gradient(ellipse closest-side, rgba(4, 15, 8, .96) 0%, rgba(4, 15, 8, .92) 72%, rgba(4, 15, 8, 0) 100%);
+}
+html[data-forest-theme="day"] #about > div.relative::before,
+html[data-forest-theme="day"] #experience > div.relative::before,
+html[data-forest-theme="day"] #projects > div.relative::before,
+html[data-forest-theme="day"] #contact > div.relative::before {
+  background: radial-gradient(ellipse closest-side, rgba(236,243,236,.97) 0%, rgba(236,243,236,.93) 74%, rgba(236,243,236,0) 100%);
+}

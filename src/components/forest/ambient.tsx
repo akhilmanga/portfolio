@@ -97,7 +97,7 @@ export function ForestAmbient() {
         }
         const layer = depth < .38 ? 0 : depth < .82 ? 1 : 2;
         const velocity = 420 + depth * depth * 850 + depth * 180;
-        const length = velocity * (.022 + depth * .012);
+        const length = velocity * (.026 + depth * .014);
         const glint = .88 + .12 * Math.sin(t * 3 + p.phase);
         ctx.globalAlpha = rainMix * visibility * glint * (.72 + depth * .28);
         const tailX = x - length * slant;
@@ -241,7 +241,7 @@ export function ForestAmbient() {
     function tick(now: number) {
       frame = 0;
       if (disposed || document.hidden || media.matches) return;
-      const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+      const dt = last ? Math.min((now - last) / 1000, 0.25) : 1 / 60;
       last = now;
       time += dt;
       const targetMix = theme === "day" ? 1 : 0;
@@ -255,7 +255,7 @@ export function ForestAmbient() {
           p.y += dt * velocity / Math.max(height, 1);
           p.x += dt * velocity * slant * (p.leaf ? .45 : 1) / Math.max(width, 1);
           // Deeper drops travel farther before reaching the forest floor.
-          const impact = .58 + depth * .30 + ((p.phase + Math.PI) / (Math.PI * 2)) * .12;
+          const impact = .35 + depth * .40 + ((p.phase + Math.PI) / (Math.PI * 2)) * .25;
           if (p.y > impact) {
             if (splashes.length < (mobile ? 12 : 35) && (p.leaf || Math.random() < .28 + depth * .3)) {
               splashes.push({ x: p.x * width, y: p.y * height, age: 0, size: 4 + depth * 13, seed: p.phase });
@@ -271,7 +271,7 @@ export function ForestAmbient() {
           p.x += Math.cos(time * 0.4 + p.phase) * dt * 0.005;
         }
         if (p.y > 1.03) p.y = -0.03;
-        if (p.y < -0.03) p.y = 1.03;
+        if (theme !== "day" && p.y < -0.03) p.y = 1.03;
         if (p.x > 1.03) p.x = -0.03;
         if (p.x < -0.03) p.x = 1.03;
 
