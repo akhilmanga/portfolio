@@ -23,11 +23,12 @@ export function ForestScene({
     let instance: ReturnType<typeof import("./engine").createForestScene> | null = null;
     let loading = false;
     let visible = false;
+    let nearby = false;
     let disposed = false;
     let generation = 0;
 
     const load = async () => {
-      if (instance || loading || disposed || !visible) return;
+      if (instance || loading || disposed || (!visible && !nearby)) return;
       // Reduced-motion visitors see the static photographic backgrounds.
       if (media.matches && kind !== "security") return;
       loading = true;
@@ -73,6 +74,16 @@ export function ForestScene({
     );
     observer.observe(host);
 
+    // Prepare upcoming scenes before their section's entrance animation begins.
+    const preload = new IntersectionObserver(
+      ([entry]) => {
+        nearby = entry.isIntersecting;
+        if (nearby) void load();
+      },
+      { rootMargin: "100% 0px 100% 0px", threshold: 0 }
+    );
+    if (kind !== "hero") preload.observe(host);
+
     const onPreference = () => {
       generation++;
       loading = false;
@@ -87,6 +98,7 @@ export function ForestScene({
       disposed = true;
       generation++;
       observer.disconnect();
+      preload.disconnect();
       media.removeEventListener("change", onPreference);
       instance?.dispose();
       instance = null;
