@@ -2,8 +2,8 @@
   "neutral": {
     "src": "/images/monkey/neutral.webp",
     "small": "/images/monkey/neutral-small.webp",
-    "width": 500,
-    "height": 616,
+    "width": 640,
+    "height": 789,
     "size": 0.625,
     "anchorX": 0.3254,
     "anchorY": 0.5016
@@ -11,8 +11,8 @@
   "bored": {
     "src": "/images/monkey/bored.webp",
     "small": "/images/monkey/bored-small.webp",
-    "width": 505,
-    "height": 618,
+    "width": 646,
+    "height": 791,
     "size": 0.6309,
     "anchorX": 0.305,
     "anchorY": 0.5003
@@ -20,8 +20,8 @@
   "grin": {
     "src": "/images/monkey/grin.webp",
     "small": "/images/monkey/grin-small.webp",
-    "width": 500,
-    "height": 616,
+    "width": 640,
+    "height": 789,
     "size": 0.625,
     "anchorX": 0.3254,
     "anchorY": 0.5041
@@ -29,8 +29,8 @@
   "scratch": {
     "src": "/images/monkey/scratch.webp",
     "small": "/images/monkey/scratch-small.webp",
-    "width": 501,
-    "height": 615,
+    "width": 641,
+    "height": 787,
     "size": 0.626,
     "anchorX": 0.3249,
     "anchorY": 0.5041
@@ -38,8 +38,8 @@
   "think": {
     "src": "/images/monkey/think.webp",
     "small": "/images/monkey/think-small.webp",
-    "width": 480,
-    "height": 616,
+    "width": 615,
+    "height": 789,
     "size": 0.6006,
     "anchorX": 0.337,
     "anchorY": 0.5029
@@ -47,8 +47,8 @@
   "banana-hold": {
     "src": "/images/monkey/banana-hold.webp",
     "small": "/images/monkey/banana-hold-small.webp",
-    "width": 509,
-    "height": 534,
+    "width": 651,
+    "height": 683,
     "size": 0.6357,
     "anchorX": 0.2742,
     "anchorY": 0.5257
@@ -56,8 +56,8 @@
   "banana-eat": {
     "src": "/images/monkey/banana-eat.webp",
     "small": "/images/monkey/banana-eat-small.webp",
-    "width": 510,
-    "height": 527,
+    "width": 653,
+    "height": 675,
     "size": 0.6377,
     "anchorX": 0.2749,
     "anchorY": 0.5911
@@ -65,8 +65,8 @@
   "climb-a": {
     "src": "/images/monkey/climb-a.webp",
     "small": "/images/monkey/climb-a-small.webp",
-    "width": 427,
-    "height": 593,
+    "width": 547,
+    "height": 759,
     "size": 0.5342,
     "anchorX": 0.1427,
     "anchorY": 0.4869
@@ -74,8 +74,8 @@
   "climb-b": {
     "src": "/images/monkey/climb-b.webp",
     "small": "/images/monkey/climb-b-small.webp",
-    "width": 431,
-    "height": 616,
+    "width": 552,
+    "height": 789,
     "size": 0.5391,
     "anchorX": 0.4025,
     "anchorY": 0.481
@@ -83,8 +83,8 @@
   "down-a": {
     "src": "/images/monkey/down-a.webp",
     "small": "/images/monkey/down-a-small.webp",
-    "width": 320,
-    "height": 565,
+    "width": 410,
+    "height": 723,
     "size": 0.4004,
     "anchorX": 0.1372,
     "anchorY": 0.6739
@@ -92,10 +92,127 @@
   "down-b": {
     "src": "/images/monkey/down-b.webp",
     "small": "/images/monkey/down-b-small.webp",
-    "width": 307,
-    "height": 709,
+    "width": 393,
+    "height": 908,
     "size": 0.3838,
     "anchorX": 0.1406,
     "anchorY": 0.4912
+  },
+  "climb-c": {
+    "src": "/images/monkey/climb-c.webp",
+    "small": "/images/monkey/climb-c-small.webp",
+    "width": 573,
+    "height": 695,
+    "size": 0.5596,
+    "anchorX": 0.1652,
+    "anchorY": 0.4094
+  },
+  "down-c": {
+    "src": "/images/monkey/down-c.webp",
+    "small": "/images/monkey/down-c-small.webp",
+    "width": 398,
+    "height": 863,
+    "size": 0.3887,
+    "anchorX": 0.4141,
+    "anchorY": 0.5307
+  },
+  "present": {
+    "src": "/images/monkey/present.webp",
+    "small": "/images/monkey/present-small.webp",
+    "width": 860,
+    "height": 746,
+    "size": 0.8398,
+    "anchorX": 0.327,
+    "anchorY": 0.4983
+  },
+  "walk-a": {
+    "src": "/images/monkey/walk-a.webp",
+    "small": "/images/monkey/walk-a-small.webp",
+    "width": 857,
+    "height": 480,
+    "size": 0.8369,
+    "anchorX": 0.6236,
+    "anchorY": 0.9849
+  },
+  "walk-b": {
+    "src": "/images/monkey/walk-b.webp",
+    "small": "/images/monkey/walk-b-small.webp",
+    "width": 858,
+    "height": 478,
+    "size": 0.8379,
+    "anchorX": 0.5931,
+    "anchorY": 0.9833
+  },
+  "walk-c": {
+    "src": "/images/monkey/walk-c.webp",
+    "small": "/images/monkey/walk-c-small.webp",
+    "width": 810,
+    "height": 431,
+    "size": 0.791,
+    "anchorX": 0.6104,
+    "anchorY": 0.9837
+  },
+  "hang": {
+    "src": "/images/monkey/hang.webp",
+    "small": "/images/monkey/hang-small.webp",
+    "width": 293,
+    "height": 952,
+    "size": 0.2861,
+    "anchorX": 0.4539,
+    "anchorY": 0.0834
+  },
+  "wave-a": {
+    "src": "/images/monkey/wave-a.webp",
+    "small": "/images/monkey/wave-a-small.webp",
+    "width": 622,
+    "height": 703,
+    "size": 0.6074,
+    "anchorX": 0.5152,
+    "anchorY": 0.9822
+  },
+  "wave-b": {
+    "src": "/images/monkey/wave-b.webp",
+    "small": "/images/monkey/wave-b-small.webp",
+    "width": 593,
+    "height": 694,
+    "size": 0.5791,
+    "anchorX": 0.5404,
+    "anchorY": 0.9878
+  },
+  "leap": {
+    "src": "/images/monkey/leap.webp",
+    "small": "/images/monkey/leap-small.webp",
+    "width": 885,
+    "height": 300,
+    "size": 0.8643,
+    "anchorX": 0.5087,
+    "anchorY": 0.4651
+  },
+  "crouch": {
+    "src": "/images/monkey/crouch.webp",
+    "small": "/images/monkey/crouch-small.webp",
+    "width": 801,
+    "height": 432,
+    "size": 0.7822,
+    "anchorX": 0.5908,
+    "anchorY": 0.984
+  },
+  "kick": {
+    "src": "/images/monkey/kick.webp",
+    "small": "/images/monkey/kick-small.webp",
+    "width": 687,
+    "height": 581,
+    "size": 0.6709,
+    "anchorX": 0.5197,
+    "anchorY": 0.4295
+  },
+  "tuck": {
+    "src": "/images/monkey/tuck.webp",
+    "small": "/images/monkey/tuck-small.webp",
+    "width": 464,
+    "height": 478,
+    "size": 0.4531,
+    "anchorX": 0.4849,
+    "anchorY": 0.5251
   }
 }

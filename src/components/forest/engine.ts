@@ -169,8 +169,6 @@ void main() {
     vec2 q = (vUv - vec2(0.5, 0.51)) / mix(vec2(0.43, 0.43), vec2(0.95, 0.48), step(screenAspect, 1.0));
     float shade = 1.0 - smoothstep(0.35, 1.15, length(q));
     c = mix(c, shadeColor, shade * mix(0.88, 0.80, step(screenAspect, 1.0)));
-    float bottom = 1.0 - smoothstep(0.0, 0.28, vUv.y);
-    c = mix(c, shadeColor, bottom);
     float upper = smoothstep(0.82, 1.0, vUv.y);
     c = mix(c, shadeColor, upper * 0.72);
   } else {
@@ -183,9 +181,6 @@ void main() {
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) {
       c = mix(shadeColor, c, archFade);
     }
-    float bottomEdge = screenAspect < 1.0 ? 0.10 : 0.25;
-    float edges = max(1.0 - smoothstep(0.0, bottomEdge, vUv.y), smoothstep(0.85, 1.0, vUv.y));
-    c = mix(c, shadeColor, edges);
   }
 
   gl_FragColor = vec4(c, 1.0);

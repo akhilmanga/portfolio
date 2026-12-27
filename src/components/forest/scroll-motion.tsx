@@ -54,23 +54,6 @@ export function ForestScrollMotion() {
             );
           }
 
-          gsap.utils.toArray<HTMLElement>(".forest-divider").forEach((el) => {
-            const lines = el.querySelectorAll(".forest-divider-line");
-            const leaf = el.querySelector(".forest-divider-center");
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: el,
-                start: "top 98%",
-                end: "center 55%",
-                scrub: 0.2,
-              },
-            });
-            tl.fromTo(lines, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0);
-            if (leaf) {
-              tl.fromTo(leaf, { opacity: 0.25 }, { opacity: 1, ease: "none" }, 0);
-            }
-          });
-
           const refresh = () => ScrollTrigger.refresh();
           window.addEventListener("load", refresh, { once: true });
           void document.fonts.ready.then(() => {
