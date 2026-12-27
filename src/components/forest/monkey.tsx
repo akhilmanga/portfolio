@@ -114,6 +114,8 @@ export function ForestMonkey() {
     }
 
     function stopAt(scroll: number) {
+      // A tall mobile hero can place its greeting stop below the opening view.
+      if (stops[0] && scroll < stops[0].start) return stops[0];
       return stops.find((s) => scroll >= s.start - 1 && scroll <= s.end + 1);
     }
 
@@ -387,7 +389,7 @@ export function ForestMonkey() {
         // On narrow screens, keep the greeting above the monkey along the left edge.
         const gx = mobile ? 4 : Math.max(8, x + frameSize * .40);
         const gy = mobile
-          ? (y - frameSize * .43 - 30 >= 76 ? y - frameSize * .43 - 30 : y + frameSize * .46)
+          ? (y - frameSize * .48 - 32 >= 76 ? y - frameSize * .48 - 32 : y + frameSize * .46)
           : clamp(y - frameSize * .48, 76, height - 48);
         greeting!.style.transform = `translate3d(${gx.toFixed(2)}px, ${gy.toFixed(2)}px, 0)`;
       }
