@@ -1246,7 +1246,7 @@ html[data-forest-theme="day"] .forest-monkey-branch {
   .forest-site nav[aria-label="Primary"] > ul a { letter-spacing: .08em; }
 }
 @media (max-width: 767px) {
-  .forest-site { --monkey-gutter: 56px; }
+  .forest-site { --monkey-gutter: 62px; }
   .forest-site main .mx-auto.max-w-7xl {
     padding-left: 12px;
     padding-right: 16px;
