@@ -17,7 +17,7 @@ const manifest = {};
 const manifestPath = path.join(root, "src/lib/forest-assets.json");
 let previous = {};
 try { previous = JSON.parse(await fs.readFile(manifestPath, "utf8")); } catch {}
-for (const name of ["rainforest", "arches", "foliage-left", "foliage-right", "canopy"]) {
+for (const name of ["rainforest", "arches", "night", "rainforest-day", "arches-day", "foliage-left", "foliage-right", "canopy"]) {
   let source = null;
   let isCustom = false;
   for (const ext of ["webp", "avif", "jpg", "jpeg", "png"]) {
@@ -28,7 +28,7 @@ for (const name of ["rainforest", "arches", "foliage-left", "foliage-right", "ca
       break;
     }
   }
-  const foliage = !["rainforest", "arches"].includes(name);
+  const foliage = ["foliage-left", "foliage-right", "canopy"].includes(name);
   if (!source) source = foliage ? path.join(root, "assets/forest", `${name}.webp`) : path.join(root, "assets/forest", `${name}.jpg`);
   const hash = createHash("sha256").update(await fs.readFile(source)).update("v2").digest("hex");
   const old = previous[name];

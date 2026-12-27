@@ -1,0 +1,101 @@
+{
+  "neutral": {
+    "src": "/images/monkey/neutral.webp",
+    "small": "/images/monkey/neutral-small.webp",
+    "width": 500,
+    "height": 616,
+    "size": 0.625,
+    "anchorX": 0.3254,
+    "anchorY": 0.5016
+  },
+  "bored": {
+    "src": "/images/monkey/bored.webp",
+    "small": "/images/monkey/bored-small.webp",
+    "width": 505,
+    "height": 618,
+    "size": 0.6309,
+    "anchorX": 0.305,
+    "anchorY": 0.5003
+  },
+  "grin": {
+    "src": "/images/monkey/grin.webp",
+    "small": "/images/monkey/grin-small.webp",
+    "width": 500,
+    "height": 616,
+    "size": 0.625,
+    "anchorX": 0.3254,
+    "anchorY": 0.5041
+  },
+  "scratch": {
+    "src": "/images/monkey/scratch.webp",
+    "small": "/images/monkey/scratch-small.webp",
+    "width": 501,
+    "height": 615,
+    "size": 0.626,
+    "anchorX": 0.3249,
+    "anchorY": 0.5041
+  },
+  "think": {
+    "src": "/images/monkey/think.webp",
+    "small": "/images/monkey/think-small.webp",
+    "width": 480,
+    "height": 616,
+    "size": 0.6006,
+    "anchorX": 0.337,
+    "anchorY": 0.5029
+  },
+  "banana-hold": {
+    "src": "/images/monkey/banana-hold.webp",
+    "small": "/images/monkey/banana-hold-small.webp",
+    "width": 509,
+    "height": 534,
+    "size": 0.6357,
+    "anchorX": 0.2742,
+    "anchorY": 0.5257
+  },
+  "banana-eat": {
+    "src": "/images/monkey/banana-eat.webp",
+    "small": "/images/monkey/banana-eat-small.webp",
+    "width": 510,
+    "height": 527,
+    "size": 0.6377,
+    "anchorX": 0.2749,
+    "anchorY": 0.5911
+  },
+  "climb-a": {
+    "src": "/images/monkey/climb-a.webp",
+    "small": "/images/monkey/climb-a-small.webp",
+    "width": 427,
+    "height": 593,
+    "size": 0.5342,
+    "anchorX": 0.1427,
+    "anchorY": 0.4869
+  },
+  "climb-b": {
+    "src": "/images/monkey/climb-b.webp",
+    "small": "/images/monkey/climb-b-small.webp",
+    "width": 431,
+    "height": 616,
+    "size": 0.5391,
+    "anchorX": 0.4025,
+    "anchorY": 0.481
+  },
+  "down-a": {
+    "src": "/images/monkey/down-a.webp",
+    "small": "/images/monkey/down-a-small.webp",
+    "width": 320,
+    "height": 565,
+    "size": 0.4004,
+    "anchorX": 0.1372,
+    "anchorY": 0.6739
+  },
+  "down-b": {
+    "src": "/images/monkey/down-b.webp",
+    "small": "/images/monkey/down-b-small.webp",
+    "width": 307,
+    "height": 709,
+    "size": 0.3838,
+    "anchorX": 0.1406,
+    "anchorY": 0.4912
+  }
+}

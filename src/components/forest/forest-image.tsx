@@ -1,4 +1,7 @@
+"use client";
+
 import assets from "@/lib/forest-assets.json";
+import { themedAsset, useForestTheme } from "./theme";
 
 export type ForestAssetName = keyof typeof assets;
 
@@ -11,13 +14,17 @@ export function ForestImage({
   className = "",
   priority = false,
   sizes = "100vw",
+  themed = true,
 }: {
   name: ForestAssetName;
   className?: string;
   priority?: boolean;
   sizes?: string;
+  themed?: boolean;
 }) {
-  const asset = assets[name];
+  const theme = useForestTheme();
+  const resolved = themed ? themedAsset(name, theme) : name;
+  const asset = assets[resolved];
   const fallback = asset.webp[asset.webp.length - 1];
   return (
     <picture className="forest-picture">
@@ -40,6 +47,7 @@ export function ForestImage({
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
         className={className}
+        data-forest-image={resolved}
         style={name === "arches" ? { objectPosition: "50% 18%" } : undefined}
       />
     </picture>

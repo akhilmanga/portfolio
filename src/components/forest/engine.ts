@@ -6,6 +6,7 @@ export type SceneKind = "hero" | "security" | "arches";
 export interface SceneOptions {
   host: HTMLElement;
   kind: SceneKind;
+  theme?: "night" | "day";
   image?: string;
   original?: boolean;
   reduced: boolean;
@@ -44,6 +45,7 @@ uniform float uTime;
 uniform float uScroll;
 uniform float uArches;
 uniform float uOriginal;
+uniform float uDay;
 uniform vec3 uRipples[3];
 varying vec2 vUv;
 ${noise}
@@ -115,7 +117,23 @@ void main() {
     }
   }
 
+  if (uDay > 0.5) {
+    // Small expanding rain ripples across the wet landscape.
+    vec2 cellUv = vec2(top.x * screenAspect, top.y) * 13.0;
+    vec2 cell = floor(cellUv);
+    float seed = hash(cell);
+    vec2 center = vec2(0.25 + 0.5 * hash(cell + 1.7), 0.25 + 0.5 * hash(cell + 4.3));
+    float phase = fract(uTime * (0.65 + seed * 0.5) + seed * 7.0);
+    vec2 delta = fract(cellUv) - center;
+    float radius = length(delta * vec2(1.0, 1.6));
+    float ring = sin((radius - phase * 0.45) * 65.0)
+      * (1.0 - smoothstep(0.0, 0.09, abs(radius - phase * 0.45)))
+      * (1.0 - phase) * smoothstep(0.55, 0.95, top.y);
+    uv += delta * ring * 0.0025;
+  }
+
   vec3 c = texture2D(uTexture, clamp(uv, 0.001, 0.999)).rgb;
+  vec3 natural = c;
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   vec3 emerald = vec3(l * 0.30, l * 1.02, l * 0.53);
   if (uArches > 0.5) {
@@ -140,27 +158,34 @@ void main() {
   float rayFall = exp(-length(ld) * 1.65);
   c += vec3(0.055, 0.14, 0.075) * rays * rayFall * (0.65 + 0.35 * sin(uTime * 0.45));
 
+  if (uDay > 0.5) {
+    c = natural * 1.04;
+    c = mix(c, vec3(0.88, 0.94, 0.91), smoothstep(0.38, 0.85, mist) * 0.22 * mistBand);
+    c += vec3(0.10, 0.10, 0.065) * rays * rayFall * (0.65 + 0.35 * sin(uTime * 0.45));
+  }
+  vec3 shadeColor = mix(vec3(0.0196, 0.0392, 0.0275), vec3(0.925, 0.953, 0.925), uDay);
+
   if (uArches < 0.5) {
     vec2 q = (vUv - vec2(0.5, 0.51)) / mix(vec2(0.43, 0.43), vec2(0.95, 0.48), step(screenAspect, 1.0));
     float shade = 1.0 - smoothstep(0.35, 1.15, length(q));
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), shade * mix(0.88, 0.80, step(screenAspect, 1.0)));
+    c = mix(c, shadeColor, shade * mix(0.88, 0.80, step(screenAspect, 1.0)));
     float bottom = 1.0 - smoothstep(0.0, 0.28, vUv.y);
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), bottom);
+    c = mix(c, shadeColor, bottom);
     float upper = smoothstep(0.82, 1.0, vUv.y);
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), upper * 0.72);
+    c = mix(c, shadeColor, upper * 0.72);
   } else {
     vec2 reading = (vUv - vec2(0.27, 0.50)) / vec2(0.43, 0.34);
     float localShade = 1.0 - smoothstep(0.35, 1.15, length(reading));
     float mobileShade = step(screenAspect, 1.4);
     float shade = mix(0.12 + localShade * 0.80, mix(0.20, 0.90, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) shade = 0.08;
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), shade);
+    c = mix(c, shadeColor, shade);
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) {
-      c = mix(vec3(0.0196, 0.0392, 0.0275), c, archFade);
+      c = mix(shadeColor, c, archFade);
     }
     float bottomEdge = screenAspect < 1.0 ? 0.10 : 0.25;
     float edges = max(1.0 - smoothstep(0.0, bottomEdge, vUv.y), smoothstep(0.85, 1.0, vUv.y));
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), edges);
+    c = mix(c, shadeColor, edges);
   }
 
   gl_FragColor = vec4(c, 1.0);
@@ -228,6 +253,7 @@ void main() {
 }`;
 
 const particleFragment = `
+uniform float uDay;
 varying float vAlpha;
 varying float vSeed;
 void main() {
@@ -236,6 +262,7 @@ void main() {
   float core = 1.0 - smoothstep(0.0, 0.45, d);
   float glow = pow(1.0 - d, 2.0);
   vec3 color = mix(vec3(0.06, 0.72, 0.40), vec3(0.65, 1.0, 0.76), vSeed * vSeed);
+  color = mix(color, mix(vec3(0.02, 0.36, 0.32), vec3(0.10, 0.48, 0.55), vSeed), uDay);
   gl_FragColor = vec4(color, (core * 0.65 + glow * 0.55) * vAlpha);
 }`;
 
@@ -292,7 +319,10 @@ export function createForestScene(options: SceneOptions) {
   const smoothPointer = new THREE.Vector2();
   let lastTouch = 0;
 
+  let theme = options.theme ?? "night";
+  let textureRequest = 0;
   const uniforms = {
+    uDay: { value: theme === "day" ? 1 : 0 },
     uTime: { value: 0 },
     uIntro: { value: intro },
     uDpr: { value: dpr },
@@ -321,6 +351,7 @@ export function createForestScene(options: SceneOptions) {
         uScroll: { value: 0 },
         uArches: { value: kind === "arches" ? 1 : 0 },
         uOriginal: { value: options.original ? 1 : 0 },
+        uDay: uniforms.uDay,
         uRipples: uniforms.uRipples,
       },
     });
@@ -657,14 +688,33 @@ export function createForestScene(options: SceneOptions) {
     sync();
   }
 
-  if (options.image && bgMaterial) {
+  function applyThemeColors(next: "night" | "day") {
+    theme = next;
+    const day = next === "day";
+    uniforms.uDay.value = day ? 1 : 0;
+    particleMaterial.blending = day ? THREE.NormalBlending : THREE.AdditiveBlending;
+    particleMaterial.needsUpdate = true;
+    group.traverse((object) => {
+      if (object instanceof THREE.LineSegments) {
+        const material = object.material as THREE.LineBasicMaterial;
+        material.color.setHex(day ? 0x126b60 : 0x10b981);
+        material.blending = day ? THREE.NormalBlending : THREE.AdditiveBlending;
+        material.needsUpdate = true;
+      }
+    });
+    canvas.dataset.theme = next;
+  }
+
+  function loadTexture(src: string, next: "night" | "day", original: boolean) {
+    const request = ++textureRequest;
     new THREE.TextureLoader().load(
-      options.image,
+      src,
       (loadedTexture) => {
-        if (disposed) {
+        if (disposed || request !== textureRequest) {
           loadedTexture.dispose();
           return;
         }
+        const previous = texture;
         texture = loadedTexture;
         texture.colorSpace = THREE.NoColorSpace;
         texture.generateMipmaps = false;
@@ -672,13 +722,21 @@ export function createForestScene(options: SceneOptions) {
         const img = loadedTexture.image as HTMLImageElement;
         bgMaterial!.uniforms.uTexture.value = texture;
         bgMaterial!.uniforms.uImageAspect.value = img.naturalWidth / img.naturalHeight;
+        bgMaterial!.uniforms.uOriginal.value = original ? 1 : 0;
+        applyThemeColors(next);
+        previous?.dispose();
         loaded();
       },
       undefined,
       () => {
-        if (!disposed) options.onError();
+        if (!disposed && request === textureRequest) options.onError();
       }
     );
+  }
+
+  applyThemeColors(theme);
+  if (options.image && bgMaterial) {
+    loadTexture(options.image, theme, !!options.original);
   } else {
     loaded();
   }
@@ -690,6 +748,15 @@ export function createForestScene(options: SceneOptions) {
   }
 
   return {
+    setTheme(next: "night" | "day", image?: string, original = false) {
+      if (disposed) return;
+      if (bgMaterial && image) {
+        loadTexture(image, next, original);
+      } else {
+        applyThemeColors(next);
+        render();
+      }
+    },
     setVisible(value: boolean) {
       visible = value;
       if (!value && !reduced) {

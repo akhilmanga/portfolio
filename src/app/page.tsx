@@ -11,6 +11,7 @@ import { DownloadCode } from "@/components/portfolio/download-code";
 import { ForestAmbient } from "@/components/forest/ambient";
 import { ForestScrollMotion } from "@/components/forest/scroll-motion";
 import { ForestDivider } from "@/components/forest/decorations";
+import { ForestMonkey } from "@/components/forest/monkey";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <div className="forest-site relative flex min-h-screen flex-col">
         <ForestAmbient />
         <ForestScrollMotion />
+        <ForestMonkey />
         <Nav />
         <main className="relative z-[2] flex-1">
           <Hero />

@@ -51,6 +51,108 @@
       }
     ]
   },
+  "night": {
+    "hash": "f1f19f79b47c29461da56482be60eec4ff88b4f1612c75148a41b030bbb4450f",
+    "width": 1280,
+    "height": 720,
+    "custom": false,
+    "webp": [
+      {
+        "width": 640,
+        "src": "/images/forest/night-640.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/night-1024.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/forest/night-1280.webp"
+      }
+    ],
+    "avif": [
+      {
+        "width": 640,
+        "src": "/images/forest/night-640.avif"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/night-1024.avif"
+      },
+      {
+        "width": 1280,
+        "src": "/images/forest/night-1280.avif"
+      }
+    ]
+  },
+  "rainforest-day": {
+    "hash": "5a893ffb503bdcba04ed573e9ef2ce6c5fd7f027978b46e9874bc8eb238288c2",
+    "width": 1280,
+    "height": 720,
+    "custom": false,
+    "webp": [
+      {
+        "width": 640,
+        "src": "/images/forest/rainforest-day-640.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/rainforest-day-1024.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/forest/rainforest-day-1280.webp"
+      }
+    ],
+    "avif": [
+      {
+        "width": 640,
+        "src": "/images/forest/rainforest-day-640.avif"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/rainforest-day-1024.avif"
+      },
+      {
+        "width": 1280,
+        "src": "/images/forest/rainforest-day-1280.avif"
+      }
+    ]
+  },
+  "arches-day": {
+    "hash": "2976c99ef575425880a6653d2194d2c4fb7fddddc791325e5235174c8d8b2b66",
+    "width": 1280,
+    "height": 720,
+    "custom": false,
+    "webp": [
+      {
+        "width": 640,
+        "src": "/images/forest/arches-day-640.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/arches-day-1024.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/forest/arches-day-1280.webp"
+      }
+    ],
+    "avif": [
+      {
+        "width": 640,
+        "src": "/images/forest/arches-day-640.avif"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/arches-day-1024.avif"
+      },
+      {
+        "width": 1280,
+        "src": "/images/forest/arches-day-1280.avif"
+      }
+    ]
+  },
   "foliage-left": {
     "hash": "84a792294766e5a1579083b2752a5874bae833ffe5a4976cb3922f98c2baedd2",
     "width": 390,
