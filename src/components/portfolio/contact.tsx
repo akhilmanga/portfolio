@@ -116,7 +116,7 @@ export function Contact() {
             <form
               onSubmit={onSubmit}
               className="paint-dab painted-panel rounded-xl p-6 sm:p-8"
-              style={{ "--dab": "#b8d36b" } as React.CSSProperties}
+              style={{ "--dab": "#34d399" } as React.CSSProperties}
               aria-label="Contact form"
             >
               <div className="grid gap-5 sm:grid-cols-2">
@@ -168,7 +168,7 @@ export function Contact() {
                     >
                       <SelectValue placeholder="Pick one" />
                     </SelectTrigger>
-                    <SelectContent className="border-cream/10 bg-[#1b2814] text-cream">
+                    <SelectContent className="border-cream/10 bg-[#09130d] text-cream">
                       <SelectItem value="Role opportunity">
                         Role opportunity
                       </SelectItem>
@@ -236,7 +236,7 @@ export function Contact() {
           <Reveal delay={0.14}>
             <div
               className="paint-dab painted-panel h-full rounded-xl p-6 sm:p-7"
-              style={{ "--dab": "#b8d36b" } as React.CSSProperties}
+              style={{ "--dab": "#34d399" } as React.CSSProperties}
             >
               <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-lavender">
                 Elsewhere

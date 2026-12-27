@@ -111,9 +111,9 @@ export function ForestScene({
         <ForestImage name={name} priority={kind === "hero"} className={`forest-background forest-grade-${name}`} />
       ) : (
         <svg className="security-fallback" viewBox="0 0 400 400" fill="none">
-          <circle cx="200" cy="200" r="155" stroke="#96b94d" strokeOpacity=".3" strokeDasharray="2 8" />
-          <ellipse cx="200" cy="235" rx="160" ry="45" stroke="#b8d36b" strokeOpacity=".3" strokeDasharray="2 8" />
-          <g stroke="#b8d36b" strokeOpacity=".65" strokeWidth="2" strokeLinecap="round">
+          <circle cx="200" cy="200" r="155" stroke="#10b981" strokeOpacity=".3" strokeDasharray="2 8" />
+          <ellipse cx="200" cy="235" rx="160" ry="45" stroke="#34d399" strokeOpacity=".3" strokeDasharray="2 8" />
+          <g stroke="#34d399" strokeOpacity=".65" strokeWidth="2" strokeLinecap="round">
             <path d="M200 335V180M200 250L135 190L95 145M135 190L120 120M200 215L265 155L310 120M265 155L275 90M200 180V90M200 130L160 85M200 120L235 75M200 335L130 350M200 335L275 350" />
           </g>
         </svg>

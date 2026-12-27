@@ -94,7 +94,7 @@ export function SectionHeading({
           />
           <motion.path
             d="M12 13.5 C 16 11.5, 18.6 7.6, 19 3.4 C 14.2 5.4, 12.3 9.2, 12 13.5 Z"
-            fill="#96b94d"
+            fill="#10b981"
             variants={{
               hidden: { scale: 0, opacity: 0 },
               shown: {
@@ -180,7 +180,7 @@ export function SectionHeading({
         />
         <motion.path
           d="M30 11 C 90 14, 160 8, 226 11"
-          stroke="#b8d36b"
+          stroke="#34d399"
           strokeWidth="1.4"
           strokeLinecap="round"
           variants={{
@@ -199,7 +199,7 @@ export function SectionHeading({
         {/* the tip leaf unfurls last */}
         <motion.path
           d="M0 0 C 7 -5, 15 -5, 19 0 C 15 4.5, 7 4.5, 0 0 Z"
-          fill="#b8d36b"
+          fill="#34d399"
           transform="translate(226 5) rotate(-24)"
           variants={{
             hidden: { scale: 0, opacity: 0 },

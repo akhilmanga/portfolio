@@ -40,7 +40,7 @@ export function Security() {
         <Reveal delay={0.1}>
           <div
             className="paint-dab painted-panel painted-panel-warm hover-lift relative mt-14 overflow-hidden rounded-xl p-7 sm:p-10"
-            style={{ "--dab": "#96b94d" } as React.CSSProperties}
+            style={{ "--dab": "#10b981" } as React.CSSProperties}
           >
             {/* faint brush glow */}
             <div
@@ -75,7 +75,7 @@ export function Security() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Read the Cobra Audits report (opens in a new tab)"
-                            className="group/report inline-flex items-center gap-1.5 rounded-[5px_3px_6px_2px] border border-sienna/50 bg-rust/15 px-2.5 py-1.5 text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-sienna hover:bg-rust/30 hover:shadow-[0_0_20px_rgba(150, 185, 77,0.28)]"
+                            className="group/report inline-flex items-center gap-1.5 rounded-[5px_3px_6px_2px] border border-sienna/50 bg-rust/15 px-2.5 py-1.5 text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-sienna hover:bg-rust/30 hover:shadow-[0_0_20px_rgba(16,185,129,0.28)]"
                           >
                             Report
                             <ArrowUpRight
@@ -136,7 +136,7 @@ export function Security() {
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
           {/* competitive record */}
           <Reveal delay={0.12}>
-            <div className="paint-dab painted-panel h-full rounded-xl p-6 sm:p-8" style={{ "--dab": "#b8d36b" } as React.CSSProperties}>
+            <div className="paint-dab painted-panel h-full rounded-xl p-6 sm:p-8" style={{ "--dab": "#34d399" } as React.CSSProperties}>
               <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-moss">
                 Competitive record
               </h3>
@@ -184,7 +184,7 @@ export function Security() {
                   className="paint-dab painted-panel hover-lift group block rounded-xl p-6 sm:p-7"
                   style={
                     {
-                      "--dab": i === 0 ? "#b8d36b" : "#96b94d",
+                      "--dab": i === 0 ? "#34d399" : "#10b981",
                     } as React.CSSProperties
                   }
                 >

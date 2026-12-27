@@ -10,11 +10,11 @@ import { Reveal } from "./reveal";
 
 /* One impasto dab color per role, pulled from the painting */
 const dabColors = [
-  "#b8d36b",
-  "#96b94d",
-  "#d1e69d",
-  "#96b94d",
-  "#b8d36b",
+  "#34d399",
+  "#10b981",
+  "#6ee7b7",
+  "#10b981",
+  "#34d399",
 ];
 
 export function Experience() {
@@ -58,7 +58,7 @@ export function Experience() {
                     aria-hidden="true"
                     className="absolute left-0 top-1.5 h-[15px] w-[15px] rounded-[62%_38%_55%_45%] shadow-[0_0_14px_rgba(0,0,0,0.45)]"
                     style={{
-                      background: `linear-gradient(135deg, ${dabColors[i % dabColors.length]}, color-mix(in srgb, ${dabColors[i % dabColors.length]} 45%, #e4f0bf))`,
+                      background: `linear-gradient(135deg, ${dabColors[i % dabColors.length]}, color-mix(in srgb, ${dabColors[i % dabColors.length]} 45%, #a7f3d0))`,
                     }}
                     initial={false}
                     whileInView={{ scale: [0.3, 1], rotate: [-30, 0] }}
@@ -122,7 +122,7 @@ export function Experience() {
             <Reveal delay={0.1}>
               <div
                 className="paint-dab painted-panel rounded-lg p-6 sm:p-7"
-                style={{ "--dab": "#b8d36b" } as React.CSSProperties}
+                style={{ "--dab": "#34d399" } as React.CSSProperties}
               >
                 <h3 className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.3em] text-lavender">
                   <PaintedIcon icon={GraduationCap} className="text-lavender" />
@@ -152,7 +152,7 @@ export function Experience() {
             <Reveal delay={0.18}>
               <div
                 className="paint-dab painted-panel rounded-lg p-6 sm:p-7"
-                style={{ "--dab": "#96b94d" } as React.CSSProperties}
+                style={{ "--dab": "#10b981" } as React.CSSProperties}
               >
                 <h3 className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.3em] text-aqua">
                   <PaintedIcon icon={Wrench} className="text-aqua" />

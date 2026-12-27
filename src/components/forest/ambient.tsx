@@ -46,9 +46,9 @@ export function ForestAmbient() {
     const spriteCtx = sprite.getContext("2d");
     if (spriteCtx) {
       const gradient = spriteCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      gradient.addColorStop(0, "rgba(220, 237, 166, 1)");
-      gradient.addColorStop(0.25, "rgba(184, 211, 107, .45)");
-      gradient.addColorStop(1, "rgba(150, 185, 77, 0)");
+      gradient.addColorStop(0, "rgba(134, 239, 172, 1)");
+      gradient.addColorStop(0.25, "rgba(52, 211, 153, .45)");
+      gradient.addColorStop(1, "rgba(16, 185, 129, 0)");
       spriteCtx.fillStyle = gradient;
       spriteCtx.fillRect(0, 0, 32, 32);
     }
@@ -68,13 +68,13 @@ export function ForestAmbient() {
           ctx.rotate(p.rotation + time * p.speed * 0.5);
           ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.sin(time * p.speed + p.phase)));
           const s = 3.5 + p.size * 2.2;
-          ctx.fillStyle = `rgba(132, 157, 65, ${0.35 + edge * 0.4})`;
+          ctx.fillStyle = `rgba(52, 150, 91, ${0.35 + edge * 0.4})`;
           ctx.beginPath();
           ctx.moveTo(-s, 0);
           ctx.quadraticCurveTo(0, -s * 0.9, s, 0);
           ctx.quadraticCurveTo(0, s * 0.9, -s, 0);
           ctx.fill();
-          ctx.strokeStyle = "rgba(209, 230, 157, .35)";
+          ctx.strokeStyle = "rgba(110, 231, 160, .35)";
           ctx.lineWidth = 0.6;
           ctx.beginPath();
           ctx.moveTo(-s, 0);
@@ -91,7 +91,7 @@ export function ForestAmbient() {
       for (const r of ripples) {
         ctx.beginPath();
         ctx.arc(r.x, r.y, 8 + r.age * 150, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(184, 211, 107, ${Math.max(0, 0.35 * (1 - r.age / 1.3))})`;
+        ctx.strokeStyle = `rgba(52, 211, 153, ${Math.max(0, 0.35 * (1 - r.age / 1.3))})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }

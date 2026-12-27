@@ -9,7 +9,7 @@ import { PaintedIcon } from "./painted-icon";
 import { Reveal } from "./reveal";
 
 const roleIcons = [Compass, Route, Users];
-const roleDabs = ["#b8d36b", "#96b94d", "#d1e69d"];
+const roleDabs = ["#34d399", "#10b981", "#6ee7b7"];
 
 export function AiSafety() {
   return (
@@ -84,10 +84,10 @@ export function AiSafety() {
                   {
                     "--dab":
                       i % 3 === 0
-                        ? "#96b94d"
+                        ? "#10b981"
                         : i % 3 === 1
-                          ? "#b8d36b"
-                          : "#b8d36b",
+                          ? "#34d399"
+                          : "#34d399",
                   } as React.CSSProperties
                 }
               >
