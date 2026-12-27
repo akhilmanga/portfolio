@@ -28,7 +28,7 @@ export function Footer() {
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.21, 0.65, 0.16, 1] }}
         >
-          AKHIL <span className="italic text-haze">MANGA</span>
+          AKHIL <span className="ml-[0.18em] italic text-haze">MANGA</span>
           {pulse > 0 && !reduce && (
             <motion.span
               key={pulse}

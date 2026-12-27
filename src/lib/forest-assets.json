@@ -52,7 +52,7 @@
     ]
   },
   "foliage-left": {
-    "hash": "ce83800a11a1cda6fcdb818610c3555e3182c390b7c99c23a527d55b510041ef",
+    "hash": "84a792294766e5a1579083b2752a5874bae833ffe5a4976cb3922f98c2baedd2",
     "width": 390,
     "height": 350,
     "custom": false,
@@ -65,9 +65,9 @@
     "avif": []
   },
   "foliage-right": {
-    "hash": "474854184740d00980448570e9d02ea5e8e6a245859c01dbbc490344a01abe5e",
+    "hash": "9912b924eb34dab9c52eee5e21cad14c5fa58a8dc883f81669e1acad8c99ac78",
     "width": 359,
-    "height": 418,
+    "height": 400,
     "custom": false,
     "webp": [
       {
@@ -78,7 +78,7 @@
     "avif": []
   },
   "canopy": {
-    "hash": "3ca6d0aeaf317113f6b0664ae62b94d98f192c5a28483571768d7ebe16b8d5b3",
+    "hash": "995abf45402d46f478edb0eacd260fc5c100e5740f8cc1dfb9d7a16debafec74",
     "width": 1024,
     "height": 250,
     "custom": false,

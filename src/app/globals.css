@@ -778,7 +778,7 @@ body {
 
 .ai-forest-vista {
   position: relative;
-  min-height: 680px;
+  min-height: 780px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -835,7 +835,7 @@ body {
 @media (max-width: 767px) {
   .forest-hero-shade {
     background:
-      radial-gradient(ellipse 95% 48% at 50% 49%, rgba(5,10,7,.91) 0%, rgba(5,10,7,.86) 65%, rgba(5,10,7,.25) 100%),
+      radial-gradient(ellipse 95% 48% at 50% 49%, rgba(5,10,7,.84) 0%, rgba(5,10,7,.78) 55%, rgba(5,10,7,.12) 100%),
       linear-gradient(180deg, rgba(5,10,7,.8), transparent 20%, transparent 75%, #050a07);
   }
   .forest-hero-foliage { width: 48%; opacity: .5; }
@@ -866,4 +866,81 @@ body {
 }
 @media (prefers-reduced-transparency: reduce) {
   .painted-panel, .forest-nav { background: #09130d; backdrop-filter: none; }
+}
+
+/* Move landscape shading into WebGL so interactive particles remain bright. */
+.forest-hero:has(.forest-scene[data-ready="true"]) .forest-hero-shade,
+.ai-forest-vista:has(.forest-scene[data-ready="true"]) .ai-forest-shade {
+  opacity: 0;
+}
+.forest-hero-shade, .ai-forest-shade { transition: opacity .8s ease; }
+
+#about > div.relative,
+#experience > div.relative,
+#projects > div.relative,
+#contact > div.relative {
+  background: none;
+  isolation: isolate;
+}
+#about > div.relative::before,
+#experience > div.relative::before,
+#projects > div.relative::before,
+#contact > div.relative::before {
+  content: "";
+  position: absolute;
+  inset: -70px -100px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, rgba(5,10,7,.96) 0%, rgba(5,10,7,.92) 72%, rgba(5,10,7,0) 100%);
+}
+/* Keep text itself on a consistently dark surface. */
+.forest-section :is(h2, h3, p, li, label) {
+  text-shadow: 0 1px 3px #050a07, 0 0 12px #050a07;
+}
+.ai-forest-vista .max-w-3xl {
+  position: relative;
+  isolation: isolate;
+}
+.ai-forest-vista .max-w-3xl::before {
+  content: "";
+  position: absolute;
+  inset: -60px -70px;
+  z-index: -1;
+  background: radial-gradient(ellipse, rgba(5,10,7,.92) 0%, rgba(5,10,7,.85) 55%, rgba(5,10,7,0) 100%);
+  pointer-events: none;
+}
+
+.forest-edge-canopy {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 45%, transparent 100%);
+}
+.forest-edge {
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 72%);
+}
+.forest-footer-name {
+  font-size: clamp(2.5rem, 10vw, 8.5rem);
+  white-space: nowrap;
+  background: radial-gradient(ellipse closest-side, rgba(5,10,7,.95), rgba(5,10,7,.85) 65%, rgba(5,10,7,0));
+  padding: 70px 20px;
+}
+.forest-ambient { opacity: .65; }
+
+.ai-forest-vista .max-w-3xl::before {
+  background: radial-gradient(ellipse closest-side, rgba(5,10,7,.92) 0%, rgba(5,10,7,.78) 60%, rgba(5,10,7,0) 100%);
+}
+@media (max-width: 767px) {
+  .ai-forest-vista .max-w-3xl::before {
+    inset: -100px -60px -120px;
+    background: linear-gradient(180deg, transparent, rgba(5,10,7,.88) 25%, rgba(5,10,7,.88) 72%, transparent);
+  }
+}
+
+.ai-forest-vista .max-w-3xl::before {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .ai-forest-shade {
+    background:
+      radial-gradient(ellipse 43% 34% at 27% 50%, rgba(5,10,7,.92), rgba(5,10,7,.75) 45%, transparent 100%),
+      linear-gradient(180deg, #050a07 0%, transparent 18%, transparent 75%, #050a07 100%);
+  }
 }

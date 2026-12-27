@@ -59,6 +59,10 @@ void main() {
   else scale.x = screenAspect / uImageAspect;
 
   vec2 uv = (vUv - 0.5) * scale / 1.075 + 0.5;
+  // Preserve the upper stone arches when a wide viewport crops the image.
+  if (uArches > 0.5 && scale.y < 1.0) {
+    uv.y += (1.0 - scale.y / 1.075) * 0.32;
+  }
   vec2 top = vec2(uv.x, 1.0 - uv.y);
 
   // Foreground edges move farther than the distant canopy.
@@ -125,6 +129,24 @@ void main() {
   float rayFall = exp(-length(ld) * 1.65);
   c += vec3(0.055, 0.14, 0.075) * rays * rayFall * (0.65 + 0.35 * sin(uTime * 0.45));
 
+  if (uArches < 0.5) {
+    vec2 q = (vUv - vec2(0.5, 0.51)) / mix(vec2(0.43, 0.43), vec2(0.95, 0.48), step(screenAspect, 1.0));
+    float shade = 1.0 - smoothstep(0.35, 1.15, length(q));
+    c = mix(c, vec3(0.0196, 0.0392, 0.0275), shade * mix(0.88, 0.80, step(screenAspect, 1.0)));
+    float bottom = 1.0 - smoothstep(0.0, 0.28, vUv.y);
+    c = mix(c, vec3(0.0196, 0.0392, 0.0275), bottom);
+    float upper = smoothstep(0.82, 1.0, vUv.y);
+    c = mix(c, vec3(0.0196, 0.0392, 0.0275), upper * 0.72);
+  } else {
+    vec2 reading = (vUv - vec2(0.27, 0.50)) / vec2(0.43, 0.34);
+    float localShade = 1.0 - smoothstep(0.35, 1.15, length(reading));
+    float mobileShade = step(screenAspect, 1.4);
+    float shade = mix(0.12 + localShade * 0.80, mix(0.20, 0.90, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
+    c = mix(c, vec3(0.0196, 0.0392, 0.0275), shade);
+    float edges = max(1.0 - smoothstep(0.0, 0.25, vUv.y), smoothstep(0.85, 1.0, vUv.y));
+    c = mix(c, vec3(0.0196, 0.0392, 0.0275), edges);
+  }
+
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -179,7 +201,7 @@ void main() {
   clip.xy += offset * clip.w;
   gl_Position = clip;
   gl_PointSize = aSize * uDpr * (uMode > 0.5 ? clamp(7.0 / clip.w, 0.65, 1.5) : 1.0);
-  vAlpha = (0.45 + 0.55 * (0.5 + 0.5 * sin(uTime * 1.3 + aSeed * 80.0))) * (0.35 + 0.65 * t);
+  vAlpha = (0.7 + 0.3 * (0.5 + 0.5 * sin(uTime * 1.3 + aSeed * 80.0))) * (0.35 + 0.65 * t);
   vSeed = aSeed;
 }`;
 
@@ -344,7 +366,7 @@ export function createForestScene(options: SceneOptions) {
       textWidth = range.getBoundingClientRect().width || textWidth;
     }
     const rx = Math.min(0.94, Math.max(mobile ? 0.88 : 0.58, (textWidth / width) * 1.22));
-    const ry = mobile ? 0.20 : 0.30;
+    const ry = mobile ? 0.30 : 0.34;
 
     for (let i = 0; i < count; i++) {
       const r = ringData[i];
@@ -366,7 +388,7 @@ export function createForestScene(options: SceneOptions) {
 
   for (let i = 0; i < count; i++) {
     seeds[i] = random();
-    sizes[i] = (mobile ? 3.0 : 3.2) + random() * (mobile ? 3.5 : 4.8);
+    sizes[i] = (mobile ? 3.5 : 4.5) + random() * (mobile ? 4.0 : 6.0);
     let p = new THREE.Vector3();
 
     if (kind === "security") {
@@ -394,7 +416,7 @@ export function createForestScene(options: SceneOptions) {
           p.y -= 0.25;
         }
       }
-      sizes[i] *= 0.85;
+      sizes[i] *= 1.0;
       starts[i * 3] = p.x * 1.8 + (random() - 0.5);
       starts[i * 3 + 1] = p.y * 1.8 + (random() - 0.5);
       starts[i * 3 + 2] = p.z * 1.8;
@@ -437,7 +459,7 @@ export function createForestScene(options: SceneOptions) {
       new THREE.LineBasicMaterial({
         color: 0x10b981,
         transparent: true,
-        opacity: 0.22,
+        opacity: 0.38,
         depthTest: false,
         depthWrite: false,
         blending: THREE.AdditiveBlending,

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import type { ReactNode } from "react";
 
 /**
@@ -24,6 +25,9 @@ export function SectionHeading({
   className?: string;
 }) {
   const centered = align === "center";
+  const titleRef = useRef<HTMLDivElement>(null);
+  const titleVisible = useInView(titleRef, { once: true, margin: "0px 0px -40px 0px" });
+  const reduce = useReducedMotion();
   return (
     <div
       className={`${centered ? "mx-auto text-center" : ""} max-w-3xl ${className}`}
@@ -103,11 +107,10 @@ export function SectionHeading({
       </motion.p>
 
       {/* Title rising out of a masked line */}
-      <div className="-mt-1 overflow-hidden pb-2 pt-1">
+      <div ref={titleRef} className="-mt-1 overflow-hidden pb-2 pt-1">
         <motion.h2
           initial={{ y: "112%", rotate: 2.5, opacity: 0.4 }}
-          whileInView={{ y: 0, rotate: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
+          animate={titleVisible || reduce ? { y: 0, rotate: 0, opacity: 1 } : { y: "112%", rotate: 2.5, opacity: 0.4 }}
           transition={{
             duration: 0.95,
             delay: 0.08,

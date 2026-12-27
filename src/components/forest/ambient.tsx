@@ -41,6 +41,18 @@ export function ForestAmbient() {
       rotation: Math.random() * Math.PI * 2,
     }));
 
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 32;
+    const spriteCtx = sprite.getContext("2d");
+    if (spriteCtx) {
+      const gradient = spriteCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gradient.addColorStop(0, "rgba(134, 239, 172, 1)");
+      gradient.addColorStop(0.25, "rgba(52, 211, 153, .45)");
+      gradient.addColorStop(1, "rgba(16, 185, 129, 0)");
+      spriteCtx.fillStyle = gradient;
+      spriteCtx.fillRect(0, 0, 32, 32);
+    }
+
     function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
@@ -49,7 +61,7 @@ export function ForestAmbient() {
         const y = p.y * height + p.oy;
         // Keep the central reading area calmer.
         const edge = Math.min(1, Math.abs(p.x - 0.5) * 2);
-        const alpha = (0.25 + edge * 0.55) * (0.55 + 0.45 * Math.sin(time * 1.4 + p.phase));
+        const alpha = (0.12 + edge * 0.68) * (0.55 + 0.45 * Math.sin(time * 1.4 + p.phase));
         if (p.leaf) {
           ctx.save();
           ctx.translate(x, y);
@@ -71,12 +83,9 @@ export function ForestAmbient() {
           ctx.restore();
         } else {
           const r = p.size * 3.5;
-          const gradient = ctx.createRadialGradient(x, y, 0, x, y, r);
-          gradient.addColorStop(0, `rgba(134, 239, 172, ${alpha})`);
-          gradient.addColorStop(0.25, `rgba(52, 211, 153, ${alpha * 0.45})`);
-          gradient.addColorStop(1, "rgba(16, 185, 129, 0)");
-          ctx.fillStyle = gradient;
-          ctx.fillRect(x - r, y - r, r * 2, r * 2);
+          ctx.globalAlpha = Math.max(0, alpha);
+          ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+          ctx.globalAlpha = 1;
         }
       }
       for (const r of ripples) {

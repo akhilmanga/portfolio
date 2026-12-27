@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useInView, useMotionValue, useSpring } from "framer-motion";
+import { useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 export function Counter({
   value,
@@ -20,10 +20,15 @@ export function Counter({
     damping: 32,
     stiffness: 90,
   });
+  const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: "-40px" });
 
   useEffect(() => {
     if (inView) {
+      if (reduce) {
+        springValue.jump(value);
+        if (ref.current) ref.current.textContent = `${prefix}${value.toLocaleString("en-US")}${suffix}`;
+      }
       motionValue.set(value);
     }
   }, [inView, value, motionValue]);

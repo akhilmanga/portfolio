@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 
 /**
@@ -20,6 +20,7 @@ export function PaintedIcon({
   delay?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: "-30px" });
 
   return (
@@ -28,7 +29,7 @@ export function PaintedIcon({
       aria-hidden="true"
       initial={{ scale: 0.4, rotate: -14, opacity: 0 }}
       animate={
-        inView
+        inView || reduce
           ? { scale: 1, rotate: 0, opacity: 1 }
           : { scale: 0.4, rotate: -14, opacity: 0 }
       }

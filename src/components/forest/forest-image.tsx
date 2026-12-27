@@ -40,6 +40,7 @@ export function ForestImage({
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
         className={className}
+        style={name === "arches" ? { objectPosition: "50% 18%" } : undefined}
       />
     </picture>
   );
