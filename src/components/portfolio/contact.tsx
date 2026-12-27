@@ -1,6 +1,6 @@
 "use client";
 
-import { ForestDivider, ForestEdges } from "../forest/decorations";
+import { ForestEdges } from "../forest/decorations";
 import { useState, type FormEvent } from "react";
 import {
   Mail,
@@ -290,7 +290,6 @@ export function Contact() {
           </Reveal>
         </div>
       </div>
-      <ForestDivider />
     </section>
   );
 }

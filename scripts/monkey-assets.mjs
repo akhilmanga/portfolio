@@ -9,25 +9,14 @@ const poses = {
   grin: [0.385, 0.49],
   scratch: [0.385, 0.49],
   think: [0.385, 0.49],
-  "banana-hold": [0.355, 0.46],
-  "banana-eat": [0.355, 0.50],
-  "climb-a": [0.335, 0.48],
-  "climb-b": [0.465, 0.48],
-  "down-a": [0.385, 0.55],
-  "down-b": [0.385, 0.50],
-  "climb-c": [0.36, 0.48],
-  "down-c": [0.45, 0.50],
+  "climb-a": [0.35, 0.5],
+  "climb-b": [0.38, 0.5],
+  "down-a": [0.43, 0.53],
+  "down-b": [0.44, 0.53],
+  "climb-c": [0.37, 0.53],
+  "down-c": [0.43, 0.52],
   present: [0.385, 0.49],
-  "walk-a": [0.60, 0.698],
-  "walk-b": [0.58, 0.710],
-  "walk-c": [0.56, 0.707],
-  hang: [0.50, 0.10],
-  "wave-a": [0.52, 0.855],
-  "wave-b": [0.52, 0.855],
-  leap: [0.51, 0.48],
-  crouch: [0.55, 0.712],
-  kick: [0.50, 0.48],
-  tuck: [0.50, 0.50],
+  "wave-a": [0.37, 0.51],
 };
 
 const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -92,6 +81,9 @@ for (const [name, anchor] of Object.entries(poses)) {
     height: targetH,
     size: Number((w / width).toFixed(4)),
     anchorX: Number(((anchor[0] * width - minX) / w).toFixed(4)),
+    sourceX: minX,
+    sourceY: minY,
+    sourceSize: width,
     anchorY: Number(((anchor[1] * height - minY) / h).toFixed(4)),
   };
 }
@@ -150,58 +142,6 @@ for (const [name, anchor] of Object.entries(poses)) {
   }
   await sharp(out, { raw: { width: w, height: h, channels: 4 } })
     .webp({ quality: 90, alphaQuality: 100 }).toFile("public/images/monkey/branch.webp");
-}
-// Horizontal branch: crop the empty area and blend the ends for seamless tiling.
-{
-  const { data, info } = await sharp("assets/monkey/horizontal-branch.jpg")
-    .removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width, height } = info;
-  const bg = [data[0], data[1], data[2]];
-  const bgKey = Math.min(bg[0], bg[2]) - bg[1];
-  const top = Math.round(height * 0.29);
-  const h = Math.round(height * 0.38);
-  const overlap = Math.round(width * 0.08);
-  const w = width - overlap;
-  const rgba = new Float32Array(width * h * 4);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < width; x++) {
-      const i = ((top + y) * width + x) * 3;
-      const r = data[i], g = data[i + 1], b = data[i + 2];
-      const key = Math.min(r, b) - g;
-      const alpha = 1 - clamp((key - 35) / Math.max(1, bgKey - 75));
-      let rgb = [r, g, b];
-      if (alpha > 0 && alpha < 1) {
-        rgb = rgb.map((v, c) => clamp((v - (1 - alpha) * bg[c]) / 255 / alpha) * 255);
-      }
-      const spill = Math.min(rgb[0], rgb[2]) - rgb[1];
-      if (alpha > 0 && spill > 12) {
-        rgb[0] -= spill - 12;
-        rgb[2] -= spill - 12;
-      }
-      const j = (y * width + x) * 4;
-      rgba[j] = rgb[0]; rgba[j + 1] = rgb[1]; rgba[j + 2] = rgb[2]; rgba[j + 3] = alpha;
-    }
-  }
-  const out = Buffer.alloc(w * h * 4);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = (y * width + x) * 4;
-      const j = (y * w + x) * 4;
-      if (x < overlap) {
-        const k = (y * width + w + x) * 4;
-        const t = x / overlap;
-        const a1 = rgba[k + 3] * (1 - t), a2 = rgba[i + 3] * t;
-        const a = a1 + a2;
-        for (let c = 0; c < 3; c++) out[j + c] = a > 0 ? Math.round((rgba[k + c] * a1 + rgba[i + c] * a2) / a) : 0;
-        out[j + 3] = Math.round(a * 255);
-      } else {
-        for (let c = 0; c < 3; c++) out[j + c] = Math.round(rgba[i + c]);
-        out[j + 3] = Math.round(rgba[i + 3] * 255);
-      }
-    }
-  }
-  await sharp(out, { raw: { width: w, height: h, channels: 4 } })
-    .webp({ quality: 92, alphaQuality: 100 }).toFile("public/images/monkey/horizontal-branch.webp");
 }
 await fs.writeFile("src/lib/monkey-assets.json", JSON.stringify(manifest, null, 2) + "\n");
 

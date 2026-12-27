@@ -25,7 +25,6 @@ export default function Home() {
         <Nav />
         <main className="relative z-[2] flex-1">
           <Hero />
-          <ForestDivider flip />
           <About />
           <ForestDivider />
           <Experience />

@@ -2,7 +2,7 @@ import { ForestImage } from "./forest-image";
 
 export function ForestDivider({ flip = false }: { flip?: boolean }) {
   return (
-    <div aria-hidden="true" data-horizontal-branch="" className={`forest-divider ${flip ? "is-flipped" : ""}`}>
+    <div aria-hidden="true" className={`forest-divider ${flip ? "is-flipped" : ""}`}>
       <div className="forest-divider-left" data-forest-parallax="18">
         <div className="forest-sway">
           <ForestImage name="foliage-left" sizes="(max-width: 767px) 55vw, 30vw" />
