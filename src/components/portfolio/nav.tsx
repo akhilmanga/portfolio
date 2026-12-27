@@ -7,6 +7,7 @@ import { navLinks } from "@/lib/data";
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -15,9 +16,23 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px" }
+    );
+    document.querySelectorAll("main section[id]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      data-scrolled={scrolled || open}
+      className={`forest-nav fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "border-b border-cream/10 bg-canvas/85 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
@@ -45,6 +60,7 @@ export function Nav() {
             <li key={link.href}>
               <a
                 href={link.href}
+                aria-current={active === link.href ? "location" : undefined}
                 className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-ink-dim transition-colors duration-300 hover:text-cream"
               >
                 {link.label}

@@ -7,29 +7,31 @@ import { AiSafety } from "@/components/portfolio/ai-safety";
 import { Projects } from "@/components/portfolio/projects";
 import { Contact } from "@/components/portfolio/contact";
 import { Footer } from "@/components/portfolio/footer";
-import { BranchDivider } from "@/components/portfolio/branch-divider";
-import { PaintFilters } from "@/components/portfolio/paint-filters";
 import { ResumeViewerProvider } from "@/components/portfolio/resume-viewer";
 import { DownloadCode } from "@/components/portfolio/download-code";
+import { ForestAmbient } from "@/components/forest/ambient";
+import { ForestScrollMotion } from "@/components/forest/scroll-motion";
+import { ForestDivider } from "@/components/forest/decorations";
 
 export default function Home() {
   return (
     <ResumeViewerProvider>
-      <div className="flex min-h-screen flex-col">
-        <PaintFilters />
+      <div className="forest-site relative flex min-h-screen flex-col">
+        <ForestAmbient />
+        <ForestScrollMotion />
         <Nav />
-        <main className="flex-1">
+        <main className="relative z-[2] flex-1">
           <Hero />
           <About />
-          <BranchDivider tone="fern" />
+          <ForestDivider />
           <Experience />
-          <BranchDivider tone="rust" />
+          <ForestDivider flip />
           <Security />
-          <BranchDivider tone="aqua" />
+          <ForestDivider />
           <AiSafety />
-          <BranchDivider tone="fern" />
+          <ForestDivider flip />
           <Projects />
-          <BranchDivider tone="rust" />
+          <ForestDivider />
           <Contact />
         </main>
         <Footer />

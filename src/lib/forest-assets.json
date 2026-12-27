@@ -1,0 +1,97 @@
+{
+  "rainforest": {
+    "hash": "a425384cd46fc7299aa6660214a6c882de1ea526a83aae7ebeeeef9fd3ff846e",
+    "width": 1024,
+    "height": 768,
+    "custom": false,
+    "webp": [
+      {
+        "width": 640,
+        "src": "/images/forest/rainforest-640.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/rainforest-1024.webp"
+      }
+    ],
+    "avif": [
+      {
+        "width": 640,
+        "src": "/images/forest/rainforest-640.avif"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/rainforest-1024.avif"
+      }
+    ]
+  },
+  "arches": {
+    "hash": "a3b60db353528de331b91c2a76274dd91f39e72ca91679f4af773184d5a6fd77",
+    "width": 1024,
+    "height": 574,
+    "custom": false,
+    "webp": [
+      {
+        "width": 640,
+        "src": "/images/forest/arches-640.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/arches-1024.webp"
+      }
+    ],
+    "avif": [
+      {
+        "width": 640,
+        "src": "/images/forest/arches-640.avif"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/arches-1024.avif"
+      }
+    ]
+  },
+  "foliage-left": {
+    "hash": "ce83800a11a1cda6fcdb818610c3555e3182c390b7c99c23a527d55b510041ef",
+    "width": 390,
+    "height": 350,
+    "custom": false,
+    "webp": [
+      {
+        "width": 390,
+        "src": "/images/forest/foliage-left-390.webp"
+      }
+    ],
+    "avif": []
+  },
+  "foliage-right": {
+    "hash": "474854184740d00980448570e9d02ea5e8e6a245859c01dbbc490344a01abe5e",
+    "width": 359,
+    "height": 418,
+    "custom": false,
+    "webp": [
+      {
+        "width": 359,
+        "src": "/images/forest/foliage-right-359.webp"
+      }
+    ],
+    "avif": []
+  },
+  "canopy": {
+    "hash": "3ca6d0aeaf317113f6b0664ae62b94d98f192c5a28483571768d7ebe16b8d5b3",
+    "width": 1024,
+    "height": 250,
+    "custom": false,
+    "webp": [
+      {
+        "width": 640,
+        "src": "/images/forest/canopy-640.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/forest/canopy-1024.webp"
+      }
+    ],
+    "avif": []
+  }
+}

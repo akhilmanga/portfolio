@@ -1,5 +1,7 @@
 "use client";
 
+import { ForestScene } from "../forest/forest-scene";
+import { ForestEdges } from "../forest/decorations";
 import { ArrowUpRight, Compass, Route, Users, Sprout } from "lucide-react";
 import { focusRoles, fellowships, aiSafetyCards } from "@/lib/data";
 import { SectionHeading } from "./section-heading";
@@ -7,16 +9,19 @@ import { PaintedIcon } from "./painted-icon";
 import { Reveal } from "./reveal";
 
 const roleIcons = [Compass, Route, Users];
-const roleDabs = ["#8a9a3a", "#7ac4ce", "#d8a0c0"];
+const roleDabs = ["#34d399", "#10b981", "#6ee7b7"];
 
 export function AiSafety() {
   return (
     <section
       id="ai-safety"
       aria-label="AI safety"
-      className="relative scroll-mt-24 py-24 sm:py-32"
+      className="forest-section relative isolate scroll-mt-24 overflow-hidden pb-24 sm:pb-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="ai-forest-vista">
+        <ForestScene kind="arches" />
+        <div aria-hidden="true" className="ai-forest-shade" />
+        <div className="relative z-[2] mx-auto w-full max-w-7xl px-5 sm:px-8">
         <SectionHeading
           index="04"
           eyebrow="AI Safety"
@@ -29,6 +34,11 @@ export function AiSafety() {
           lead="Looking for full-time opportunities at AI safety orgs"
         />
 
+        </div>
+      </div>
+
+      <ForestEdges />
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         {/* Focus roles */}
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {focusRoles.map((focus, i) => {
@@ -74,10 +84,10 @@ export function AiSafety() {
                   {
                     "--dab":
                       i % 3 === 0
-                        ? "#7ac4ce"
+                        ? "#10b981"
                         : i % 3 === 1
-                          ? "#8a9a3a"
-                          : "#b8a8d0",
+                          ? "#34d399"
+                          : "#34d399",
                   } as React.CSSProperties
                 }
               >

@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { ForestImage } from "../forest/forest-image";
+import { ForestEdges } from "../forest/decorations";
 import { ArrowUpRight, NotebookPen } from "lucide-react";
 import { projectsBlurb, profile } from "@/lib/data";
 import { SectionHeading } from "./section-heading";
@@ -13,9 +14,10 @@ export function Projects() {
     <section
       id="projects"
       aria-label="Projects"
-      className="relative scroll-mt-24 py-24 sm:py-32"
+      className="forest-section relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <ForestEdges />
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           index="05"
           eyebrow="Projects"
@@ -23,19 +25,13 @@ export function Projects() {
         />
 
         <Reveal delay={0.12}>
-          <div className="paint-dab painted-panel relative mt-12 overflow-hidden rounded-xl" style={{ "--dab": "#7ac4ce" } as React.CSSProperties}>
-            {/* The pool painting */}
+          <div className="paint-dab painted-panel relative mt-12 overflow-hidden rounded-xl" style={{ "--dab": "#10b981" } as React.CSSProperties}>
+            {/* Emerald forest landscape */}
             <div className="absolute inset-0" aria-hidden="true">
-              <Image
-                src="/images/pool-strip.jpg"
-                alt=""
-                fill
-                quality={85}
-                sizes="(max-width: 1280px) 100vw, 1216px"
-                className="object-cover object-bottom opacity-45"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-canvas via-canvas/72 to-canvas/35" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_80%_at_50%_0%,transparent_20%,rgba(16,27,14,0.6)_100%)]" />
+              <div className="projects-forest-image" data-forest-parallax="25">
+                <ForestImage name="arches" className="forest-background forest-grade-arches" sizes="(max-width: 1280px) 100vw, 1216px" />
+              </div>
+              <div className="projects-forest-shade absolute inset-0" />
             </div>
 
             <div className="relative flex min-h-[440px] flex-col items-start justify-between gap-10 p-7 sm:p-12 lg:flex-row lg:items-end">

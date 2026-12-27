@@ -4,7 +4,7 @@ type Variant = "cream" | "rust" | "outline";
 
 const variantClasses: Record<Variant, string> = {
   cream: "text-canvas-deep",
-  rust: "text-daisy",
+  rust: "text-canvas-deep",
   outline: "text-cream",
 };
 

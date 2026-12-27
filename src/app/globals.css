@@ -48,65 +48,65 @@
 @theme {
   /* ---- Rich paint palette (vintage oil landscape) ---- */
   /* Canvas & grounds */
-  --color-canvas: #101b0e; /* deep green-black ground */
-  --color-canvas-deep: #0a1209; /* darker vignette */
-  --color-panel: #1a2a14; /* painted panel base */
-  --color-panel-warm: #24150d; /* warm umber panel */
+  --color-canvas: #050a07; /* deep green-black ground */
+  --color-canvas-deep: #030704; /* darker vignette */
+  --color-panel: #09130d; /* painted panel base */
+  --color-panel-warm: #09130d; /* warm umber panel */
 
   /* Greens */
-  --color-pine: #2e4a1e; /* dark forest green */
-  --color-fern: #5a6e2e; /* mid olive */
-  --color-moss: #8a9a3a; /* sunlit yellow-green */
+  --color-pine: #123d25; /* dark forest green */
+  --color-fern: #167a48; /* mid olive */
+  --color-moss: #34d399; /* sunlit yellow-green */
 
   /* Lights */
-  --color-cream: #f5e6c8; /* warm cream — primary highlight */
-  --color-haze: #e8d9a8; /* golden haze */
-  --color-daisy: #f5f2e8; /* daisy white */
-  --color-ink: #e9dfc3; /* body text cream */
-  --color-ink-dim: #b0a88b; /* muted text */
+  --color-cream: #f0f7f1; /* warm cream — primary highlight */
+  --color-haze: #6ee7b7; /* golden haze */
+  --color-daisy: #f0f7f1; /* daisy white */
+  --color-ink: #dce8df; /* body text cream */
+  --color-ink-dim: #b0c4b6; /* muted text */
 
   /* Accents from the painting */
-  --color-lavender: #b8a8d0; /* distant mountain */
-  --color-aqua: #7ac4ce; /* pool turquoise */
-  --color-teal: #3e8898; /* deep pool */
-  --color-rust: #c4523f; /* red-brown rock */
-  --color-sienna: #a85e42; /* warm rust highlight */
-  --color-bark: #4a3428; /* umber */
-  --color-rose: #d8a0c0; /* rhododendron pink */
+  --color-lavender: #6ee7b7; /* distant mountain */
+  --color-aqua: #34d399; /* pool turquoise */
+  --color-teal: #10b981; /* deep pool */
+  --color-rust: #34d399; /* red-brown rock */
+  --color-sienna: #6ee7b7; /* warm rust highlight */
+  --color-bark: #16452b; /* umber */
+  --color-rose: #6ee7b7; /* rhododendron pink */
 }
 
 :root {
   --radius: 0.75rem;
-  --background: #101b0e;
-  --foreground: #e9dfc3;
-  --card: #1a2a14;
-  --card-foreground: #e9dfc3;
-  --popover: #141f10;
-  --popover-foreground: #e9dfc3;
-  --primary: #f5e6c8;
-  --primary-foreground: #101b0e;
-  --secondary: #223318;
-  --secondary-foreground: #e9dfc3;
-  --muted: #1e2c16;
-  --muted-foreground: #b0a88b;
-  --accent: #26391c;
-  --accent-foreground: #f5e6c8;
+  --background: #050a07;
+  --foreground: #dce8df;
+  --card: #09130d;
+  --card-foreground: #f0f7f1;
+  --popover: #09130d;
+  --popover-foreground: #f0f7f1;
+  --primary: #34d399;
+  --primary-foreground: #050a07;
+  --secondary: #10251a;
+  --secondary-foreground: #f0f7f1;
+  --muted: #10251a;
+  --muted-foreground: #b0c4b6;
+  --accent: #123522;
+  --accent-foreground: #f0f7f1;
   --destructive: #c4523f;
-  --border: rgba(245, 230, 200, 0.12);
-  --input: rgba(245, 230, 200, 0.14);
-  --ring: #8a9a3a;
-  --chart-1: #8a9a3a;
-  --chart-2: #7ac4ce;
-  --chart-3: #c4523f;
-  --chart-4: #b8a8d0;
-  --chart-5: #d8a0c0;
-  --sidebar: #16220f;
-  --sidebar-foreground: #e9dfc3;
-  --sidebar-primary: #f5e6c8;
-  --sidebar-primary-foreground: #101b0e;
-  --sidebar-accent: #223318;
-  --sidebar-accent-foreground: #f5e6c8;
-  --sidebar-border: rgba(245, 230, 200, 0.12);
+  --border: rgba(167, 243, 208, 0.12);
+  --input: rgba(167, 243, 208, 0.14);
+  --ring: #34d399;
+  --chart-1: #34d399;
+  --chart-2: #10b981;
+  --chart-3: #6ee7b7;
+  --chart-4: #167a48;
+  --chart-5: #a7f3d0;
+  --sidebar: #09130d;
+  --sidebar-foreground: #f0f7f1;
+  --sidebar-primary: #34d399;
+  --sidebar-primary-foreground: #050a07;
+  --sidebar-accent: #123522;
+  --sidebar-accent-foreground: #f0f7f1;
+  --sidebar-border: rgba(167, 243, 208, 0.12);
   --sidebar-ring: #8a9a3a;
 }
 
@@ -194,17 +194,17 @@
 .painted-panel {
   position: relative;
   background:
-    linear-gradient(160deg, rgba(245, 230, 200, 0.045), rgba(245, 230, 200, 0.012) 55%),
+    linear-gradient(160deg, rgba(167, 243, 208, 0.045), rgba(167, 243, 208, 0.012) 55%),
     linear-gradient(180deg, #1c2c16, #16220f);
-  border: 1px solid rgba(245, 230, 200, 0.13);
+  border: 1px solid rgba(167, 243, 208, 0.13);
   box-shadow:
-    inset 0 1px 0 rgba(245, 230, 200, 0.07),
+    inset 0 1px 0 rgba(167, 243, 208, 0.07),
     inset 0 -14px 34px rgba(6, 10, 5, 0.5),
     0 18px 44px rgba(5, 9, 4, 0.45);
 }
 .painted-panel-warm {
   background:
-    linear-gradient(160deg, rgba(245, 230, 200, 0.05), rgba(245, 230, 200, 0.01) 55%),
+    linear-gradient(160deg, rgba(167, 243, 208, 0.05), rgba(167, 243, 208, 0.01) 55%),
     linear-gradient(180deg, #2a1a10, #1c110a);
 }
 /* Impasto dab in the corner of a panel, like a loaded brush touched down */
@@ -273,11 +273,11 @@
   box-shadow: 0 12px 28px rgba(5, 9, 4, 0.35);
 }
 .btn-paint-outline .btn-paint-bg {
-  background: rgba(245, 230, 200, 0.04);
-  box-shadow: inset 0 0 0 1.5px rgba(245, 230, 200, 0.5);
+  background: rgba(167, 243, 208, 0.04);
+  box-shadow: inset 0 0 0 1.5px rgba(167, 243, 208, 0.5);
 }
 .btn-paint-outline:hover .btn-paint-bg {
-  background: rgba(245, 230, 200, 0.1);
+  background: rgba(167, 243, 208, 0.1);
 }
 
 /* ---------- Brush underline ---------- */
@@ -310,9 +310,9 @@
   padding: 12px;
   background:
     linear-gradient(150deg, #3a2c1a, #241a10 40%, #2e2214);
-  border: 1px solid rgba(245, 230, 200, 0.22);
+  border: 1px solid rgba(167, 243, 208, 0.22);
   box-shadow:
-    inset 0 0 0 1px rgba(245, 230, 200, 0.1),
+    inset 0 0 0 1px rgba(167, 243, 208, 0.1),
     inset 0 2px 10px rgba(0, 0, 0, 0.55),
     0 30px 60px rgba(4, 8, 3, 0.6);
 }
@@ -450,7 +450,7 @@
   width: 6px;
 }
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(245, 230, 200, 0.16);
+  background: rgba(167, 243, 208, 0.16);
   border: none;
   border-radius: 999px;
 }
@@ -476,4 +476,394 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---------- Living rainforest theme ---------- */
+body {
+  background: #050a07;
+  color: #dce8df;
+}
+.forest-site {
+  background:
+    radial-gradient(ellipse at 0% 30%, rgba(10, 45, 25, .32), transparent 40%),
+    radial-gradient(ellipse at 100% 70%, rgba(8, 38, 22, .35), transparent 40%),
+    #050a07;
+}
+::selection { background: #34d399; color: #050a07; }
+::-webkit-scrollbar-track { background: #050a07; }
+::-webkit-scrollbar-thumb { background: #16452b; border-color: #050a07; }
+::-webkit-scrollbar-thumb:hover { background: #236b43; }
+
+.font-painterly, .font-painterly-gentle {
+  font-variation-settings: "SOFT" 20, "WONK" 0, "opsz" 100;
+}
+
+.forest-picture { display: contents; }
+.forest-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #050a07;
+}
+.forest-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.forest-grade-rainforest {
+  filter: saturate(.85) hue-rotate(28deg) brightness(.78);
+}
+.forest-grade-arches {
+  filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(2.4) brightness(.58);
+}
+.forest-webgl {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.forest-webgl.is-ready { opacity: 1; }
+
+.forest-hero { isolation: isolate; background: #050a07; }
+.forest-hero-shade {
+  background:
+    radial-gradient(ellipse 43% 43% at 50% 49%,
+      rgba(5, 10, 7, .91) 0%,
+      rgba(5, 10, 7, .86) 48%,
+      rgba(5, 10, 7, .55) 72%,
+      rgba(5, 10, 7, 0) 100%),
+    linear-gradient(180deg, rgba(5,10,7,.72) 0%, transparent 18%, transparent 72%, #050a07 100%);
+}
+.forest-title {
+  text-shadow: 0 4px 30px rgba(0,0,0,.65);
+}
+.forest-hero-foliage {
+  position: absolute;
+  bottom: -2%;
+  width: 25%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .65;
+  animation: forest-sway 9s ease-in-out infinite alternate;
+}
+.forest-hero-foliage-left { left: -3%; transform-origin: bottom left; }
+.forest-hero-foliage-right { right: -3%; transform-origin: bottom right; animation-delay: -4s; }
+
+.forest-ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+  opacity: .8;
+}
+.forest-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #10b981, #6ee7b7);
+  box-shadow: 0 0 12px rgba(52,211,153,.6);
+}
+
+.forest-section { background: transparent; }
+.forest-edges {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.forest-edge {
+  position: absolute;
+  bottom: -40px;
+  width: clamp(180px, 23vw, 420px);
+  opacity: .48;
+}
+.forest-edge-left { left: -9%; }
+.forest-edge-right { right: -9%; top: 5%; bottom: auto; transform: rotate(180deg); }
+.forest-edge-canopy {
+  position: absolute;
+  inset: -30px 0 auto;
+  opacity: .4;
+}
+.forest-edges img, .forest-divider img, .forest-hero-foliage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.forest-sway {
+  transform-origin: 50% 100%;
+  animation: forest-sway 8s ease-in-out infinite alternate;
+}
+.forest-sway-delayed { animation-delay: -3.5s; animation-duration: 11s; }
+@keyframes forest-sway {
+  from { transform: rotate(-1.1deg) translateX(-3px); }
+  to { transform: rotate(1.3deg) translateX(4px); }
+}
+
+.forest-divider {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.forest-divider-left, .forest-divider-right {
+  position: absolute;
+  bottom: -65px;
+  width: min(34vw, 480px);
+  opacity: .65;
+}
+.forest-divider-left { left: -4%; }
+.forest-divider-right { right: -4%; }
+.forest-divider.is-flipped .forest-divider-left { opacity: .45; }
+.forest-divider.is-flipped .forest-divider-right { opacity: .8; }
+.forest-divider-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 900px;
+  margin: auto;
+  width: 80%;
+}
+.forest-divider-line {
+  display: block;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(52,211,153,.45));
+  transform-origin: right;
+}
+.forest-divider-line:last-child {
+  background: linear-gradient(90deg, rgba(52,211,153,.45), transparent);
+  transform-origin: left;
+}
+.forest-divider-center svg { animation: forest-leaf 6s ease-in-out infinite alternate; }
+@keyframes forest-leaf {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+/* Reading surfaces */
+#about > div.relative,
+#experience > div.relative,
+#projects > div.relative,
+#contact > div.relative {
+  background: linear-gradient(90deg, rgba(5,10,7,.94), rgba(5,10,7,.88) 75%, rgba(5,10,7,.94));
+}
+.forest-reading {
+  background: rgba(5, 10, 7, .92);
+  border-radius: 16px;
+}
+
+.painted-panel, .painted-panel-warm {
+  position: relative;
+  background: linear-gradient(145deg, #09130d, #060e09);
+  border: 1px solid rgba(52, 211, 153, .17);
+  border-radius: 14px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.24), inset 0 1px 0 rgba(167,243,208,.035);
+  transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+.painted-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--light-x, 50%) var(--light-y, 50%), rgba(52,211,153,.09), transparent 70%);
+  transition: opacity .3s ease;
+}
+.painted-panel.is-lit { border-color: rgba(52,211,153,.43); }
+.painted-panel.is-lit::after { opacity: 1; }
+.paint-dab::before { display: none; }
+
+.hover-lift {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+.hover-lift:hover {
+  transform: perspective(1000px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  box-shadow: 0 22px 50px rgba(0,0,0,.35), 0 0 24px rgba(16,185,129,.08);
+}
+
+.btn-paint {
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(110,231,183,.2), 0 8px 30px rgba(16,185,129,.16);
+}
+.btn-paint .btn-paint-bg,
+.btn-paint:active .btn-paint-bg,
+.btn-paint-rust .btn-paint-bg {
+  background: linear-gradient(110deg, #34d399, #6ee7b7);
+  filter: none;
+  border-radius: inherit;
+}
+.btn-paint:hover .btn-paint-bg,
+.btn-paint-rust:hover .btn-paint-bg {
+  background: linear-gradient(110deg, #6ee7b7, #a7f3d0);
+}
+.btn-paint:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 4px; }
+.btn-paint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s ease;
+}
+.btn-paint:hover::after { transform: translateX(120%); }
+.btn-paint-outline .btn-paint-bg {
+  background: #09130d;
+  box-shadow: inset 0 0 0 1px rgba(52,211,153,.5);
+}
+
+.forest-nav {
+  background: linear-gradient(180deg, rgba(5,10,7,.9), rgba(5,10,7,.55));
+}
+.forest-nav[data-scrolled="true"] {
+  background: rgba(5,10,7,.94);
+  border-color: rgba(52,211,153,.14);
+}
+.forest-nav a[aria-current="location"] { color: #6ee7b7; }
+
+.experience-entry {
+  padding: 18px 20px;
+  margin-top: -18px;
+  border-radius: 12px;
+  background: rgba(9,19,13,.92);
+  border: 1px solid transparent;
+  transition: border-color .3s, background .3s;
+}
+.experience-entry:hover {
+  border-color: rgba(52,211,153,.25);
+  background: #09130d;
+}
+
+.security-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+  align-items: center;
+  gap: 24px;
+}
+.forest-scene.security-network {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 440px;
+  background: radial-gradient(circle, rgba(12,55,32,.45), rgba(5,10,7,0) 68%);
+}
+.security-fallback {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+.security-network[data-ready="true"] .security-fallback { visibility: hidden; }
+
+.ai-forest-vista {
+  position: relative;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 100px 0 140px;
+}
+.ai-forest-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5,10,7,.94) 0%, rgba(5,10,7,.88) 35%, rgba(5,10,7,.35) 65%, rgba(5,10,7,.08) 100%),
+    linear-gradient(180deg, #050a07 0%, transparent 22%, transparent 72%, #050a07 100%);
+}
+#ai-safety .grid.mt-14 { margin-top: -65px; }
+
+.projects-forest-image {
+  position: absolute;
+  inset: -35px 0;
+}
+.projects-forest-shade {
+  background: linear-gradient(90deg, rgba(5,10,7,.97) 0%, rgba(5,10,7,.93) 48%, rgba(5,10,7,.55) 78%, rgba(5,10,7,.25) 100%);
+}
+#projects .painted-panel > .relative { min-height: 480px; }
+
+.footer-ground {
+  background: #050a07;
+  isolation: isolate;
+}
+.forest-footer-name {
+  position: relative;
+  padding: 28px 20px;
+  background: radial-gradient(ellipse, rgba(5,10,7,.95) 25%, rgba(5,10,7,.85) 60%, rgba(5,10,7,0) 100%);
+}
+.forest-footer-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #050a07, rgba(5,10,7,.55) 45%, #050a07 100%);
+}
+
+.forest-offscreen *,
+.forest-offscreen *::before,
+.forest-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 1023px) {
+  .security-intro { grid-template-columns: 1fr; }
+  .forest-scene.security-network { height: 320px; }
+  .ai-forest-shade {
+    background:
+      linear-gradient(180deg, #050a07 0%, rgba(5,10,7,.88) 25%, rgba(5,10,7,.82) 55%, rgba(5,10,7,.2) 82%, #050a07 100%);
+  }
+}
+@media (max-width: 767px) {
+  .forest-hero-shade {
+    background:
+      radial-gradient(ellipse 95% 48% at 50% 49%, rgba(5,10,7,.91) 0%, rgba(5,10,7,.86) 65%, rgba(5,10,7,.25) 100%),
+      linear-gradient(180deg, rgba(5,10,7,.8), transparent 20%, transparent 75%, #050a07);
+  }
+  .forest-hero-foliage { width: 48%; opacity: .5; }
+  .forest-edge { width: 45%; opacity: .3; }
+  .forest-edge-left { left: -23%; }
+  .forest-edge-right { right: -23%; }
+  .forest-divider { height: 100px; }
+  .forest-divider-left, .forest-divider-right { width: 55%; bottom: -70px; opacity: .45; }
+  .ai-forest-vista { min-height: 540px; padding: 90px 0 110px; align-items: flex-start; }
+  .forest-scene.security-network { height: 270px; }
+  .experience-entry { padding: 14px 12px; margin-top: -14px; }
+  .projects-forest-shade {
+    background: linear-gradient(180deg, rgba(5,10,7,.94), rgba(5,10,7,.88) 65%, rgba(5,10,7,.65));
+  }
+  #top p.tracking-\[0\.3em\] { letter-spacing: .12em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hover-lift, .hover-lift:hover, .btn-paint:hover { transform: none; }
+  .forest-ambient { opacity: .55; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .painted-panel, .forest-nav { background: #09130d; backdrop-filter: none; }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ForestEdges } from "../forest/decorations";
 import { motion } from "framer-motion";
 import { ArrowUpRight, GraduationCap, Wrench } from "lucide-react";
 import { experience, training, toolkit } from "@/lib/data";
@@ -9,11 +10,11 @@ import { Reveal } from "./reveal";
 
 /* One impasto dab color per role, pulled from the painting */
 const dabColors = [
-  "#8a9a3a",
-  "#7ac4ce",
-  "#d8a0c0",
-  "#a85e42",
-  "#b8a8d0",
+  "#34d399",
+  "#10b981",
+  "#6ee7b7",
+  "#10b981",
+  "#34d399",
 ];
 
 export function Experience() {
@@ -21,9 +22,10 @@ export function Experience() {
     <section
       id="experience"
       aria-label="Experience"
-      className="relative scroll-mt-24 py-24 sm:py-32"
+      className="forest-section relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <ForestEdges />
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           index="02"
           eyebrow="Experience"
@@ -44,6 +46,10 @@ export function Experience() {
               aria-hidden="true"
               className="absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-moss/50 via-cream/15 to-transparent"
             />
+            <div
+              aria-hidden="true"
+              className="experience-progress absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-moss via-moss/70 to-moss/20"
+            />
             <ol className="space-y-10">
               {experience.map((item, i) => (
                 <li key={`${item.org}-${item.role}`} className="relative pl-10">
@@ -52,7 +58,7 @@ export function Experience() {
                     aria-hidden="true"
                     className="absolute left-0 top-1.5 h-[15px] w-[15px] rounded-[62%_38%_55%_45%] shadow-[0_0_14px_rgba(0,0,0,0.45)]"
                     style={{
-                      background: `linear-gradient(135deg, ${dabColors[i % dabColors.length]}, color-mix(in srgb, ${dabColors[i % dabColors.length]} 45%, #f5e6c8))`,
+                      background: `linear-gradient(135deg, ${dabColors[i % dabColors.length]}, color-mix(in srgb, ${dabColors[i % dabColors.length]} 45%, #a7f3d0))`,
                     }}
                     initial={{ scale: 0, rotate: -30 }}
                     whileInView={{ scale: 1, rotate: 0 }}
@@ -65,7 +71,7 @@ export function Experience() {
                     }}
                   />
                   <Reveal delay={0.05 * i}>
-                    <div className="group">
+                    <div className="experience-entry group">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                         <h3 className="font-display text-2xl font-semibold tracking-tight text-cream">
                           {item.role}
@@ -88,7 +94,7 @@ export function Experience() {
                             </span>
                           )}
                         </h3>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-dim/85">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-dim">
                           {item.period}
                         </p>
                       </div>
@@ -118,7 +124,7 @@ export function Experience() {
             <Reveal delay={0.1}>
               <div
                 className="paint-dab painted-panel rounded-lg p-6 sm:p-7"
-                style={{ "--dab": "#b8a8d0" } as React.CSSProperties}
+                style={{ "--dab": "#34d399" } as React.CSSProperties}
               >
                 <h3 className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.3em] text-lavender">
                   <PaintedIcon icon={GraduationCap} className="text-lavender" />
@@ -148,7 +154,7 @@ export function Experience() {
             <Reveal delay={0.18}>
               <div
                 className="paint-dab painted-panel rounded-lg p-6 sm:p-7"
-                style={{ "--dab": "#7ac4ce" } as React.CSSProperties}
+                style={{ "--dab": "#10b981" } as React.CSSProperties}
               >
                 <h3 className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.3em] text-aqua">
                   <PaintedIcon icon={Wrench} className="text-aqua" />

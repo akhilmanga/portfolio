@@ -1,5 +1,7 @@
 "use client";
 
+import { ForestScene } from "../forest/forest-scene";
+import { ForestEdges } from "../forest/decorations";
 import { ArrowRight, ArrowUpRight, ShieldCheck, GitBranch } from "lucide-react";
 import { cobra, auditRecord, openSource } from "@/lib/data";
 import { SectionHeading } from "./section-heading";
@@ -12,9 +14,12 @@ export function Security() {
     <section
       id="security"
       aria-label="Security research"
-      className="relative scroll-mt-24 py-24 sm:py-32"
+      className="forest-section relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <ForestEdges />
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="security-intro">
+        <div className="forest-reading">
         <SectionHeading
           index="03"
           eyebrow="Security Research"
@@ -27,11 +32,15 @@ export function Security() {
           lead="Four years of competitive and private Web3 security work — vulnerability research with proof-of-concept exploits, severity-based reporting and remediation."
         />
 
+        </div>
+        <ForestScene kind="security" className="security-network" />
+        </div>
+
         {/* Cobra Audits feature */}
         <Reveal delay={0.1}>
           <div
             className="paint-dab painted-panel painted-panel-warm hover-lift relative mt-14 overflow-hidden rounded-xl p-7 sm:p-10"
-            style={{ "--dab": "#c4523f" } as React.CSSProperties}
+            style={{ "--dab": "#10b981" } as React.CSSProperties}
           >
             {/* faint brush glow */}
             <div
@@ -66,7 +75,7 @@ export function Security() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Read the Cobra Audits report (opens in a new tab)"
-                            className="group/report inline-flex items-center gap-1.5 rounded-[5px_3px_6px_2px] border border-sienna/50 bg-rust/15 px-2.5 py-1.5 text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-sienna hover:bg-rust/30 hover:shadow-[0_0_20px_rgba(196,82,63,0.28)]"
+                            className="group/report inline-flex items-center gap-1.5 rounded-[5px_3px_6px_2px] border border-sienna/50 bg-rust/15 px-2.5 py-1.5 text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-sienna hover:bg-rust/30 hover:shadow-[0_0_20px_rgba(16,185,129,0.28)]"
                           >
                             Report
                             <ArrowUpRight
@@ -127,7 +136,7 @@ export function Security() {
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
           {/* competitive record */}
           <Reveal delay={0.12}>
-            <div className="paint-dab painted-panel h-full rounded-xl p-6 sm:p-8" style={{ "--dab": "#8a9a3a" } as React.CSSProperties}>
+            <div className="paint-dab painted-panel h-full rounded-xl p-6 sm:p-8" style={{ "--dab": "#34d399" } as React.CSSProperties}>
               <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-moss">
                 Competitive record
               </h3>
@@ -175,7 +184,7 @@ export function Security() {
                   className="paint-dab painted-panel hover-lift group block rounded-xl p-6 sm:p-7"
                   style={
                     {
-                      "--dab": i === 0 ? "#b8a8d0" : "#7ac4ce",
+                      "--dab": i === 0 ? "#34d399" : "#10b981",
                     } as React.CSSProperties
                   }
                 >

@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export function Reveal({
   children,
@@ -16,15 +15,75 @@ export function Reveal({
   className?: string;
   once?: boolean;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+
+    void import("gsap").then(({ gsap }) => {
+      if (cancelled) return;
+      let tween: ReturnType<typeof gsap.fromTo> | null = null;
+
+      const show = () => {
+        tween?.kill();
+        if (media.matches) {
+          gsap.set(el, { clearProps: "opacity,transform" });
+          return;
+        }
+        tween = gsap.fromTo(
+          el,
+          { opacity: 0, y, rotateX: 4, transformPerspective: 1000 },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            duration: 0.8,
+            delay: Math.min(delay, 0.3),
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+          }
+        );
+      };
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            show();
+            if (once) observer.disconnect();
+          }
+        },
+        { rootMargin: "0px 0px -40px 0px" }
+      );
+      observer.observe(el);
+
+      const onChange = () => {
+        if (media.matches) {
+          tween?.kill();
+          gsap.set(el, { clearProps: "opacity,transform" });
+        }
+      };
+      media.addEventListener("change", onChange);
+      cleanup = () => {
+        observer.disconnect();
+        media.removeEventListener("change", onChange);
+        tween?.kill();
+        gsap.set(el, { clearProps: "opacity,transform" });
+      };
+    });
+
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, [delay, y, once]);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-60px" }}
-      transition={{ duration: 0.75, delay, ease: [0.21, 0.65, 0.16, 1] }}
-      className={className}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

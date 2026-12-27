@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
+import { ForestMotionProvider } from "@/components/forest/motion-provider";
 import { Toaster } from "@/components/ui/toaster";
 
 const geistSans = Geist({
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101b0e",
+  themeColor: "#050a07",
   width: "device-width",
   initialScale: 1,
 };
@@ -75,10 +76,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${fraunces.variable} ${jetbrainsMono.variable} font-sans antialiased bg-canvas text-ink`}
       >
-        {children}
+        <ForestMotionProvider>{children}</ForestMotionProvider>
         <Toaster />
-        <div className="paint-surface" aria-hidden="true" />
-        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );

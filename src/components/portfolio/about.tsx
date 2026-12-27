@@ -1,5 +1,6 @@
 "use client";
 
+import { ForestEdges } from "../forest/decorations";
 import { Compass } from "lucide-react";
 import { profile, stats } from "@/lib/data";
 import { SectionHeading } from "./section-heading";
@@ -12,9 +13,10 @@ export function About() {
     <section
       id="about"
       aria-label="About"
-      className="relative scroll-mt-24 py-24 sm:py-32"
+      className="forest-section relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <ForestEdges />
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-start gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           {/* Text */}
           <div>
@@ -44,7 +46,7 @@ export function About() {
           <Reveal delay={0.15} className="lg:sticky lg:top-24">
             <div
               className="paint-dab painted-panel painted-panel-warm hover-lift rounded-lg p-6 sm:p-7"
-              style={{ "--dab": "#c4523f" } as React.CSSProperties}
+              style={{ "--dab": "#10b981" } as React.CSSProperties}
             >
               <p className="flex items-start gap-3.5 text-[15px] leading-relaxed text-cream/90 sm:text-base">
                 <PaintedIcon

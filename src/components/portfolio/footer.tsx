@@ -1,27 +1,45 @@
 "use client";
 
-import { OilSignature } from "./oil-signature";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ForestEdges } from "../forest/decorations";
+import { ForestImage } from "../forest/forest-image";
 
-/**
- * The bottom of the site is a showcase for one thing only —
- * the name, painted in oil. No links, no meta, no small print.
- */
 export function Footer() {
+  const [pulse, setPulse] = useState(0);
+  const reduce = useReducedMotion();
+
   return (
-    <footer className="footer-ground relative mt-auto overflow-hidden">
-      {/* painted vignette at the top edge */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-canvas/80 to-transparent"
-      />
-      {/* drifting mist */}
-      <div
-        aria-hidden="true"
-        className="animate-mist absolute left-1/2 top-[38%] h-[26%] w-[70%] -translate-x-1/2 rounded-full bg-moss/6 blur-[110px]"
-      />
+    <footer className="footer-ground relative z-[2] mt-auto overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-0 opacity-45">
+        <ForestImage name="rainforest" className="forest-background forest-grade-rainforest" />
+      </div>
+      <div aria-hidden="true" className="forest-footer-shade" />
+      <ForestEdges variant="canopy" />
 
       <div className="relative z-10 mx-auto flex min-h-[52vh] w-full max-w-6xl flex-col items-center justify-center px-6 py-14 sm:min-h-[80vh] sm:px-8 sm:py-28">
-        <OilSignature />
+        <motion.button
+          type="button"
+          aria-label="Akhil Manga"
+          onClick={() => setPulse((v) => v + 1)}
+          className="forest-footer-name w-full cursor-pointer rounded-2xl font-display text-[12vw] font-medium leading-none tracking-tight text-cream lg:text-[8.5rem]"
+          initial={false}
+          whileInView={reduce ? undefined : { y: [24, 0] }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, ease: [0.21, 0.65, 0.16, 1] }}
+        >
+          AKHIL <span className="italic text-haze">MANGA</span>
+          {pulse > 0 && !reduce && (
+            <motion.span
+              key={pulse}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[50%] border border-moss/60"
+              initial={{ opacity: 0.8, scale: 0.65 }}
+              animate={{ opacity: 0, scale: 1.2 }}
+              transition={{ duration: 1.2, ease: "easeOut" }}
+            />
+          )}
+        </motion.button>
       </div>
     </footer>
   );

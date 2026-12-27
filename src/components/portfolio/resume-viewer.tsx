@@ -81,8 +81,8 @@ export function ResumeViewerProvider({ children }: { children: ReactNode }) {
 
             {/* Panel — the canvas being hung on the wall */}
             <motion.div
-              className="paint-dab relative flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-cream/15 bg-[#141f10] shadow-[0_40px_120px_rgba(3,7,2,0.75)]"
-              style={{ "--dab": "#8a9a3a" } as React.CSSProperties}
+              className="paint-dab relative flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-cream/15 bg-[#09130d] shadow-[0_40px_120px_rgba(3,7,2,0.75)]"
+              style={{ "--dab": "#34d399" } as React.CSSProperties}
               initial={{ opacity: 0, y: 70, scale: 0.93, rotate: -0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
               exit={{
@@ -168,7 +168,7 @@ export function ResumeViewerProvider({ children }: { children: ReactNode }) {
               </div>
 
               {/* Body */}
-              <div className="relative flex-1 bg-[#0d150a]">
+              <div className="relative flex-1 bg-[#050a07]">
                 <iframe
                   src={`${RESUME_SRC}#view=FitH`}
                   title="Akhil Manga — Resume (PDF)"
@@ -181,7 +181,7 @@ export function ResumeViewerProvider({ children }: { children: ReactNode }) {
                   {!loaded ? (
                     <motion.div
                       key="loader"
-                      className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-[#0d150a]"
+                      className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-[#050a07]"
                       initial={{ opacity: 1 }}
                       exit={{ opacity: 0, transition: { duration: 0.5 } }}
                     >
