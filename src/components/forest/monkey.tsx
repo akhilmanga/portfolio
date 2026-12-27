@@ -73,7 +73,7 @@ export function ForestMonkey() {
     let dirty = true;
 
     function branchX(y: number) {
-      const wavelength = mobile ? 520 : 760;
+      const wavelength = mobile ? 420 : 600;
       return baseX + Math.sin((y / wavelength) * Math.PI * 2 - 0.6) * amplitude;
     }
 
@@ -103,26 +103,27 @@ export function ForestMonkey() {
       height = window.innerHeight;
       mobile = width < 768;
       if (mobile) {
-        frameSize = width < 360 ? 82 : 96;
+        frameSize = width < 360 ? 76 : 88;
         branchWidth = 30;
         amplitude = 3;
-        baseX = 23;
+        baseX = 22;
       } else if (width < 1200) {
         frameSize = 142;
         branchWidth = 46;
-        amplitude = 7;
-        baseX = 39;
+        amplitude = 10;
+        baseX = 43;
       } else {
-        frameSize = width >= 1600 ? 220 : 190;
-        branchWidth = width >= 1600 ? 76 : 66;
-        amplitude = width >= 1600 ? 16 : 11;
-        baseX = width >= 1600 ? 76 : 59;
+        frameSize = width >= 1600 ? 220 : 200;
+        branchWidth = width >= 1600 ? 90 : 80;
+        amplitude = width >= 1600 ? 22 : 16;
+        baseX = width >= 1600 ? 82 : 68;
       }
 
       const dpr = pixelRatio();
-      canvas!.width = Math.round(width * dpr);
+      const canvasWidth = Math.min(width, Math.ceil(baseX + amplitude + branchWidth + 40));
+      canvas!.width = Math.round(canvasWidth * dpr);
       canvas!.height = Math.round(height * dpr);
-      canvas!.style.width = `${width}px`;
+      canvas!.style.width = `${canvasWidth}px`;
       canvas!.style.height = `${height}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -248,7 +249,7 @@ export function ForestMonkey() {
     function tick(now: number) {
       frame = 0;
       if (disposed || document.hidden) return;
-      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.1) : 1 / 60;
+      const dt = lastTime ? Math.max(0, Math.min((now - lastTime) / 1000, 1)) : 1 / 60;
       lastTime = now;
       const scroll = window.scrollY;
       const reduced = media.matches;
@@ -259,9 +260,14 @@ export function ForestMonkey() {
         currentY = targetY;
       } else {
         const distance = Math.abs(targetY - currentY);
-        const speed = distance > height ? 16 : 9;
+        // Navigation jumps should bring the monkey back into view promptly.
+        if (distance > height * 1.25) {
+          currentY = targetY - Math.sign(targetY - currentY) * height * 0.35;
+        }
+        const sinceScroll = now - lastMovement;
+        const speed = sinceScroll > 450 ? 24 : 14;
         currentY += (targetY - currentY) * (1 - Math.exp(-dt * speed));
-        if (Math.abs(targetY - currentY) < 0.35) currentY = targetY;
+        if (Math.abs(targetY - currentY) < 0.75 || sinceScroll > 900) currentY = targetY;
       }
       gait += Math.abs(currentY - previous);
 

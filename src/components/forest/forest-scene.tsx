@@ -6,12 +6,8 @@ import { ForestImage } from "./forest-image";
 import { isMobileDevice, pixelRatio } from "./budget";
 import { getForestTheme, themedAsset, useForestTheme, type ForestTheme } from "./theme";
 
-function sceneAsset(name: "rainforest" | "arches", theme: ForestTheme) {
-  return themedAsset(name, theme);
-}
-
 function sceneImage(name: "rainforest" | "arches", theme: ForestTheme, host: HTMLElement) {
-  const asset = assets[sceneAsset(name, theme)];
+  const asset = assets[themedAsset(name, theme)];
   const desired = Math.min(host.clientWidth * pixelRatio(), isMobileDevice() ? 1024 : 3840);
   return (asset.webp.find((v) => v.width >= desired) ?? asset.webp[asset.webp.length - 1]).src;
 }
@@ -52,7 +48,7 @@ export function ForestScene({
 
         const initialTheme = getForestTheme();
         const image = kind !== "security" ? sceneImage(name, initialTheme, host) : undefined;
-        const resolved = sceneAsset(name, initialTheme);
+        const resolved = themedAsset(name, initialTheme);
         instance = createForestScene({
           host,
           kind,
@@ -64,6 +60,15 @@ export function ForestScene({
           onError: () => { host.dataset.ready = "false"; },
         });
         instanceRef.current = instance;
+        const latestTheme = getForestTheme();
+        if (latestTheme !== initialTheme) {
+          const latestAsset = themedAsset(name, latestTheme);
+          instance.setTheme(
+            latestTheme,
+            kind !== "security" ? sceneImage(name, latestTheme, host) : undefined,
+            latestAsset === "rainforest" && !assets.rainforest.custom
+          );
+        }
         instance.setVisible(visible);
       } catch {
         host.dataset.ready = "false";
@@ -118,7 +123,7 @@ export function ForestScene({
   useEffect(() => {
     const host = ref.current;
     if (!host || !instanceRef.current) return;
-    const resolved = sceneAsset(name, theme);
+    const resolved = themedAsset(name, theme);
     instanceRef.current.setTheme(
       theme,
       kind !== "security" ? sceneImage(name, theme, host) : undefined,

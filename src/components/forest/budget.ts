@@ -1,6 +1,6 @@
 export const PARTICLE_BUDGET = {
-  desktop: { hero: 1000, security: 1160, arches: 200, ambient: 140 },
-  mobile: { hero: 190, security: 210, arches: 40, ambient: 60 },
+  desktop: { hero: 900, security: 1040, arches: 180, ambient: 380 },
+  mobile: { hero: 170, security: 180, arches: 30, ambient: 120 },
 } as const;
 
 export function isMobileDevice() {

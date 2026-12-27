@@ -1200,7 +1200,8 @@ html[data-forest-theme="day"] .forest-section svg [fill="#10b981"] { fill: #096b
 }
 .forest-monkey-branch {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   filter: brightness(.78) saturate(.9) drop-shadow(0 4px 5px rgba(0,0,0,.35));
 }
 .forest-monkey {
@@ -1227,23 +1228,17 @@ html[data-forest-theme="day"] .forest-monkey-branch {
 }
 
 /* Reserve a continuous path along the left edge for the branch and monkey. */
-@media (min-width: 1200px) and (max-width: 1599px) {
-  .forest-site main .mx-auto.max-w-7xl {
-    max-width: none;
-    margin-left: 0;
-    padding-left: 176px;
-    padding-right: 40px;
-  }
+.forest-site { --monkey-gutter: 160px; }
+.forest-site main .mx-auto.max-w-7xl {
+  width: calc(100% - var(--monkey-gutter));
+  margin-left: calc(var(--monkey-gutter) + max(0px, (100% - var(--monkey-gutter) - 80rem) / 2));
+  margin-right: 0;
 }
 @media (min-width: 1600px) {
-  .forest-site main .mx-auto.max-w-7xl {
-    max-width: calc(100% - 440px);
-  }
+  .forest-site { --monkey-gutter: 200px; }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
-  .forest-site main .mx-auto.max-w-7xl {
-    padding-left: 122px;
-  }
+  .forest-site { --monkey-gutter: 112px; }
   .forest-site nav[aria-label="Primary"] > ul { gap: 16px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -1251,8 +1246,9 @@ html[data-forest-theme="day"] .forest-monkey-branch {
   .forest-site nav[aria-label="Primary"] > ul a { letter-spacing: .08em; }
 }
 @media (max-width: 767px) {
+  .forest-site { --monkey-gutter: 56px; }
   .forest-site main .mx-auto.max-w-7xl {
-    padding-left: 72px;
+    padding-left: 12px;
     padding-right: 16px;
   }
   .forest-theme-toggle button { padding: 5px 9px; }

@@ -75,14 +75,17 @@ export function ForestAmbient() {
         }
         const length = 9 + depth * 23;
         const slant = 0.13 + Math.sin(time * 0.45) * 0.035;
-        const gradient = ctx.createLinearGradient(x, y - length, x + length * slant, y);
-        gradient.addColorStop(0, "rgba(45, 100, 115, 0)");
-        gradient.addColorStop(1, `rgba(35, 91, 108, ${0.22 + depth * 0.25 + edge * 0.18})`);
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = 0.65 + depth * 0.85;
+        ctx.strokeStyle = `rgba(35, 85, 100, ${0.30 + depth * 0.28 + edge * 0.16})`;
+        ctx.lineWidth = 0.8 + depth * 1.0;
         ctx.beginPath();
         ctx.moveTo(x, y - length);
         ctx.lineTo(x + length * slant, y);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 + depth * 0.3})`;
+        ctx.lineWidth = 0.45 + depth * 0.4;
+        ctx.beginPath();
+        ctx.moveTo(x + 1, y - length * 0.8);
+        ctx.lineTo(x + length * slant + 1, y);
         ctx.stroke();
       }
       for (const s of splashes) {
@@ -118,7 +121,9 @@ export function ForestAmbient() {
         drawRain();
         return;
       }
-      for (const p of particles) {
+      const nightCount = mobile ? 60 : 140;
+      for (let i = 0; i < Math.min(nightCount, particles.length); i++) {
+        const p = particles[i];
         const x = p.x * width + p.ox;
         const y = p.y * height + p.oy;
         // Keep the central reading area calmer.
