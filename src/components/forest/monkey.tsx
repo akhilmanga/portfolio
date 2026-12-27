@@ -88,13 +88,10 @@ export function ForestMonkey() {
     let tailLag = 0;
     let expressionOffset = 0;
     let windTime = 0;
-    let lastBranchDraw = 0;
 
     function branchX(y: number) {
       const wavelength = mobile ? 420 : 600;
-      const sway = media.matches ? 0 : forestWind(windTime) * (mobile ? .35 : 1.4)
-        * Math.sin(y / 370 + windTime * .35);
-      return baseX + Math.sin((y / wavelength) * Math.PI * 2 - 0.6) * amplitude + sway;
+      return baseX + Math.sin((y / wavelength) * Math.PI * 2 - 0.6) * amplitude;
     }
 
     function positionFor(scroll: number) {
@@ -394,12 +391,9 @@ export function ForestMonkey() {
         greeting!.style.transform = `translate3d(${gx.toFixed(2)}px, ${gy.toFixed(2)}px, 0)`;
       }
 
-      if (dirty || Math.abs(scroll - lastDrawnScroll) > .01 || !reduced) {
-        if (dirty || Math.abs(scroll - lastDrawnScroll) > .01 || now - lastBranchDraw > (mobile ? 100 : 66)) {
-          drawBranch(scroll);
-          lastBranchDraw = now;
-          dirty = false;
-        }
+      if (dirty || Math.abs(scroll - lastDrawnScroll) > .01) {
+        drawBranch(scroll);
+        dirty = false;
       }
 
       if (!reduced) {

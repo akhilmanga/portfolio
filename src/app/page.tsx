@@ -12,13 +12,11 @@ import { ForestAmbient } from "@/components/forest/ambient";
 import { ForestScrollMotion } from "@/components/forest/scroll-motion";
 import { ForestDivider } from "@/components/forest/decorations";
 import { ForestMonkey } from "@/components/forest/monkey";
-import { ForestJungle } from "@/components/forest/jungle";
 
 export default function Home() {
   return (
     <ResumeViewerProvider>
       <div className="forest-site relative flex min-h-screen flex-col">
-        <ForestJungle />
         <ForestAmbient />
         <ForestScrollMotion />
         <ForestMonkey />
