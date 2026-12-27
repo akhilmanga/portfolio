@@ -72,7 +72,7 @@ export function About() {
                   <Counter
                     value={stat.value}
                     prefix={"prefix" in stat ? stat.prefix : ""}
-                    suffix={stat.suffix}
+                    suffix={"suffix" in stat ? stat.suffix : ""}
                   />
                 </p>
                 <p className="mt-2 text-[13px] leading-snug text-ink-dim">
