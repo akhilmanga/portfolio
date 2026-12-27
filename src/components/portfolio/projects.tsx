@@ -25,7 +25,7 @@ export function Projects() {
         />
 
         <Reveal delay={0.12}>
-          <div className="paint-dab painted-panel relative mt-12 overflow-hidden rounded-xl" style={{ "--dab": "#10b981" } as React.CSSProperties}>
+          <div className="paint-dab painted-panel relative mt-12 overflow-hidden rounded-xl" style={{ "--dab": "#96b94d" } as React.CSSProperties}>
             {/* Emerald forest landscape */}
             <div className="absolute inset-0" aria-hidden="true">
               <div className="projects-forest-image" data-forest-parallax="25">

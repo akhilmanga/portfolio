@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useScrollReveal } from "../forest/use-scroll-reveal";
 import type { LucideIcon } from "lucide-react";
 
 /**
@@ -21,19 +22,24 @@ export function PaintedIcon({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
-  const inView = useInView(ref, { once: true, margin: "-30px" });
+  const state = useScrollReveal(ref);
+  const inView = state !== "hidden";
 
   return (
     <motion.span
       ref={ref}
       aria-hidden="true"
-      initial={{ scale: 0.4, rotate: -14, opacity: 0 }}
+      initial={false}
       animate={
         inView || reduce
           ? { scale: 1, rotate: 0, opacity: 1 }
           : { scale: 0.4, rotate: -14, opacity: 0 }
       }
-      transition={{ type: "spring", stiffness: 230, damping: 16, delay }}
+      transition={
+        reduce || !inView
+          ? { duration: 0 }
+          : { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 + Math.min(delay, 0.2) }
+      }
       className={`icon-draw inline-grid place-items-center ${
         inView ? "icon-draw-run" : ""
       } ${className}`}

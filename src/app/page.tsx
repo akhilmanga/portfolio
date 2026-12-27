@@ -6,7 +6,6 @@ import { Security } from "@/components/portfolio/security";
 import { AiSafety } from "@/components/portfolio/ai-safety";
 import { Projects } from "@/components/portfolio/projects";
 import { Contact } from "@/components/portfolio/contact";
-import { Footer } from "@/components/portfolio/footer";
 import { ResumeViewerProvider } from "@/components/portfolio/resume-viewer";
 import { DownloadCode } from "@/components/portfolio/download-code";
 import { ForestAmbient } from "@/components/forest/ambient";
@@ -34,7 +33,6 @@ export default function Home() {
           <ForestDivider />
           <Contact />
         </main>
-        <Footer />
         <DownloadCode />
       </div>
     </ResumeViewerProvider>

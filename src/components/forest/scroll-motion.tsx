@@ -14,8 +14,11 @@ export function ForestScrollMotion() {
         const mm = gsap.matchMedia();
 
         mm.add("(prefers-reduced-motion: no-preference)", () => {
+          const mobile = window.matchMedia("(max-width: 767px)").matches;
+          const intensity = mobile ? 0.5 : 1;
+
           gsap.utils.toArray<HTMLElement>("[data-forest-parallax]").forEach((el) => {
-            const amount = Number(el.dataset.forestParallax || 30);
+            const amount = Number(el.dataset.forestParallax || 30) * intensity;
             gsap.fromTo(
               el,
               { y: -amount },
@@ -23,10 +26,10 @@ export function ForestScrollMotion() {
                 y: amount,
                 ease: "none",
                 scrollTrigger: {
-                  trigger: el.parentElement,
+                  trigger: el.closest("section") ?? el.parentElement,
                   start: "top bottom",
                   end: "bottom top",
-                  scrub: 0.8,
+                  scrub: 0.25,
                 },
               }
             );
@@ -43,29 +46,36 @@ export function ForestScrollMotion() {
                 ease: "none",
                 scrollTrigger: {
                   trigger: timeline.parentElement,
-                  start: "top 75%",
+                  start: "top 80%",
                   end: "bottom 65%",
-                  scrub: 0.6,
+                  scrub: 0.2,
                 },
               }
             );
           }
 
           gsap.utils.toArray<HTMLElement>(".forest-divider").forEach((el) => {
-            gsap.fromTo(
-              el.querySelectorAll(".forest-divider-line"),
-              { scaleX: 0 },
-              {
-                scaleX: 1,
-                duration: 1.3,
-                ease: "power3.out",
-                scrollTrigger: { trigger: el, start: "top 95%", once: true },
-              }
-            );
+            const lines = el.querySelectorAll(".forest-divider-line");
+            const leaf = el.querySelector(".forest-divider-center");
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: el,
+                start: "top 98%",
+                end: "center 55%",
+                scrub: 0.2,
+              },
+            });
+            tl.fromTo(lines, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0);
+            if (leaf) {
+              tl.fromTo(leaf, { opacity: 0.25 }, { opacity: 1, ease: "none" }, 0);
+            }
           });
 
           const refresh = () => ScrollTrigger.refresh();
           window.addEventListener("load", refresh, { once: true });
+          void document.fonts.ready.then(() => {
+            if (!cancelled) refresh();
+          });
           return () => window.removeEventListener("load", refresh);
         });
 

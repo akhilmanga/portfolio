@@ -117,50 +117,50 @@ void main() {
 
   vec3 c = texture2D(uTexture, clamp(uv, 0.001, 0.999)).rgb;
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  vec3 emerald = vec3(l * 0.30, l * 1.02, l * 0.53);
+  vec3 emerald = vec3(l * 0.82, l * 1.02, l * 0.34);
   if (uArches > 0.5) {
-    c = mix(emerald, vec3(l * 0.48, l * 1.12, l * 0.72), smoothstep(0.55, 1.0, l));
-    c = pow(max(c, vec3(0.0)), vec3(1.28)) * 0.78;
+    c = mix(emerald, vec3(l * 1.02, l * 1.12, l * 0.55), smoothstep(0.55, 1.0, l));
+    c = pow(max(c, vec3(0.0)), vec3(1.18)) * 0.86;
   } else {
-    c = mix(c, emerald, 0.72);
-    c = pow(max(c, vec3(0.0)), vec3(1.12)) * 0.86;
+    c = mix(c, emerald, 0.55);
+    c = pow(max(c, vec3(0.0)), vec3(1.06)) * 0.94;
   }
 
   float flow = noise2(vec2(top.x * 180.0, top.y * 35.0 + uTime * 3.8));
-  c += vec3(0.10, 0.24, 0.16) * water * smoothstep(0.45, 0.9, flow);
+  c += vec3(0.18, 0.23, 0.10) * water * smoothstep(0.45, 0.9, flow);
 
   float mist = fbm(vec2(vUv.x * 3.0 - uTime * 0.035, vUv.y * 4.0 + uTime * 0.012));
   float mistBand = 0.35 + 0.65 * (1.0 - abs(vUv.y - 0.38));
-  c += vec3(0.025, 0.105, 0.065) * smoothstep(0.35, 0.8, mist) * mistBand;
+  c += vec3(0.065, 0.095, 0.025) * smoothstep(0.35, 0.8, mist) * mistBand;
 
   vec2 lightOrigin = mix(vec2(0.66, 1.05), vec2(0.78, 1.0), uArches);
   vec2 ld = vUv - lightOrigin;
   float angle = atan(ld.x, -ld.y);
   float rays = pow(0.5 + 0.5 * sin(angle * 31.0 + sin(uTime * 0.22 + angle * 7.0) * 1.8), 5.0);
   float rayFall = exp(-length(ld) * 1.65);
-  c += vec3(0.055, 0.14, 0.075) * rays * rayFall * (0.65 + 0.35 * sin(uTime * 0.45));
+  c += vec3(0.12, 0.14, 0.045) * rays * rayFall * (0.65 + 0.35 * sin(uTime * 0.45));
 
   if (uArches < 0.5) {
     vec2 q = (vUv - vec2(0.5, 0.51)) / mix(vec2(0.43, 0.43), vec2(0.95, 0.48), step(screenAspect, 1.0));
     float shade = 1.0 - smoothstep(0.35, 1.15, length(q));
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), shade * mix(0.88, 0.80, step(screenAspect, 1.0)));
+    c = mix(c, vec3(0.0667, 0.0980, 0.0471), shade * mix(0.88, 0.80, step(screenAspect, 1.0)));
     float bottom = 1.0 - smoothstep(0.0, 0.28, vUv.y);
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), bottom);
+    c = mix(c, vec3(0.0667, 0.0980, 0.0471), bottom);
     float upper = smoothstep(0.82, 1.0, vUv.y);
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), upper * 0.72);
+    c = mix(c, vec3(0.0667, 0.0980, 0.0471), upper * 0.72);
   } else {
     vec2 reading = (vUv - vec2(0.27, 0.50)) / vec2(0.43, 0.34);
     float localShade = 1.0 - smoothstep(0.35, 1.15, length(reading));
     float mobileShade = step(screenAspect, 1.4);
     float shade = mix(0.12 + localShade * 0.80, mix(0.20, 0.90, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) shade = 0.08;
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), shade);
+    c = mix(c, vec3(0.0667, 0.0980, 0.0471), shade);
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) {
-      c = mix(vec3(0.0196, 0.0392, 0.0275), c, archFade);
+      c = mix(vec3(0.0667, 0.0980, 0.0471), c, archFade);
     }
     float bottomEdge = screenAspect < 1.0 ? 0.10 : 0.25;
     float edges = max(1.0 - smoothstep(0.0, bottomEdge, vUv.y), smoothstep(0.85, 1.0, vUv.y));
-    c = mix(c, vec3(0.0196, 0.0392, 0.0275), edges);
+    c = mix(c, vec3(0.0667, 0.0980, 0.0471), edges);
   }
 
   gl_FragColor = vec4(c, 1.0);
@@ -177,6 +177,8 @@ uniform float uAspect;
 uniform vec3 uPointer;
 uniform vec3 uRipples[3];
 uniform float uMode;
+uniform float uHeroScroll;
+uniform float uHeroHeight;
 varying float vAlpha;
 varying float vSeed;
 
@@ -189,6 +191,9 @@ void main() {
     p.x += sin(uTime * 0.45 + aSeed * 40.0) * 0.008;
     p.y += cos(uTime * 0.38 + aSeed * 31.0) * 0.010;
     p.xy += uPointer.xy * (0.012 + aSeed * 0.025);
+    float heroProgress = clamp(uHeroScroll / 0.8, 0.0, 1.0);
+    p.y += heroProgress * 180.0 / max(uHeroHeight, 1.0);
+    p.x += sign(p.x) * heroProgress * 0.12;
     clip = vec4(p.xy, 0.0, 1.0);
   } else {
     p += vec3(sin(uTime + aSeed * 50.0), cos(uTime * 0.8 + aSeed * 37.0), sin(uTime * 0.6 + aSeed * 19.0)) * 0.018;
@@ -218,6 +223,7 @@ void main() {
   gl_Position = clip;
   gl_PointSize = aSize * uDpr * (uMode > 0.5 ? clamp(7.0 / clip.w, 0.65, 1.5) : 1.0);
   vAlpha = (0.7 + 0.3 * (0.5 + 0.5 * sin(uTime * 1.3 + aSeed * 80.0))) * (0.35 + 0.65 * t);
+  vAlpha *= 1.0 - smoothstep(0.12, 0.72, uHeroScroll);
   vSeed = aSeed;
 }`;
 
@@ -229,7 +235,7 @@ void main() {
   if (d > 1.0) discard;
   float core = 1.0 - smoothstep(0.0, 0.45, d);
   float glow = pow(1.0 - d, 2.0);
-  vec3 color = mix(vec3(0.06, 0.72, 0.40), vec3(0.65, 1.0, 0.76), vSeed * vSeed);
+  vec3 color = mix(vec3(0.59, 0.73, 0.30), vec3(0.89, 0.95, 0.65), vSeed * vSeed);
   gl_FragColor = vec4(color, (core * 0.65 + glow * 0.55) * vAlpha);
 }`;
 
@@ -270,6 +276,7 @@ export function createForestScene(options: SceneOptions) {
   let last = 0;
   let time = 0;
   let intro = reduced ? 1 : 0;
+  let introStarted = reduced;
   let texture: THREE.Texture | null = null;
   let ready = kind === "security";
   let width = 1;
@@ -293,6 +300,8 @@ export function createForestScene(options: SceneOptions) {
     uPointer: { value: pointer },
     uRipples: { value: ripples },
     uMode: { value: kind === "security" ? 1 : 0 },
+    uHeroScroll: { value: 0 },
+    uHeroHeight: { value: 1 },
   };
 
   let bgMaterial: THREE.ShaderMaterial | null = null;
@@ -473,7 +482,7 @@ export function createForestScene(options: SceneOptions) {
     const lines = new THREE.LineSegments(
       lineGeometry,
       new THREE.LineBasicMaterial({
-        color: 0x10b981,
+        color: 0x96b94d,
         transparent: true,
         opacity: 0.38,
         depthTest: false,
@@ -492,8 +501,15 @@ export function createForestScene(options: SceneOptions) {
     if (disposed || !ready) return;
     uniforms.uTime.value = time;
     uniforms.uIntro.value = intro;
+    const scrollRect = host.getBoundingClientRect();
+    if (kind === "hero") {
+      uniforms.uHeroScroll.value = reduced ? 0 : Math.max(0, Math.min(1, -scrollRect.top / Math.max(height, 1)));
+      uniforms.uHeroHeight.value = height;
+    }
     if (kind === "security") {
-      group.rotation.y = Math.sin(time * 0.22) * 0.65 + smoothPointer.x * 0.45;
+      const progress = reduced ? 0 : Math.max(-1, Math.min(1,
+        (window.innerHeight / 2 - (scrollRect.top + scrollRect.height / 2)) / window.innerHeight));
+      group.rotation.y = Math.sin(time * 0.22) * 0.65 + smoothPointer.x * 0.45 + progress * 0.65;
       group.rotation.x = smoothPointer.y * -0.18;
       group.position.y = Math.sin(time * 0.6) * 0.06;
     }
@@ -535,7 +551,16 @@ export function createForestScene(options: SceneOptions) {
     last = now;
     const dt = Math.min(elapsed, 0.05);
     time += dt;
-    intro = Math.min(1, intro + dt / 0.95);
+    if (!introStarted) {
+      const rect = host.getBoundingClientRect();
+      const overlap = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+      const fraction = overlap / Math.max(1, Math.min(rect.height, window.innerHeight));
+      if (kind === "hero" || fraction >= 0.25) introStarted = true;
+    }
+    if (introStarted) {
+      intro = Math.min(1, intro + Math.max(0, elapsed) / 0.95);
+    }
+    canvas.dataset.intro = intro.toFixed(2);
 
     if (target.z > 0 && lastTouch && now - lastTouch > 1100) target.z = 0;
     if (pointer.x > 5 && target.x < 5) {
@@ -667,6 +692,14 @@ export function createForestScene(options: SceneOptions) {
   return {
     setVisible(value: boolean) {
       visible = value;
+      if (!value && !reduced) {
+        const rect = host.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
+          intro = 0;
+          introStarted = false;
+          uniforms.uIntro.value = 0;
+        }
+      }
       sync();
     },
     dispose() {

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { observeScrollReveal } from "../forest/use-scroll-reveal";
 
 export function Reveal({
   children,
   delay = 0,
   y = 28,
   className,
-  once = true,
+  once = false,
 }: {
   children: ReactNode;
   delay?: number;
@@ -21,63 +22,68 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let cancelled = false;
-    let cleanup: (() => void) | undefined;
+    let animation: Animation | null = null;
+    let completed = false;
 
-    void import("gsap").then(({ gsap }) => {
-      if (cancelled) return;
-      let tween: ReturnType<typeof gsap.fromTo> | null = null;
+    const clear = () => {
+      animation?.cancel();
+      animation = null;
+      el.style.removeProperty("opacity");
+      el.style.removeProperty("transform");
+    };
 
-      const show = () => {
-        tween?.kill();
-        if (media.matches) {
-          gsap.set(el, { clearProps: "opacity,transform" });
-          return;
+    const stop = observeScrollReveal(el, (state, immediate) => {
+      if (media.matches || immediate && state === "visible") {
+        clear();
+        if (state === "visible") completed = true;
+        return;
+      }
+
+      if (state === "hidden") {
+        if (once && completed) return;
+        clear();
+        el.style.opacity = "0";
+        return;
+      }
+
+      if (once && completed) return;
+      clear();
+      const mobile = window.matchMedia("(max-width: 767px)").matches;
+      const section = el.closest("section");
+      const heading = section?.querySelector<HTMLElement>("[data-section-heading]");
+      let wait = Math.min(delay, mobile ? 0.12 : 0.24);
+
+      // Let the section heading lead when it and the content enter together.
+      if (heading) {
+        const started = Number(heading.dataset.revealStarted || 0);
+        const elapsed = started ? (performance.now() - started) / 1000 : Infinity;
+        if (elapsed < 0.2) wait += 0.2 - elapsed;
+      }
+
+      animation = el.animate(
+        [
+          { opacity: 0, transform: `translateY(${mobile ? Math.min(y, 18) : y}px)` },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        {
+          duration: mobile ? 550 : 700,
+          delay: wait * 1000,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "backwards",
         }
-        tween = gsap.fromTo(
-          el,
-          { opacity: 0, y, rotateX: 4, transformPerspective: 1000 },
-          {
-            opacity: 1,
-            y: 0,
-            rotateX: 0,
-            duration: 0.8,
-            delay: Math.min(delay, 0.3),
-            ease: "power3.out",
-            clearProps: "opacity,transform",
-          }
-        );
-      };
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            show();
-            if (once) observer.disconnect();
-          }
-        },
-        { rootMargin: "0px 0px -40px 0px" }
       );
-      observer.observe(el);
-
-      const onChange = () => {
-        if (media.matches) {
-          tween?.kill();
-          gsap.set(el, { clearProps: "opacity,transform" });
-        }
-      };
-      media.addEventListener("change", onChange);
-      cleanup = () => {
-        observer.disconnect();
-        media.removeEventListener("change", onChange);
-        tween?.kill();
-        gsap.set(el, { clearProps: "opacity,transform" });
-      };
+      completed = true;
     });
 
+    const onChange = () => {
+      if (media.matches) clear();
+    };
+    media.addEventListener("change", onChange);
+
     return () => {
-      cancelled = true;
-      cleanup?.();
+      stop();
+      media.removeEventListener("change", onChange);
+      clear();
     };
   }, [delay, y, once]);
 

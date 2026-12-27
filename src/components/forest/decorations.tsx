@@ -16,8 +16,8 @@ export function ForestDivider({ flip = false }: { flip?: boolean }) {
       <div className="forest-divider-center">
         <span className="forest-divider-line" />
         <svg viewBox="0 0 32 32" className="h-6 w-6">
-          <path d="M6 26C6 12 15 5 27 5c0 14-7 22-21 21Z" fill="#123d25" stroke="#34d399" strokeWidth="1" />
-          <path d="M6 26 22 10M13 19l-1-7m1 7 7 1" stroke="#34d399" strokeWidth="1" />
+          <path d="M6 26C6 12 15 5 27 5c0 14-7 22-21 21Z" fill="#30451b" stroke="#b8d36b" strokeWidth="1" />
+          <path d="M6 26 22 10M13 19l-1-7m1 7 7 1" stroke="#b8d36b" strokeWidth="1" />
         </svg>
         <span className="forest-divider-line" />
       </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { animate, useReducedMotion } from "framer-motion";
+import { useScrollReveal } from "../forest/use-scroll-reveal";
 
 export function Counter({
   value,
@@ -15,34 +16,33 @@ export function Counter({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, {
-    damping: 32,
-    stiffness: 90,
-  });
   const reduce = useReducedMotion();
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const state = useScrollReveal(ref);
 
   useEffect(() => {
-    if (inView) {
-      if (reduce) {
-        springValue.jump(value);
-        if (ref.current) ref.current.textContent = `${prefix}${value.toLocaleString("en-US")}${suffix}`;
-      }
-      motionValue.set(value);
+    const el = ref.current;
+    if (!el) return;
+    const write = (n: number) => {
+      el.textContent = `${prefix}${Math.round(n).toLocaleString("en-US")}${suffix}`;
+    };
+    if (reduce) {
+      write(value);
+      return;
     }
-  }, [inView, value, motionValue]);
-
-  useEffect(() => {
-    const unsub = springValue.on("change", (latest) => {
-      if (ref.current) {
-        ref.current.textContent = `${prefix}${Math.round(latest).toLocaleString(
-          "en-US"
-        )}${suffix}`;
-      }
-    });
-    return () => unsub();
-  }, [springValue, prefix, suffix]);
+    if (state === "hidden") {
+      write(0);
+      return;
+    }
+    if (state === "visible") {
+      const controls = animate(0, value, {
+        duration: 1,
+        delay: 0.15,
+        ease: [0.22, 1, 0.36, 1],
+        onUpdate: write,
+      });
+      return () => controls.stop();
+    }
+  }, [state, value, prefix, suffix, reduce]);
 
   return (
     <span ref={ref} className={className}>

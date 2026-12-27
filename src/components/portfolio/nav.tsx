@@ -17,16 +17,35 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = "";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+          current = `#${section.id}`;
         }
-      },
-      { rootMargin: "-25% 0px -60% 0px" }
-    );
-    document.querySelectorAll("main section[id]").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      }
+      if (
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      ) {
+        current = "#contact";
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
 
   return (

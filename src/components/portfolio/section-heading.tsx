@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useScrollReveal } from "../forest/use-scroll-reveal";
 import type { ReactNode } from "react";
 
 /**
@@ -25,19 +26,29 @@ export function SectionHeading({
   className?: string;
 }) {
   const centered = align === "center";
-  const titleRef = useRef<HTMLDivElement>(null);
-  const titleVisible = useInView(titleRef, { once: true, margin: "0px 0px -40px 0px" });
+  const headingRef = useRef<HTMLDivElement>(null);
+  const state = useScrollReveal(headingRef);
   const reduce = useReducedMotion();
+  const shown = state !== "hidden" || !!reduce;
+
+  useEffect(() => {
+    if (headingRef.current) {
+      headingRef.current.dataset.revealStarted =
+        state === "visible" ? String(performance.now()) : "";
+    }
+  }, [state]);
+
   return (
     <div
+      ref={headingRef}
+      data-section-heading
       className={`${centered ? "mx-auto text-center" : ""} max-w-3xl ${className}`}
     >
       {/* Eyebrow with a sprouting leaf */}
       <motion.p
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.21, 0.65, 0.16, 1] }}
+        initial={false}
+        animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+        transition={{ duration: shown && !reduce ? 0.45 : 0, ease: [0.22, 1, 0.36, 1] }}
         className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em] text-moss ${
           centered ? "justify-center" : ""
         }`}
@@ -46,9 +57,8 @@ export function SectionHeading({
           viewBox="0 0 24 30"
           className="h-[22px] w-[19px] shrink-0 text-moss"
           aria-hidden="true"
-          initial="hidden"
-          whileInView="shown"
-          viewport={{ once: true, margin: "-60px" }}
+          initial={false}
+          animate={shown ? "shown" : "hidden"}
         >
           <motion.path
             d="M12 28 C 12 21, 12 15, 12 5"
@@ -73,7 +83,7 @@ export function SectionHeading({
                 scale: 1,
                 opacity: 1,
                 transition: {
-                  delay: 0.38,
+                  delay: 0.12,
                   type: "spring",
                   stiffness: 210,
                   damping: 13,
@@ -84,14 +94,14 @@ export function SectionHeading({
           />
           <motion.path
             d="M12 13.5 C 16 11.5, 18.6 7.6, 19 3.4 C 14.2 5.4, 12.3 9.2, 12 13.5 Z"
-            fill="#10b981"
+            fill="#96b94d"
             variants={{
               hidden: { scale: 0, opacity: 0 },
               shown: {
                 scale: 1,
                 opacity: 1,
                 transition: {
-                  delay: 0.52,
+                  delay: 0.2,
                   type: "spring",
                   stiffness: 210,
                   damping: 13,
@@ -107,13 +117,13 @@ export function SectionHeading({
       </motion.p>
 
       {/* Title rising out of a masked line */}
-      <div ref={titleRef} className="-mt-1 overflow-hidden pb-2 pt-1">
+      <div className="-mt-1 overflow-hidden pb-2 pt-1">
         <motion.h2
-          initial={{ y: "112%", rotate: 2.5, opacity: 0.4 }}
-          animate={titleVisible || reduce ? { y: 0, rotate: 0, opacity: 1 } : { y: "112%", rotate: 2.5, opacity: 0.4 }}
+          initial={false}
+          animate={shown ? { y: 0, rotate: 0, opacity: 1 } : { y: "112%", rotate: 1.5, opacity: 0 }}
           transition={{
-            duration: 0.95,
-            delay: 0.08,
+            duration: shown && !reduce ? 0.7 : 0,
+            delay: shown && !reduce ? 0.08 : 0,
             ease: [0.22, 1, 0.36, 1],
           }}
           style={{ transformOrigin: "left bottom" }}
@@ -129,9 +139,8 @@ export function SectionHeading({
         viewBox="0 0 240 14"
         fill="none"
         className={`mt-4 h-3.5 w-44 text-rust ${centered ? "mx-auto" : ""}`}
-        initial="hidden"
-        whileInView="shown"
-        viewport={{ once: true, margin: "-60px" }}
+        initial={false}
+        animate={shown ? "shown" : "hidden"}
       >
         <motion.path
           d="M4 9 C 56 3, 108 13, 152 7 C 186 3, 214 10, 236 5"
@@ -144,8 +153,8 @@ export function SectionHeading({
               pathLength: 1,
               opacity: 0.9,
               transition: {
-                duration: 1.1,
-                delay: 0.3,
+                duration: 0.65,
+                delay: 0.22,
                 ease: [0.6, 0, 0.3, 1],
               },
             },
@@ -162,8 +171,8 @@ export function SectionHeading({
             shown: {
               pathLength: 1,
               transition: {
-                duration: 1.2,
-                delay: 0.55,
+                duration: 0.65,
+                delay: 0.3,
                 ease: [0.6, 0, 0.3, 1],
               },
             },
@@ -171,7 +180,7 @@ export function SectionHeading({
         />
         <motion.path
           d="M30 11 C 90 14, 160 8, 226 11"
-          stroke="#34d399"
+          stroke="#b8d36b"
           strokeWidth="1.4"
           strokeLinecap="round"
           variants={{
@@ -180,8 +189,8 @@ export function SectionHeading({
               pathLength: 1,
               opacity: 0.55,
               transition: {
-                duration: 1.2,
-                delay: 0.7,
+                duration: 0.65,
+                delay: 0.38,
                 ease: [0.6, 0, 0.3, 1],
               },
             },
@@ -190,7 +199,7 @@ export function SectionHeading({
         {/* the tip leaf unfurls last */}
         <motion.path
           d="M0 0 C 7 -5, 15 -5, 19 0 C 15 4.5, 7 4.5, 0 0 Z"
-          fill="#34d399"
+          fill="#b8d36b"
           transform="translate(226 5) rotate(-24)"
           variants={{
             hidden: { scale: 0, opacity: 0 },
@@ -198,7 +207,7 @@ export function SectionHeading({
               scale: 1,
               opacity: 0.9,
               transition: {
-                delay: 1.45,
+                delay: 0.65,
                 type: "spring",
                 stiffness: 240,
                 damping: 12,
@@ -211,13 +220,12 @@ export function SectionHeading({
 
       {lead ? (
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          initial={false}
+          animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{
-            duration: 0.7,
-            delay: 0.18,
-            ease: [0.21, 0.65, 0.16, 1],
+            duration: shown && !reduce ? 0.6 : 0,
+            delay: shown && !reduce ? 0.2 : 0,
+            ease: [0.22, 1, 0.36, 1],
           }}
           className="mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-dim sm:text-lg"
         >

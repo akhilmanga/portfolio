@@ -46,7 +46,7 @@ export function About() {
           <Reveal delay={0.15} className="lg:sticky lg:top-24">
             <div
               className="paint-dab painted-panel painted-panel-warm hover-lift rounded-lg p-6 sm:p-7"
-              style={{ "--dab": "#10b981" } as React.CSSProperties}
+              style={{ "--dab": "#96b94d" } as React.CSSProperties}
             >
               <p className="flex items-start gap-3.5 text-[15px] leading-relaxed text-cream/90 sm:text-base">
                 <PaintedIcon
