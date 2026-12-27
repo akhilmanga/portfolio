@@ -71,7 +71,7 @@ void main() {
     if (bandHeight < 0.85) {
       float centerY = 0.025 + bandHeight * 0.5;
       uv = vec2((vUv.x - 0.5) * visibleWidth + 0.5, (vUv.y - centerY) / bandHeight + 0.5);
-      archFade = smoothstep(0.0, 0.10, uv.y) * (1.0 - smoothstep(0.94, 1.0, uv.y));
+      archFade = smoothstep(0.0, 0.10, uv.y) * (1.0 - smoothstep(0.86, 1.0, uv.y));
     }
   }
   vec2 top = vec2(uv.x, 1.0 - uv.y);

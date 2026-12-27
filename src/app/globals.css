@@ -957,8 +957,8 @@ body {
     bottom: 16px;
     object-fit: cover;
     object-position: center !important;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 85%, transparent);
-    mask-image: linear-gradient(180deg, transparent, #000 22%, #000 85%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 85%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 14%, #000 85%, transparent);
   }
   .ai-forest-shade {
     background: linear-gradient(180deg, #050a07 0%, #050a07 48%, rgba(5,10,7,.15) 65%, rgba(5,10,7,.05) 88%, #050a07 100%);
