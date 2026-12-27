@@ -60,53 +60,6 @@ export function ForestAmbient() {
     let rainMix = theme === "day" ? 1 : 0;
     let scrollOffset = 0;
 
-    // Pre-render tapered, motion-blurred drops at three depths.
-    const rainSprites = [0, 1, 2].map((layer) => {
-      const drop = document.createElement("canvas");
-      drop.width = 24;
-      drop.height = 128;
-      const c = drop.getContext("2d");
-      if (c) {
-        const g = c.createLinearGradient(0, 0, 0, 128);
-        g.addColorStop(0, "rgba(225, 240, 238, 0)");
-        g.addColorStop(.35, "rgba(225, 240, 238, .16)");
-        g.addColorStop(.8, "rgba(235, 247, 245, .65)");
-        g.addColorStop(.94, "rgba(255, 255, 255, .95)");
-        g.addColorStop(1, "rgba(235, 247, 245, 0)");
-        const shade = c.createLinearGradient(0, 0, 0, 128);
-        shade.addColorStop(0, "rgba(30, 65, 68, 0)");
-        shade.addColorStop(.6, "rgba(30, 65, 68, .32)");
-        shade.addColorStop(.92, "rgba(30, 65, 68, .75)");
-        shade.addColorStop(1, "rgba(30, 65, 68, 0)");
-        c.fillStyle = shade;
-        c.beginPath();
-        c.moveTo(12, 0);
-        c.quadraticCurveTo(13, 80, 17, 116);
-        c.quadraticCurveTo(12, 128, 7, 116);
-        c.quadraticCurveTo(11, 80, 12, 0);
-        c.fill();
-        c.fillStyle = g;
-        c.beginPath();
-        c.moveTo(11.5, 4);
-        c.quadraticCurveTo(12, 80, 14.5, 115);
-        c.quadraticCurveTo(11.5, 125, 9.5, 115);
-        c.quadraticCurveTo(11, 80, 11.5, 4);
-        c.fill();
-        if (layer === 2) {
-          // A soft halo represents foreground drops that are out of focus.
-          const halo = c.createLinearGradient(0, 0, 24, 0);
-          halo.addColorStop(0, "rgba(40, 75, 75, 0)");
-          halo.addColorStop(.5, "rgba(40, 75, 75, .12)");
-          halo.addColorStop(1, "rgba(40, 75, 75, 0)");
-          c.fillStyle = halo;
-          c.beginPath();
-          c.ellipse(12, 88, 12, 38, 0, 0, Math.PI * 2);
-          c.fill();
-        }
-      }
-      return drop;
-    });
-
     function rainSlant(x: number) {
       const t = forestTime();
       return .10 + forestWind(t) * .16 + Math.sin(t * .6 + x * 3.5) * .025;
@@ -145,14 +98,29 @@ export function ForestAmbient() {
         const layer = depth < .38 ? 0 : depth < .82 ? 1 : 2;
         const velocity = 420 + depth * depth * 850 + depth * 180;
         const length = velocity * (.022 + depth * .012);
-        const thickness = layer === 0 ? 3 : layer === 1 ? 4.8 : 8;
         const glint = .88 + .12 * Math.sin(t * 3 + p.phase);
-        ctx.globalAlpha = rainMix * visibility * glint * (.48 + depth * .48 + edge * .12);
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(-Math.atan(slant));
-        ctx.drawImage(rainSprites[layer], -thickness / 2, -length, thickness, length);
-        ctx.restore();
+        ctx.globalAlpha = rainMix * visibility * glint * (.72 + depth * .28);
+        const tailX = x - length * slant;
+        const tailY = y - length;
+        // Tapered segments fade toward the tail to simulate motion blur.
+        ctx.strokeStyle = `rgba(35, 75, 78, ${layer === 0 ? .22 : .34})`;
+        ctx.lineWidth = layer === 0 ? .8 : layer === 1 ? 1.25 : 2.1;
+        ctx.beginPath();
+        ctx.moveTo(tailX + length * slant * .3, tailY + length * .3);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(240, 250, 248, .30)";
+        ctx.lineWidth = layer === 0 ? .5 : layer === 1 ? .7 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(x - length * slant * .5, y - length * .5);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(245, 253, 250, ${layer === 0 ? .62 : .85})`;
+        ctx.beginPath();
+        ctx.moveTo(x - length * slant * .5, y - length * .5);
+        ctx.lineTo(x, y);
+        ctx.stroke();
       }
       ctx.globalAlpha = rainMix;
 

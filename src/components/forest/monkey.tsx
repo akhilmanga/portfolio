@@ -353,11 +353,11 @@ export function ForestMonkey() {
           const bendDirection = limb.index % 2 ? -1 : 1;
           const flow = (x: number) => {
             const t = clamp((x - left) / Math.max(1, width - left), 0, 1);
-            const reach = mobile ? 62 : 125;
+            const reach = mobile ? 48 : 85;
             const wind = media.matches ? 0 : forestWind(forestTime()) * (mobile ? 1 : 3);
             const sweep = bendDirection * Math.cos(t * Math.PI) * -reach;
             const wave = Math.sin(t * Math.PI * 2 + limb.index * .65) * Math.sin(t * Math.PI);
-            return limb.y + sweep * .72 + (wave * (mobile ? 12 : 30) + wind) * Math.sin(t * Math.PI);
+            return limb.y + sweep * .72 + (wave * (mobile ? 10 : 22) + wind) * Math.sin(t * Math.PI);
           };
           ctx!.globalAlpha = .88;
           drawCurved(left, width + 4, flow, horizontalHeight * .55, scroll, limb.index + 1, true);

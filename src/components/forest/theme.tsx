@@ -81,8 +81,9 @@ async function setTheme(theme: ForestTheme) {
       if (!pending) break;
       await new Promise<void>((resolve) => window.setTimeout(resolve, 30));
     }
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   });
+  transition.ready.catch(() => {});
+  transition.updateCallbackDone.catch(() => {});
   transition.finished.catch(() => {}).finally(() => {
     if (request === transitionRequest) {
       delete root.dataset.forestTransition;
