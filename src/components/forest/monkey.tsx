@@ -90,7 +90,6 @@ export function ForestMonkey() {
     let lastScroll = window.scrollY;
     let lastScrollTime = performance.now();
     let direction: "down" | "up" = "down";
-    let turnedAt = 0;
     let moving = false;
     let lastMovement = 0;
     let idleSince = performance.now();
@@ -376,7 +375,7 @@ export function ForestMonkey() {
           if (mid - scroll < -250 || mid - scroll > height + 250) continue;
           const wind = media.matches ? 0 : forestWind(forestTime() + i) * 3;
 
-          const rightStart = width - (mobile ? 24 : Math.min(110, width * .075));
+          const rightStart = width - (mobile ? 24 : Math.min(80, width * .05));
           const rightFlow = (x: number) => {
             const t = clamp((x - rightStart) / (width - rightStart), 0, 1);
             return mid - (1 - t) * (mobile ? 35 : 85) + Math.sin(t * Math.PI) * (mobile ? 5 : 16) + wind * (1 - t);
@@ -827,8 +826,6 @@ export function ForestMonkey() {
       } else if (moving && !reduced) {
         const cycle = direction === "down" ? DOWN_CYCLE : UP_CYCLE;
         pose = cycle[Math.floor(gait * 4) % cycle.length];
-        // A brief turn when the visitor reverses direction.
-        if (turnedAt && now - turnedAt < 160) pose = "neutral";
         monkey!.dataset.state = direction === "down" ? "descending" : "ascending";
         motionAmount = 1;
         kind = direction === "down" ? "descending" : "ascending";
@@ -913,7 +910,6 @@ export function ForestMonkey() {
       const next = positionFor(scroll);
       if (Math.abs(next - targetY) > 0.5 || Math.abs(next - currentY) > 1) {
         const nextDirection = delta > 0 ? "down" : "up";
-        if (nextDirection !== direction) turnedAt = performance.now();
         direction = nextDirection;
         moving = true;
         lastMovement = performance.now();
