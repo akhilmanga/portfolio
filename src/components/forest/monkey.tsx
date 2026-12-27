@@ -131,7 +131,7 @@ export function ForestMonkey() {
     }
 
     function surface(limb: Limb, x: number) {
-      return limbY(limb, x) - horizontalHeight * 0.075;
+      return limbY(limb, x) - horizontalHeight * 0.045;
     }
 
     function positionFor(scroll: number) {
@@ -263,9 +263,9 @@ export function ForestMonkey() {
     }
 
     function drawVertical(scroll: number, right: boolean) {
-      const bw = right ? branchWidth * 0.48 : branchWidth;
+      const bw = right ? branchWidth * 0.58 : branchWidth;
       const tileHeight = bw * branch.naturalHeight / branch.naturalWidth;
-      const step = 5;
+      const step = 12;
       const bottom = Math.min(height, branchEnd - scroll);
       for (let y = 0; y < bottom; y += step) {
         const docY = y + scroll;
@@ -301,7 +301,7 @@ export function ForestMonkey() {
       taperStart: boolean
     ) {
       const tileWidth = thickness * horizontal.naturalWidth / horizontal.naturalHeight;
-      const step = mobile ? 5 : 7;
+      const step = mobile ? 9 : 14;
       for (let x = start; x < end; x += step) {
         const length = Math.min(step, end - x);
         const distance = x - start;
@@ -344,23 +344,54 @@ export function ForestMonkey() {
       if (horizontal.complete && horizontal.naturalWidth) {
         for (const limb of limbs) {
           const screenY = limb.y - scroll;
-          if (screenY < -220 || screenY > height + 220) continue;
+          if (screenY < -420 || screenY > height + 420) continue;
           const left = branchX(limb.y);
           const start = limbStart(limb);
 
-          // A thinner flowing vine joins the left trunk to the right-hand
-          // jungle, passing behind the horizontal branch.
+          // Flowing vines sweep from the left trunk into the right-hand
+          // canopy, alternating their direction between sections.
+          const bendDirection = limb.index % 2 ? -1 : 1;
           const flow = (x: number) => {
             const t = clamp((x - left) / Math.max(1, width - left), 0, 1);
-            const upper = limb.y - (mobile ? 35 : 72);
-            const lower = limb.y + (mobile ? 30 : 62);
-            const wave = Math.sin(t * Math.PI * 2 + limb.index * 0.8);
-            return lerp(upper, lower, ease(t)) + wave * Math.sin(t * Math.PI) * (mobile ? 8 : 20);
+            const reach = mobile ? 62 : 125;
+            const wind = media.matches ? 0 : forestWind(forestTime()) * (mobile ? 1 : 3);
+            const sweep = bendDirection * Math.cos(t * Math.PI) * -reach;
+            const wave = Math.sin(t * Math.PI * 2 + limb.index * .65) * Math.sin(t * Math.PI);
+            return limb.y + sweep * .72 + (wave * (mobile ? 12 : 30) + wind) * Math.sin(t * Math.PI);
           };
-          ctx!.globalAlpha = 0.78;
-          drawCurved(left, width + 4, flow, horizontalHeight * 0.38, scroll, limb.index + 1, true);
+          ctx!.globalAlpha = .88;
+          drawCurved(left, width + 4, flow, horizontalHeight * .55, scroll, limb.index + 1, true);
           ctx!.globalAlpha = 1;
           drawCurved(start, width + 4, (x) => limbY(limb, x), horizontalHeight, scroll, limb.index, true);
+        }
+      }
+
+      // Smaller branches extend along the outer edges within each section,
+      // carrying the same bark and foliage between the main limbs.
+      if (horizontal.complete && horizontal.naturalWidth) {
+        for (let i = 0; i < limbs.length; i++) {
+          const limb = limbs[i];
+          const nextY = limbs[i + 1]?.y ?? branchEnd;
+          const mid = (limb.y + nextY) / 2;
+          if (mid - scroll < -250 || mid - scroll > height + 250) continue;
+          const wind = media.matches ? 0 : forestWind(forestTime() + i) * 3;
+
+          const rightStart = width - (mobile ? 24 : Math.min(110, width * .075));
+          const rightFlow = (x: number) => {
+            const t = clamp((x - rightStart) / (width - rightStart), 0, 1);
+            return mid - (1 - t) * (mobile ? 35 : 85) + Math.sin(t * Math.PI) * (mobile ? 5 : 16) + wind * (1 - t);
+          };
+          ctx!.globalAlpha = .72;
+          drawCurved(rightStart, width + 4, rightFlow, horizontalHeight * .48, scroll, i + 2, true);
+
+          const left = branchX(mid + 100);
+          const leftEnd = left + (mobile ? 18 : 65);
+          const leftFlow = (x: number) => {
+            const t = clamp((x - left) / (leftEnd - left), 0, 1);
+            return mid + 100 - t * t * (mobile ? 25 : 65) + wind * t;
+          };
+          drawCurved(left, leftEnd, leftFlow, horizontalHeight * .42, scroll, i + 3, false);
+          ctx!.globalAlpha = 1;
         }
       }
 
@@ -535,9 +566,17 @@ export function ForestMonkey() {
           e.x = lerp(e.fromX, x, ease(t));
           const top = surface(limb, x);
           const bottom = limbY(limb, x);
-          e.y = lerp(top, bottom, ease(t));
-          e.pose = t < 0.5 ? "crouch" : "hang";
-          e.rotation = t < 0.5 ? ease(t * 2) * Math.PI * 0.65 : lerp(-Math.PI * 0.35, 0, ease((t - 0.5) * 2));
+          if (t < .5) {
+            const p = ease(t * 2);
+            e.pose = "tuck";
+            e.y = lerp(top - frameSize * .12, bottom + frameSize * .12, p);
+            e.rotation = p * Math.PI;
+          } else {
+            const p = ease((t - .5) * 2);
+            e.pose = "hang";
+            e.y = bottom;
+            e.rotation = lerp(-.28, 0, p);
+          }
           break;
         }
         case "hang": {
@@ -550,9 +589,21 @@ export function ForestMonkey() {
         }
         case "raise": {
           e.x = land + frameSize * 0.12;
-          e.y = lerp(limbY(limb, e.x), surface(limb, e.x), ease(t));
-          e.pose = t < 0.45 ? "tuck" : "crouch";
-          e.rotation = t < 0.45 ? lerp(0, -Math.PI * 0.8, ease(t / 0.45)) : lerp(Math.PI * 0.45, 0, ease((t - 0.45) / 0.55));
+          if (t < .35) {
+            const p = ease(t / .35);
+            e.pose = "hang";
+            e.y = limbY(limb, e.x);
+            e.rotation = -.3 * Math.sin(p * Math.PI);
+          } else if (t < .72) {
+            const p = ease((t - .35) / .37);
+            e.pose = "tuck";
+            e.y = lerp(limbY(limb, e.x) + frameSize * .12, surface(limb, e.x) - frameSize * .12, p);
+            e.rotation = lerp(Math.PI, 0, p);
+          } else {
+            e.pose = "crouch";
+            e.y = surface(limb, e.x);
+            e.rotation = 0;
+          }
           break;
         }
         case "walk-right":
@@ -579,8 +630,8 @@ export function ForestMonkey() {
           e.y = surface(limb, right);
           break;
         case "kick": {
-          const wall = rightX(limb.y);
-          const kickX = wall - frameSize * 0.25;
+          const kick = renderer.dimensions("kick");
+          const kickX = width - (kick.left + kick.w) + 2;
           e.x = lerp(e.fromX, kickX, ease(t * 1.6));
           e.y = surface(limb, right) - frameSize * 0.28 - Math.sin(t * Math.PI) * frameSize * 0.12;
           e.pose = "kick";
@@ -596,7 +647,8 @@ export function ForestMonkey() {
           const base = lerp(e.fromY, ty - centerOffset, t);
           e.y = base - Math.sin(t * Math.PI) * frameSize * 0.65;
           e.pose = t > 0.12 && t < 0.86 ? "tuck" : "crouch";
-          e.rotation = ease(t) * Math.PI * 2;
+          // Facing right, a backflip rotates counterclockwise.
+          e.rotation = -ease(t) * Math.PI * 2;
           e.flip = false;
           if (t > 0.86) {
             e.y = lerp(e.y, ty, (t - 0.86) / 0.14);
@@ -646,9 +698,11 @@ export function ForestMonkey() {
         const next = NEXT[e.phase];
         if (next) {
           if (next === "land" || next === "flip-land") impact(limb, e.x, next === "flip-land" ? 85 : 65);
-          if (next === "backflip") burst(rightX(limb.y), e.y, 6);
+          if (next === "backflip") burst(width - 8, e.y, 8);
           if (next === "raise") limb.velocity += 35;
+          const remainder = Math.max(0, e.elapsed - e.duration);
           enter(e, next);
+          if (remainder > .001) updateExcursion(e, remainder, now);
         }
       }
     }
@@ -656,7 +710,7 @@ export function ForestMonkey() {
     function tick(now: number) {
       frame = 0;
       if (disposed || document.hidden) return;
-      const dt = lastTime ? Math.max(0, Math.min((now - lastTime) / 1000, 0.1)) : 1 / 60;
+      const dt = lastTime ? Math.max(0, Math.min((now - lastTime) / 1000, 1)) : 1 / 60;
       lastTime = now;
       const scroll = window.scrollY;
       const reduced = media.matches;
@@ -696,9 +750,13 @@ export function ForestMonkey() {
       for (const limb of limbs) {
         const load = excursion?.limb === limb && ["hang", "lower", "raise"].includes(excursion.phase) ? (mobile ? 2 : 5) : 0;
         if (!reduced) {
-          const acceleration = -95 * (limb.bend - load) - 10 * limb.velocity;
-          limb.velocity += acceleration * dt;
-          limb.bend += limb.velocity * dt;
+          const steps = Math.max(1, Math.ceil(dt / (1 / 60)));
+          const h = dt / steps;
+          for (let i = 0; i < steps; i++) {
+            const acceleration = -95 * (limb.bend - load) - 10 * limb.velocity;
+            limb.velocity += acceleration * h;
+            limb.bend += limb.velocity * h;
+          }
           if (Math.abs(limb.bend) > 0.02 || Math.abs(limb.velocity) > 0.02) branchMoving = true;
         } else {
           limb.bend = limb.velocity = 0;
@@ -773,6 +831,7 @@ export function ForestMonkey() {
         if (turnedAt && now - turnedAt < 160) pose = "neutral";
         monkey!.dataset.state = direction === "down" ? "descending" : "ascending";
         motionAmount = 1;
+        kind = direction === "down" ? "descending" : "ascending";
       } else {
         const elapsed = now - idleSince;
         pose = "neutral";

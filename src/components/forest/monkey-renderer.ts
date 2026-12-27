@@ -6,7 +6,7 @@ export interface BodyMotion {
   time: number;
   gait: number;
   moving: number;
-  kind: "vertical" | "horizontal" | "hanging" | "air";
+  kind: "vertical" | "ascending" | "descending" | "horizontal" | "hanging" | "air";
   wind: number;
 }
 
@@ -144,9 +144,34 @@ export class MonkeyRenderer {
           x += (u - 0.5) * f * 0.012 * Math.sin(m.time * 8);
           y += (1 - u) * f * 0.018 * Math.sin(m.time * 7 - u * 4);
         } else {
-          const climb = Math.sin(m.gait * Math.PI * 2 + v * Math.PI * 1.6);
-          x += free * f * (0.006 * tail + m.moving * 0.014 * climb);
-          y += free * f * (0.004 * breath + m.moving * 0.016 * Math.cos(m.gait * Math.PI * 2 + v * Math.PI * 1.6));
+          const phase = m.gait * Math.PI * 2;
+          if (m.kind === "ascending") {
+            // Hind legs push upward while the opposite forelimb reaches.
+            // The spine extends and contracts through each climbing cycle.
+            const push = Math.sin(phase);
+            const reach = Math.sin(phase + Math.PI * .5);
+            const upper = 1 - smooth(.25, .55, v);
+            const lower = smooth(.5, .85, v);
+            const torso = Math.sin(v * Math.PI);
+            y += free * f * m.moving * (-.022 * upper * Math.max(0, reach) + .018 * lower * push);
+            x += free * f * m.moving * (.012 * torso * push + .014 * (upper - lower) * reach);
+            x += free * f * .006 * tail;
+            y += free * f * .004 * breath;
+          } else if (m.kind === "descending") {
+            // Headfirst descent: the lower hands probe for support while
+            // the upper hind feet brake and the tail balances the body.
+            const brake = Math.sin(phase);
+            const probe = Math.sin(phase + 1.2);
+            const lower = smooth(.45, 1, v);
+            const upper = 1 - smooth(.2, .5, v);
+            y += free * f * m.moving * (.014 * lower * probe - .010 * upper * brake);
+            x += free * f * m.moving * (.010 * lower * Math.cos(phase) - .012 * upper * probe);
+            x += free * f * (.006 + upper * .006) * tail;
+            y += free * f * .004 * breath;
+          } else {
+            x += free * f * .006 * tail;
+            y += free * f * .004 * breath;
+          }
           // The tail and outer fur respond slightly to the wind.
           x += free * f * m.wind * 0.006 * (0.5 + 0.5 * Math.sin(m.time * 1.7 + v * 4));
           if (pose === "scratch") {
@@ -156,6 +181,14 @@ export class MonkeyRenderer {
           if (pose === "present") {
             const arm = smooth(0.65, 1, u);
             y += arm * f * 0.012 * Math.sin(m.time * 3.4);
+          } else if (pose === "bored") {
+            // Relaxed shoulders and a slow downward nod.
+            const head = smooth(.5, .9, u) * (1 - smooth(.7, 1, v));
+            y += head * f * (.006 + .005 * Math.sin(m.time * 1.2));
+          } else if (pose === "grin") {
+            const head = smooth(.5, .9, u) * (1 - smooth(.7, 1, v));
+            x += head * f * .005 * Math.sin(m.time * 9);
+            y += head * f * .004 * Math.sin(m.time * 12);
           }
         }
         row.push({ x, y });
