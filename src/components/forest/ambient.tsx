@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { PARTICLE_BUDGET, isMobileDevice, pixelRatio } from "./budget";
-import { getForestTheme, THEME_EVENT } from "./theme";
 
 export function ForestAmbient() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -54,104 +53,9 @@ export function ForestAmbient() {
       spriteCtx.fillRect(0, 0, 32, 32);
     }
 
-    let theme = getForestTheme();
-    const splashes: { x: number; y: number; age: number; size: number }[] = [];
-
-    function drawRain() {
-      if (!ctx) return;
-      const gust = Math.sin(time * 0.37) * 0.08 + Math.sin(time * 0.91) * 0.03;
-      // Soft mist so the rain sits in air instead of floating as isolated marks.
-      const mist = ctx.createLinearGradient(0, 0, 0, height);
-      mist.addColorStop(0, "rgba(214, 230, 224, 0.05)");
-      mist.addColorStop(0.45, "rgba(190, 214, 208, 0.02)");
-      mist.addColorStop(1, "rgba(170, 198, 190, 0.05)");
-      ctx.fillStyle = mist;
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.lineCap = "round";
-      for (const p of particles) {
-        const x = p.x * width + p.ox;
-        const y = p.y * height + p.oy;
-        const depth = (p.speed - 0.4) / 0.8;
-        const edge = Math.min(1, Math.abs(p.x - 0.5) * 2.4);
-        if (p.leaf) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.28 + depth * 0.35 + edge * 0.12})`;
-          ctx.beginPath();
-          ctx.ellipse(x, y, 0.8 + depth * 1.4, 2.2 + depth * 3.4, 0.18, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = `rgba(70, 120, 128, ${0.18 + edge * 0.2})`;
-          ctx.beginPath();
-          ctx.ellipse(x + 0.6, y + 1.2, 0.7 + depth, 1.8 + depth * 2.2, 0.18, 0, Math.PI * 2);
-          ctx.fill();
-          continue;
-        }
-        const length = 14 + depth * 42;
-        const slant = 0.16 + gust + depth * 0.04;
-        const alpha = (0.18 + depth * 0.42 + edge * 0.12) * (mobile ? 0.85 : 1);
-        ctx.strokeStyle = `rgba(48, 92, 104, ${alpha})`;
-        ctx.lineWidth = 0.7 + depth * 1.35;
-        ctx.beginPath();
-        ctx.moveTo(x, y - length);
-        ctx.lineTo(x + length * slant, y);
-        ctx.stroke();
-        ctx.strokeStyle = `rgba(255, 255, 255, ${0.34 + depth * 0.46})`;
-        ctx.lineWidth = 0.4 + depth * 0.55;
-        ctx.beginPath();
-        ctx.moveTo(x + 0.8, y - length * 0.86);
-        ctx.lineTo(x + length * slant + 0.8, y - length * 0.08);
-        ctx.stroke();
-      }
-      // A few nearer drops give the rain depth without covering the page.
-      const near = mobile ? 7 : 16;
-      for (let i = 0; i < near; i++) {
-        const seed = i * 17.13;
-        const x = ((Math.sin(seed) * 0.5 + 0.5) * width + time * (40 + i * 3)) % (width + 40) - 20;
-        const y = ((time * (280 + i * 18) + i * 97) % (height + 80)) - 40;
-        const length = 34 + (i % 5) * 12;
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
-        ctx.lineWidth = 1.55;
-        ctx.beginPath();
-        ctx.moveTo(x, y - length);
-        ctx.lineTo(x + length * (0.18 + gust), y);
-        ctx.stroke();
-      }
-      for (const s of splashes) {
-        const t = s.age / 0.7;
-        const fade = Math.max(0, 1 - t);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${0.45 * fade})`;
-        ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.ellipse(s.x, s.y, 2 + t * s.size, 0.7 + t * s.size * 0.28, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = `rgba(60, 110, 118, ${0.35 * fade})`;
-        ctx.beginPath();
-        ctx.ellipse(s.x, s.y, 1 + t * s.size * 0.55, 0.4 + t * s.size * 0.16, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        if (t < 0.55) {
-          const jump = Math.sin(t * Math.PI) * 7;
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.55 * fade})`;
-          ctx.beginPath();
-          ctx.arc(s.x - 3 - t * 9, s.y - jump, 0.8, 0, Math.PI * 2);
-          ctx.arc(s.x + 3 + t * 8, s.y - jump * 0.8, 0.7, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      for (const r of ripples) {
-        ctx.beginPath();
-        ctx.ellipse(r.x, r.y, 8 + r.age * 110, 4 + r.age * 45, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, 0.45 * (1 - r.age / 1.3))})`;
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-      }
-    }
-
     function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
-      if (theme === "day") {
-        drawRain();
-        return;
-      }
       const nightCount = mobile ? 72 : 168;
       for (let i = 0; i < Math.min(nightCount, particles.length); i++) {
         const p = particles[i];
@@ -217,20 +121,7 @@ export function ForestAmbient() {
       last = now;
       time += dt;
       for (const p of particles) {
-        if (theme === "day") {
-          const depth = (p.speed - 0.4) / 0.8;
-          const velocity = p.leaf ? 150 + depth * 220 : 520 + depth * 780;
-          p.y += dt * velocity / Math.max(height, 1);
-          if (!p.leaf) p.x += dt * velocity * (0.16 + Math.sin(time * 0.37) * 0.08) / Math.max(width, 1);
-          const impact = 0.72 + ((p.phase + Math.PI) / (Math.PI * 2)) * 0.28;
-          if (p.y > impact) {
-            if (splashes.length < (mobile ? 12 : 35) && (p.leaf || Math.random() < 0.35)) {
-              splashes.push({ x: p.x * width, y: p.y * height, age: 0, size: 5 + depth * 12 });
-            }
-            p.y = -0.03 - Math.random() * 0.15;
-            p.x = Math.random() * 1.1 - 0.1;
-          }
-        } else if (p.leaf) {
+        if (p.leaf) {
           p.y += dt * 0.018 * p.speed;
           p.x += Math.sin(time * 0.7 + p.phase) * dt * 0.012;
         } else {
@@ -256,10 +147,6 @@ export function ForestAmbient() {
         p.vy += (-p.oy * 5 - p.vy * 3.5) * dt;
         p.ox += p.vx * dt;
         p.oy += p.vy * dt;
-      }
-      for (let i = splashes.length - 1; i >= 0; i--) {
-        splashes[i].age += dt;
-        if (splashes[i].age > 0.65) splashes.splice(i, 1);
       }
       for (let i = ripples.length - 1; i >= 0; i--) {
         ripples[i].age += dt;
@@ -342,15 +229,7 @@ export function ForestAmbient() {
     });
     document.querySelectorAll("main section, .forest-divider").forEach((el) => observer.observe(el));
 
-    function onTheme() {
-      theme = getForestTheme();
-      canvas!.dataset.weather = theme === "day" ? "rain" : "fireflies";
-      splashes.length = 0;
-      ripples.length = 0;
-      draw();
-    }
-    onTheme();
-    window.addEventListener(THEME_EVENT, onTheme);
+    canvas.dataset.weather = "fireflies";
 
     resize();
     sync();
@@ -369,7 +248,6 @@ export function ForestAmbient() {
       disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener(THEME_EVENT, onTheme);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);

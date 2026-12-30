@@ -2,12 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import assets from "@/lib/forest-assets.json";
-import { ForestImage } from "./forest-image";
+import { ForestImage, nightAsset } from "./forest-image";
 import { isMobileDevice, pixelRatio } from "./budget";
-import { getForestTheme, themedAsset, useForestTheme, type ForestTheme } from "./theme";
 
-function sceneImage(name: "rainforest" | "arches", theme: ForestTheme, host: HTMLElement) {
-  const asset = assets[themedAsset(name, theme)];
+function sceneImage(name: "rainforest" | "arches", host: HTMLElement) {
+  const asset = assets[nightAsset(name)];
   const desired = Math.min(host.clientWidth * pixelRatio(), isMobileDevice() ? 1024 : 3840);
   return (asset.webp.find((v) => v.width >= desired) ?? asset.webp[asset.webp.length - 1]).src;
 }
@@ -21,8 +20,6 @@ export function ForestScene({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const name = kind === "arches" ? "arches" : "rainforest";
-  const theme = useForestTheme();
-  const instanceRef = useRef<ReturnType<typeof import("./engine").createForestScene> | null>(null);
 
   useEffect(() => {
     const host = ref.current;
@@ -46,29 +43,17 @@ export function ForestScene({
         const { createForestScene } = await import("./engine");
         if (disposed || current !== generation) return;
 
-        const initialTheme = getForestTheme();
-        const image = kind !== "security" ? sceneImage(name, initialTheme, host) : undefined;
-        const resolved = themedAsset(name, initialTheme);
+        const image = kind !== "security" ? sceneImage(name, host) : undefined;
+        const resolved = nightAsset(name);
         instance = createForestScene({
           host,
           kind,
           image,
-          theme: initialTheme,
           original: resolved === "rainforest" && !assets.rainforest.custom,
           reduced: media.matches,
           onReady: () => { host.dataset.ready = "true"; },
           onError: () => { host.dataset.ready = "false"; },
         });
-        instanceRef.current = instance;
-        const latestTheme = getForestTheme();
-        if (latestTheme !== initialTheme) {
-          const latestAsset = themedAsset(name, latestTheme);
-          instance.setTheme(
-            latestTheme,
-            kind !== "security" ? sceneImage(name, latestTheme, host) : undefined,
-            latestAsset === "rainforest" && !assets.rainforest.custom
-          );
-        }
         instance.setVisible(visible);
       } catch {
         host.dataset.ready = "false";
@@ -102,7 +87,6 @@ export function ForestScene({
       loading = false;
       instance?.dispose();
       instance = null;
-      instanceRef.current = null;
       host.dataset.ready = "false";
       void load();
     };
@@ -116,20 +100,8 @@ export function ForestScene({
       media.removeEventListener("change", onPreference);
       instance?.dispose();
       instance = null;
-      instanceRef.current = null;
     };
   }, [kind, name]);
-
-  useEffect(() => {
-    const host = ref.current;
-    if (!host || !instanceRef.current) return;
-    const resolved = themedAsset(name, theme);
-    instanceRef.current.setTheme(
-      theme,
-      kind !== "security" ? sceneImage(name, theme, host) : undefined,
-      resolved === "rainforest" && !assets.rainforest.custom
-    );
-  }, [theme, kind, name]);
 
   return (
     <div ref={ref} className={`forest-scene forest-scene-${kind} ${className}`} aria-hidden="true">

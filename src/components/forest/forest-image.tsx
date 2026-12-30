@@ -1,7 +1,4 @@
-"use client";
-
 import assets from "@/lib/forest-assets.json";
-import { themedAsset, useForestTheme } from "./theme";
 
 export type ForestAssetName = keyof typeof assets;
 
@@ -9,21 +6,25 @@ export function forestAsset(name: ForestAssetName) {
   return assets[name];
 }
 
+export function nightAsset(name: ForestAssetName): ForestAssetName {
+  if (name === "rainforest") {
+    return assets.rainforest.custom && !assets.night.custom ? "rainforest" : "night";
+  }
+  return name;
+}
+
 export function ForestImage({
   name,
   className = "",
   priority = false,
   sizes = "100vw",
-  themed = true,
 }: {
   name: ForestAssetName;
   className?: string;
   priority?: boolean;
   sizes?: string;
-  themed?: boolean;
 }) {
-  const theme = useForestTheme();
-  const resolved = themed ? themedAsset(name, theme) : name;
+  const resolved = nightAsset(name);
   const asset = assets[resolved];
   const fallback = asset.webp[asset.webp.length - 1];
   return (

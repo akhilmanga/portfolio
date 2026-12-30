@@ -4,9 +4,6 @@ import { SectionLandscape } from "./section-landscape";
 export function ForestDivider({ flip = false }: { flip?: boolean }) {
   return (
     <div aria-hidden="true" className={`forest-divider ${flip ? "is-flipped" : ""}`}>
-      <div className="forest-divider-scene">
-        <ForestImage name="rainforest" className="forest-divider-photo" sizes="100vw" />
-      </div>
       <div className="forest-divider-left" data-forest-parallax="18">
         <div className="forest-sway">
           <ForestImage name="foliage-left" sizes="(max-width: 767px) 55vw, 30vw" />

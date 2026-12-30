@@ -73,13 +73,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{document.documentElement.dataset.forestTheme=localStorage.getItem('forest-theme')==='day'?'day':'night'}catch(e){document.documentElement.dataset.forestTheme='night'}`,
-          }}
-        />
-      </head>
       <body
         className={`${geistSans.variable} ${fraunces.variable} ${jetbrainsMono.variable} font-sans antialiased bg-canvas text-ink`}
       >

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
-import { ForestThemeToggle } from "../forest/theme";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -93,8 +92,6 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-        <ForestThemeToggle />
         {/* Mobile toggle */}
         <button
           type="button"
@@ -109,7 +106,6 @@ export function Nav() {
             <Menu className="h-5 w-5" aria-hidden="true" />
           )}
         </button>
-        </div>
       </nav>
 
       {/* Mobile menu */}
