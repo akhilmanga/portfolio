@@ -11,8 +11,9 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Download, ExternalLink, FileText } from "lucide-react";
+import { profile } from "@/lib/data";
 
-const RESUME_SRC = "/resume.pdf";
+const RESUME_SRC = profile.resumeFile;
 
 const ResumeCtx = createContext<{ openResume: () => void }>({
   openResume: () => {},
@@ -112,7 +113,7 @@ export function ResumeViewerProvider({ children }: { children: ReactNode }) {
                     transition={{ delay: 0.32, duration: 0.45 }}
                     className="font-painterly-gentle mt-1 truncate font-display text-lg italic leading-tight text-cream sm:text-xl"
                   >
-                    Akhil M · AI Generalist &amp; Field-Builder
+                    Akhil M · AI Safety Generalist &amp; Field Builder
                   </motion.p>
                   <motion.svg
                     aria-hidden="true"
