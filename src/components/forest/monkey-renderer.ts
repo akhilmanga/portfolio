@@ -250,8 +250,8 @@ export class MonkeyRenderer {
     }
 
     const a = assets[pose];
-    const cols = this.frameSize < 120 ? 10 : 14;
-    const rows = this.frameSize < 120 ? 14 : 20;
+    const cols = this.frameSize < 120 ? 14 : 22;
+    const rows = this.frameSize < 120 ? 18 : 28;
     const skin = this.skin(pose, cols, rows);
     const grid: Point[][] = [];
     const f = this.frameSize;
@@ -277,29 +277,35 @@ export class MonkeyRenderer {
           switch (b.part) {
             case "reach":
               // The leading hand reaches ahead, then closes and pulls.
-              angle = m.moving * (descending ? -.16 : .19) * Math.sin(phase) * side;
+              angle = m.moving * (descending ? -.36 : .46) * Math.sin(phase) * side;
               break;
             case "support":
               // Supporting limbs move less because they bear the body weight.
-              angle = m.moving * (descending ? .065 : -.085) * Math.sin(phase + .6);
+              angle = m.moving * (descending ? .16 : -.22) * Math.sin(phase + .6);
               break;
             case "push":
-              angle = m.moving * (descending ? .10 : -.15) * Math.sin(phase + Math.PI * .5);
+              angle = m.moving * (descending ? .24 : -.34) * Math.sin(phase + Math.PI * .5);
               break;
             case "step":
-              angle = m.moving * (descending ? -.14 : .17) * Math.sin(phase - Math.PI * .5);
+              angle = m.moving * (descending ? -.34 : .40) * Math.sin(phase - Math.PI * .5);
               break;
             case "tail":
-              angle = (.045 + m.moving * .065) * Math.sin(m.time * 2.2 - along * 2.4)
-                + m.moving * .09 * Math.sin(phase - 1.1 - along * 1.8)
-                + m.wind * .055;
+              angle = (.08 + m.moving * .14) * Math.sin(m.time * 2.4 - along * 2.6)
+                + m.moving * .24 * Math.sin(phase - 1.1 - along * 1.8)
+                + m.wind * .1;
               break;
             case "wave":
-              angle = m.wave * (.24 * Math.sin(m.time * 10.5) + .04);
+              angle = m.wave * (.46 * Math.sin(m.time * 9.4) + .08);
               break;
             case "head":
-              angle = m.moving * .045 * Math.sin(phase - .8)
-                + (pose === "wave-a" ? .055 * Math.sin(m.time * 3.2) : 0);
+              // Look along the climb, then glance aside between reaches.
+              angle = m.moving * (descending ? .18 : .16) * Math.sin(phase - .8)
+                + m.moving * .07 * Math.sin(m.time * 1.7)
+                + (pose === "wave-a" ? .12 * Math.sin(m.time * 3.2) : 0)
+                + (pose === "think" ? .1 * Math.sin(m.time * 1.4) : 0)
+                + (pose === "grin" ? .06 * Math.sin(m.time * 5.2) : 0)
+                + (pose === "bored" ? .05 * Math.sin(m.time * 0.8) : 0)
+                + (!climbing ? .055 * Math.sin(m.time * 0.9) : 0);
               break;
           }
           const pivotX = left + (b.chain[0][0] * a.sourceSize - a.sourceX) / a.width * w;
@@ -317,8 +323,12 @@ export class MonkeyRenderer {
           // the hind feet absorb weight during a headfirst descent.
           const extension = Math.sin(phase - .4);
           const spine = sy - .52;
-          y += free * spine * unit * m.moving * extension * (descending ? .025 : .045);
-          x += free * f * m.moving * .006 * Math.sin(phase) * Math.sin(v * Math.PI);
+          y += free * spine * unit * m.moving * extension * (descending ? .08 : .13);
+          x += free * f * m.moving * .024 * Math.sin(phase) * Math.sin(v * Math.PI);
+          // Shoulders rise into the reach and the hips settle as the feet catch.
+          y += free * f * m.moving * .028 * Math.sin(phase - .6) * (1 - v);
+          // A small chest turn keeps the face alive while the limbs work.
+          x += free * f * m.moving * .012 * Math.sin(phase * .5 + .4) * (1 - Math.abs(v - .38) * 2.2);
         } else {
           x += free * f * .0035 * breath * (sx - .5);
           y += free * f * .0035 * breath;
@@ -331,11 +341,16 @@ export class MonkeyRenderer {
           y += smooth(.65, 1, u) * f * .012 * Math.sin(m.time * 3.4);
         } else if (pose === "bored") {
           const head = smooth(.5, .9, u) * (1 - smooth(.7, 1, v));
-          y += head * f * (.006 + .005 * Math.sin(m.time * 1.2));
+          y += head * f * (.012 + .01 * Math.sin(m.time * 1.1));
+          x += head * f * .01 * Math.sin(m.time * 0.7);
         } else if (pose === "grin") {
           const head = smooth(.5, .9, u) * (1 - smooth(.7, 1, v));
-          x += head * f * .005 * Math.sin(m.time * 9);
-          y += head * f * .004 * Math.sin(m.time * 12);
+          x += head * f * .012 * Math.sin(m.time * 8);
+          y += head * f * .01 * Math.sin(m.time * 11);
+        } else if (pose === "think") {
+          const head = smooth(.48, .88, u) * (1 - smooth(.72, 1, v));
+          x += head * f * .014 * Math.sin(m.time * 1.3);
+          y += head * f * .009 * Math.sin(m.time * 1.7);
         } else if (!RIGS[pose]) {
           x += free * f * (.004 * Math.sin(m.time * 2.4 - v * 3) + m.wind * .003);
         }

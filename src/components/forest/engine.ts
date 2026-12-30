@@ -159,25 +159,52 @@ void main() {
   c += vec3(0.055, 0.14, 0.075) * rays * rayFall * (0.65 + 0.35 * sin(uTime * 0.45));
 
   if (uDay > 0.5) {
-    c = natural * 1.04;
-    c = mix(c, vec3(0.88, 0.94, 0.91), smoothstep(0.38, 0.85, mist) * 0.22 * mistBand);
-    c += vec3(0.10, 0.10, 0.065) * rays * rayFall * (0.65 + 0.35 * sin(uTime * 0.45));
+    // Wet daylight: richer greens, cooler shadows, and sun that drifts as the page scrolls.
+    float dayL = dot(natural, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(dayL), natural, 1.22);
+    c = (c - 0.5) * 1.14 + 0.48;
+    c *= vec3(0.98, 1.03, 0.99);
+    c = mix(c, vec3(0.78, 0.88, 0.84), smoothstep(0.42, 0.9, mist) * 0.10 * mistBand);
+    vec2 dayOrigin = lightOrigin + vec2(uScroll * 0.16 + sin(uTime * 0.11) * 0.025, -uScroll * 0.04);
+    vec2 dayLd = vUv - dayOrigin;
+    float dayAngle = atan(dayLd.x, -dayLd.y);
+    float dayRays = pow(0.5 + 0.5 * sin(dayAngle * 27.0 + sin(uTime * 0.18 + dayAngle * 5.0) * 1.6 + uScroll * 4.0), 4.2);
+    float dayFall = exp(-length(dayLd) * 1.28);
+    c += vec3(0.20, 0.17, 0.08) * dayRays * dayFall * (0.62 + 0.38 * sin(uTime * 0.32 + uScroll * 2.0));
+    float wet = smoothstep(0.18, 0.62, dayL) * (0.35 + 0.65 * green);
+    c += vec3(0.10, 0.12, 0.09) * wet * (0.35 + 0.65 * dayRays);
+    float streak = pow(0.5 + 0.5 * sin(top.x * 220.0 + top.y * 18.0 + uTime * 9.0), 18.0);
+    c += vec3(0.16, 0.20, 0.19) * streak * smoothstep(0.2, 0.85, top.y) * 0.22;
+    float fine = pow(0.5 + 0.5 * sin(top.x * 410.0 - top.y * 26.0 + uTime * 13.0), 28.0);
+    c += vec3(0.12, 0.16, 0.15) * fine * smoothstep(0.15, 0.9, top.y) * 0.10;
+  } else {
+    vec2 nightOrigin = lightOrigin + vec2(uScroll * 0.14, uScroll * -0.035);
+    vec2 nightLd = vUv - nightOrigin;
+    float nightAngle = atan(nightLd.x, -nightLd.y);
+    float moon = pow(0.5 + 0.5 * sin(nightAngle * 19.0 + uTime * 0.15 + uScroll * 3.0), 6.0);
+    c += vec3(0.035, 0.095, 0.052) * moon * exp(-length(nightLd) * 1.42) * (0.62 + 0.38 * sin(uTime * 0.28));
   }
-  vec3 shadeColor = mix(vec3(0.0196, 0.0392, 0.0275), vec3(0.925, 0.953, 0.925), uDay);
+  vec3 shadeColor = mix(vec3(0.0196, 0.0392, 0.0275), vec3(0.78, 0.87, 0.82), uDay);
 
   if (uArches < 0.5) {
-    vec2 q = (vUv - vec2(0.5, 0.51)) / mix(vec2(0.43, 0.43), vec2(0.95, 0.48), step(screenAspect, 1.0));
-    float shade = 1.0 - smoothstep(0.35, 1.15, length(q));
-    c = mix(c, shadeColor, shade * mix(0.88, 0.80, step(screenAspect, 1.0)));
+    vec2 dayEllipse = mix(vec2(0.40, 0.38), vec2(0.62, 0.34), step(screenAspect, 1.0));
+    vec2 nightEllipse = mix(vec2(0.43, 0.43), vec2(0.95, 0.48), step(screenAspect, 1.0));
+    vec2 q = (vUv - vec2(0.5, 0.51)) / mix(nightEllipse, dayEllipse, uDay);
+    float shade = 1.0 - smoothstep(0.28, 1.05, length(q));
+    float shadeStrength = mix(0.88, 0.80, step(screenAspect, 1.0));
+    // Daytime lifts the name without bleaching the rainforest around it.
+    if (uDay > 0.5) shadeStrength = mix(0.30, 0.26, step(screenAspect, 1.0));
+    c = mix(c, shadeColor, shade * shadeStrength);
     float bottom = 1.0 - smoothstep(0.0, 0.28, vUv.y);
-    c = mix(c, shadeColor, bottom);
+    c = mix(c, shadeColor, bottom * mix(1.0, 0.38, uDay));
     float upper = smoothstep(0.82, 1.0, vUv.y);
-    c = mix(c, shadeColor, upper * 0.72);
+    c = mix(c, shadeColor, upper * mix(0.72, 0.22, uDay));
   } else {
     vec2 reading = (vUv - vec2(0.27, 0.50)) / vec2(0.43, 0.34);
     float localShade = 1.0 - smoothstep(0.35, 1.15, length(reading));
     float mobileShade = step(screenAspect, 1.4);
     float shade = mix(0.12 + localShade * 0.80, mix(0.20, 0.90, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
+    if (uDay > 0.5) shade = mix(0.06 + localShade * 0.42, mix(0.12, 0.62, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) shade = 0.08;
     c = mix(c, shadeColor, shade);
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) {

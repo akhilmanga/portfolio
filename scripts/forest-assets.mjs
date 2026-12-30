@@ -30,7 +30,7 @@ for (const name of ["rainforest", "arches", "night", "rainforest-day", "arches-d
   }
   const foliage = ["foliage-left", "foliage-right", "canopy"].includes(name);
   if (!source) source = foliage ? path.join(root, "assets/forest", `${name}.webp`) : path.join(root, "assets/forest", `${name}.jpg`);
-  const hash = createHash("sha256").update(await fs.readFile(source)).update("v2").digest("hex");
+  const hash = createHash("sha256").update(await fs.readFile(source)).update("v3-cinema").digest("hex");
   const old = previous[name];
   if (old && old.hash === hash) {
     const files = [...old.webp, ...old.avif];
@@ -41,16 +41,33 @@ for (const name of ["rainforest", "arches", "night", "rainforest-day", "arches-d
     }
   }
   const meta = await sharp(source).metadata();
-  const max = Math.min(meta.width, 3840);
+  // Photographic scenes are presented up to 4K. Sources below that are
+  // reconstructed with a detail-preserving upscale, not left soft on retina screens.
+  const photo = !foliage && !isCustom;
+  const max = photo ? 3840 : Math.min(meta.width, 3840);
   const widths = [...new Set([640, 1024, 1920, 2560, 3840].filter(w => w < max).concat(max))];
-  const entry = { hash, width: meta.width, height: meta.height, custom: isCustom, webp: [], avif: [] };
+  const entry = {
+    hash,
+    width: meta.width,
+    height: meta.height,
+    custom: isCustom,
+    webp: [],
+    avif: [],
+  };
   for (const width of widths) {
     for (const format of foliage ? ["webp"] : ["webp", "avif"]) {
       const file = `${name}-${width}.${format}`;
       const dest = path.join(out, file);
-      const pipeline = sharp(source).rotate().resize({ width, withoutEnlargement: true });
-      if (format === "webp") await pipeline.webp({ quality: 84 }).toFile(dest);
-      else await pipeline.avif({ quality: 58, effort: 3 }).toFile(dest);
+      let pipeline = sharp(source).rotate();
+      if (width > meta.width) {
+        pipeline = pipeline
+          .resize({ width, kernel: "lanczos3" })
+          .sharpen({ sigma: 0.7, m1: 0.5, m2: 1.8 });
+      } else {
+        pipeline = pipeline.resize({ width, withoutEnlargement: true });
+      }
+      if (format === "webp") await pipeline.webp({ quality: width >= 2560 ? 80 : 84, effort: 4 }).toFile(dest);
+      else await pipeline.avif({ quality: width >= 2560 ? 52 : 58, effort: 3 }).toFile(dest);
       entry[format].push({ width, src: `/images/forest/${file}` });
     }
   }

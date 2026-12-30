@@ -48,7 +48,6 @@ export function ForestImage({
         decoding="async"
         className={className}
         data-forest-image={resolved}
-        style={name === "arches" ? { objectPosition: "50% 18%" } : undefined}
       />
     </picture>
   );

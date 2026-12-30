@@ -125,17 +125,17 @@ export function ForestMonkey() {
         frameSize = width < 360 ? 76 : 88;
         branchWidth = 30;
         amplitude = 3;
-        baseX = 22;
+        baseX = 44;
       } else if (width < 1200) {
         frameSize = 142;
         branchWidth = 46;
         amplitude = 10;
-        baseX = 43;
+        baseX = 58;
       } else {
         frameSize = width >= 1600 ? 220 : 200;
         branchWidth = width >= 1600 ? 90 : 80;
         amplitude = width >= 1600 ? 22 : 16;
-        baseX = width >= 1600 ? 82 : 68;
+        baseX = width >= 1600 ? 104 : 86;
       }
 
       const dpr = pixelRatio();
@@ -147,7 +147,7 @@ export function ForestMonkey() {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       renderer.resize(frameSize, dpr);
-      renderer.load(POSES, width < 1200);
+      renderer.load(POSES, width < 768);
 
       const scroll = window.scrollY;
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - height);
@@ -282,7 +282,7 @@ export function ForestMonkey() {
 
       const traveled = Math.abs(currentY - previous);
       // Descending monkeys take shorter, more deliberate steps.
-      const stride = frameSize * (direction === "down" ? .36 : .44);
+      const stride = frameSize * (direction === "down" ? .42 : .5);
       gait += Math.min(traveled, frameSize) / stride;
 
       const settled = Math.abs(targetY - currentY) < 1;
@@ -324,12 +324,12 @@ export function ForestMonkey() {
           monkey!.dataset.state = "resting";
         }
       } else {
-        if (!reduced && elapsed > 900) {
-          const expressionTime = 1800;
-          const gap = 1500;
+        if (!reduced && elapsed > 480) {
+          const expressionTime = 2600;
+          const gap = 640;
           const cycle = expressionTime + gap;
-          const index = Math.floor((elapsed - 900) / cycle);
-          const within = (elapsed - 900) % cycle;
+          const index = Math.floor((elapsed - 480) / cycle);
+          const within = (elapsed - 480) % cycle;
           if (within < expressionTime) pose = EXPRESSIONS[(index + expressionOffset) % EXPRESSIONS.length];
         }
         monkey!.dataset.state = "resting";
@@ -350,12 +350,14 @@ export function ForestMonkey() {
         const weightShift = Math.sin(phase);
         if (direction === "down") {
           // Keep the body close to the bark while the hind feet brake.
-          x += weightShift * frameSize * .006 * motionAmount;
-          targetRotation += (.025 + weightShift * .035) * motionAmount;
+          x += weightShift * frameSize * .022 * motionAmount;
+          y += Math.abs(weightShift) * frameSize * .024 * motionAmount;
+          targetRotation += (.07 + weightShift * .1) * motionAmount;
         } else {
           // Hips shift over the supporting foot as the opposite arm reaches.
-          x += weightShift * frameSize * .009 * motionAmount;
-          targetRotation += (-.025 + weightShift * .045) * motionAmount;
+          x += weightShift * frameSize * .028 * motionAmount;
+          y -= Math.max(0, weightShift) * frameSize * .034 * motionAmount;
+          targetRotation += (-.07 + weightShift * .11) * motionAmount;
         }
         if (waving) targetRotation += Math.sin(windTime * 3.2) * .018 * wave;
         rotation += (targetRotation - rotation) * (1 - Math.exp(-dt * 14));
@@ -384,10 +386,11 @@ export function ForestMonkey() {
       greeting!.style.opacity = waving ? "1" : "0";
       if (waving) {
         // On narrow screens, keep the greeting above the monkey along the left edge.
-        const gx = mobile ? 4 : Math.max(8, x + frameSize * .40);
+        // Keep the greeting on the branch so it stays clear of the section text.
+        const gx = mobile ? 4 : Math.max(6, x - frameSize * .08);
         const gy = mobile
-          ? (y - frameSize * .48 - 32 >= 76 ? y - frameSize * .48 - 32 : y + frameSize * .46)
-          : clamp(y - frameSize * .48, 76, height - 48);
+          ? (y - frameSize * .62 - 28 >= 76 ? y - frameSize * .62 - 28 : y + frameSize * .42)
+          : clamp(y - frameSize * .68, 76, height - 48);
         greeting!.style.transform = `translate3d(${gx.toFixed(2)}px, ${gy.toFixed(2)}px, 0)`;
       }
 

@@ -1,4 +1,5 @@
 import { ForestImage } from "./forest-image";
+import { SectionLandscape } from "./section-landscape";
 
 export function ForestDivider({ flip = false }: { flip?: boolean }) {
   return (
@@ -20,9 +21,7 @@ export function ForestDivider({ flip = false }: { flip?: boolean }) {
 export function ForestEdges({ variant = "default" }: { variant?: "default" | "canopy" }) {
   return (
     <div aria-hidden="true" className={`forest-edges forest-edges-${variant}`}>
-      <div className="forest-section-landscape">
-        <ForestImage name={variant === "canopy" ? "arches" : "rainforest"} className="forest-section-photo" />
-      </div>
+      <SectionLandscape name={variant === "canopy" ? "arches" : "rainforest"} />
       {variant === "canopy" && (
         <div className="forest-edge-canopy" data-forest-parallax="20">
           <ForestImage name="canopy" />

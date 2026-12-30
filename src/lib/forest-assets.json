@@ -1,6 +1,6 @@
 {
   "rainforest": {
-    "hash": "a425384cd46fc7299aa6660214a6c882de1ea526a83aae7ebeeeef9fd3ff846e",
+    "hash": "e5b8888abc3ca4ee25f568a61331613dcdb727e50cf00df27e83dfa55a57590f",
     "width": 1024,
     "height": 768,
     "custom": false,
@@ -12,6 +12,18 @@
       {
         "width": 1024,
         "src": "/images/forest/rainforest-1024.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/images/forest/rainforest-1920.webp"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/rainforest-2560.webp"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/rainforest-3840.webp"
       }
     ],
     "avif": [
@@ -22,11 +34,23 @@
       {
         "width": 1024,
         "src": "/images/forest/rainforest-1024.avif"
+      },
+      {
+        "width": 1920,
+        "src": "/images/forest/rainforest-1920.avif"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/rainforest-2560.avif"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/rainforest-3840.avif"
       }
     ]
   },
   "arches": {
-    "hash": "a3b60db353528de331b91c2a76274dd91f39e72ca91679f4af773184d5a6fd77",
+    "hash": "1af9b1f11b1459ab18bdf491d966e823a1888fe7c62fe2c47ee88ec06dae2bc3",
     "width": 1024,
     "height": 574,
     "custom": false,
@@ -38,6 +62,18 @@
       {
         "width": 1024,
         "src": "/images/forest/arches-1024.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/images/forest/arches-1920.webp"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/arches-2560.webp"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/arches-3840.webp"
       }
     ],
     "avif": [
@@ -48,11 +84,23 @@
       {
         "width": 1024,
         "src": "/images/forest/arches-1024.avif"
+      },
+      {
+        "width": 1920,
+        "src": "/images/forest/arches-1920.avif"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/arches-2560.avif"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/arches-3840.avif"
       }
     ]
   },
   "night": {
-    "hash": "f1f19f79b47c29461da56482be60eec4ff88b4f1612c75148a41b030bbb4450f",
+    "hash": "5c0a76ddee868ba963b6479865449f2864491dd1750e1654436ce38ca11a8555",
     "width": 1280,
     "height": 720,
     "custom": false,
@@ -66,8 +114,16 @@
         "src": "/images/forest/night-1024.webp"
       },
       {
-        "width": 1280,
-        "src": "/images/forest/night-1280.webp"
+        "width": 1920,
+        "src": "/images/forest/night-1920.webp"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/night-2560.webp"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/night-3840.webp"
       }
     ],
     "avif": [
@@ -80,13 +136,21 @@
         "src": "/images/forest/night-1024.avif"
       },
       {
-        "width": 1280,
-        "src": "/images/forest/night-1280.avif"
+        "width": 1920,
+        "src": "/images/forest/night-1920.avif"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/night-2560.avif"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/night-3840.avif"
       }
     ]
   },
   "rainforest-day": {
-    "hash": "5a893ffb503bdcba04ed573e9ef2ce6c5fd7f027978b46e9874bc8eb238288c2",
+    "hash": "95c07c37b0f38cf9b432a65792ae3f7a20844a8dee2cdb333cf36a76a983139e",
     "width": 1280,
     "height": 720,
     "custom": false,
@@ -100,8 +164,16 @@
         "src": "/images/forest/rainforest-day-1024.webp"
       },
       {
-        "width": 1280,
-        "src": "/images/forest/rainforest-day-1280.webp"
+        "width": 1920,
+        "src": "/images/forest/rainforest-day-1920.webp"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/rainforest-day-2560.webp"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/rainforest-day-3840.webp"
       }
     ],
     "avif": [
@@ -114,13 +186,21 @@
         "src": "/images/forest/rainforest-day-1024.avif"
       },
       {
-        "width": 1280,
-        "src": "/images/forest/rainforest-day-1280.avif"
+        "width": 1920,
+        "src": "/images/forest/rainforest-day-1920.avif"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/rainforest-day-2560.avif"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/rainforest-day-3840.avif"
       }
     ]
   },
   "arches-day": {
-    "hash": "2976c99ef575425880a6653d2194d2c4fb7fddddc791325e5235174c8d8b2b66",
+    "hash": "79a63bb2c200ed9dd1a8bb8930d27a30f244b8e29736e8c97cd59f37c5a562d8",
     "width": 1280,
     "height": 720,
     "custom": false,
@@ -134,8 +214,16 @@
         "src": "/images/forest/arches-day-1024.webp"
       },
       {
-        "width": 1280,
-        "src": "/images/forest/arches-day-1280.webp"
+        "width": 1920,
+        "src": "/images/forest/arches-day-1920.webp"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/arches-day-2560.webp"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/arches-day-3840.webp"
       }
     ],
     "avif": [
@@ -148,13 +236,21 @@
         "src": "/images/forest/arches-day-1024.avif"
       },
       {
-        "width": 1280,
-        "src": "/images/forest/arches-day-1280.avif"
+        "width": 1920,
+        "src": "/images/forest/arches-day-1920.avif"
+      },
+      {
+        "width": 2560,
+        "src": "/images/forest/arches-day-2560.avif"
+      },
+      {
+        "width": 3840,
+        "src": "/images/forest/arches-day-3840.avif"
       }
     ]
   },
   "foliage-left": {
-    "hash": "84a792294766e5a1579083b2752a5874bae833ffe5a4976cb3922f98c2baedd2",
+    "hash": "6eccc4adbcd5f83ef88253c11f0ca3828d40fe311eb091fbb8f042b28ff7ea99",
     "width": 390,
     "height": 350,
     "custom": false,
@@ -167,7 +263,7 @@
     "avif": []
   },
   "foliage-right": {
-    "hash": "9912b924eb34dab9c52eee5e21cad14c5fa58a8dc883f81669e1acad8c99ac78",
+    "hash": "72e493c6110200864d217804cbc59a0f51f99f660ae04f94f24ce1efbc874bc1",
     "width": 359,
     "height": 400,
     "custom": false,
@@ -180,7 +276,7 @@
     "avif": []
   },
   "canopy": {
-    "hash": "995abf45402d46f478edb0eacd260fc5c100e5740f8cc1dfb9d7a16debafec74",
+    "hash": "6185b0d34f226df98ad0549a8d9c4229e4ce3b057306c48781c38a9c69b41704",
     "width": 1024,
     "height": 250,
     "custom": false,
