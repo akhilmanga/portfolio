@@ -17,6 +17,8 @@ export const profile = {
   ],
   nowLine:
     "Currently: building an AI-safety field-building project, and looking for Operations Generalist, Program Coordinator and Community Manager roles in AI safety — plus fellowships.",
+  fieldProjectPhrase: "AI-safety field-building project",
+  fieldProjectUrl: "https://manifund.org/projects/ai-safety-network",
   resumeFile: "/resume.pdf",
   projectsUrl:
     "https://app.notion.com/p/Projects-Web3-AI-384d4fe1d840802783f6f7e8d5dff03f",

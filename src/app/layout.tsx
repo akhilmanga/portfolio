@@ -42,7 +42,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Akhil Manga" }],
   icons: {
-    icon: "/am.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/am.svg", type: "image/svg+xml" },
+      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     title: "Akhil Manga — AI Safety Operations, Programs & Community",

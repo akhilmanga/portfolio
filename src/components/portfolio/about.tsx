@@ -8,6 +8,27 @@ import { Counter } from "./counter";
 import { PaintedIcon } from "./painted-icon";
 import { Reveal } from "./reveal";
 
+function LinkedCopy({ text }: { text: string }) {
+  const phrase = profile.fieldProjectPhrase;
+  const index = text.indexOf(phrase);
+  if (index < 0) return text;
+
+  return (
+    <>
+      {text.slice(0, index)}
+      <a
+        href={profile.fieldProjectUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-haze underline decoration-haze/45 underline-offset-4 transition-colors hover:text-cream hover:decoration-cream"
+      >
+        {phrase}
+      </a>
+      {text.slice(index + phrase.length)}
+    </>
+  );
+}
+
 export function About() {
   return (
     <section
@@ -35,7 +56,7 @@ export function About() {
               {profile.summary.map((paragraph, i) => (
                 <Reveal key={i} delay={0.08 * i}>
                   <p className={i === 0 ? "text-cream/95" : undefined}>
-                    {paragraph}
+                    <LinkedCopy text={paragraph} />
                   </p>
                 </Reveal>
               ))}
@@ -54,7 +75,9 @@ export function About() {
                   className="mt-1 shrink-0 text-sienna"
                   delay={0.2}
                 />
-                {profile.nowLine}
+                <span>
+                  <LinkedCopy text={profile.nowLine} />
+                </span>
               </p>
             </div>
           </Reveal>
