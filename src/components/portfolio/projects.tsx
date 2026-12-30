@@ -43,9 +43,6 @@ export function Projects() {
                 <p className="font-painterly-gentle mt-5 font-display text-2xl italic leading-snug text-haze/95 sm:text-[28px]">
                   {projectsBlurb.copy}
                 </p>
-                <p className="mt-6 max-w-xl text-[13.5px] leading-relaxed text-ink-dim">
-                  {projectsBlurb.note}
-                </p>
               </div>
 
               <div className="shrink-0">

@@ -55,7 +55,7 @@ export const experience: ExperienceItem[] = [
   {
     role: "Founder",
     org: "Defenders Den",
-    period: "Aug 2023 — Present",
+    period: "Aug 2023 — Oct 2026",
     points: [
       "Organically grew a technical security community from 0 to 1,000+ members",
       "Built systems for onboarding, technical education, researcher collaboration and team formation",
@@ -75,16 +75,18 @@ export const experience: ExperienceItem[] = [
       "Coordinated engineering ↔ community communication; ran growth and engagement campaigns",
       "Led in-person workshops as part of GTM strategy",
     ],
+    url: "https://x.com/LoreNetworkxyz",
   },
   {
     role: "Founding Member & Product Strategist",
     org: "Cicada",
-    period: "Apr 2024 — Present",
+    period: "Apr 2024 — Mar 2026",
     points: [
       "Interviewed security researchers to map workflows, pain points and product requirements for a gamified auditing platform",
       "Built contributor feedback loops connecting researchers and community to product development",
       "Contributed to 0→1 product strategy and experimentation",
     ],
+    url: "https://x.com/cicada_HQ",
   },
   {
     role: "Volunteer Lead",
@@ -258,7 +260,6 @@ export const projectsBlurb = {
   heading: "The rest of the work lives in one place",
   copy: "Security tools, AI-powered products, community platforms, DeFi experiments — I keep the full project log on a single Notion page: what was built, why, and what it does.",
   cta: "Open the project log",
-  note: "Selected public work — Cobra Audits, the AI Safety Handbook, Defenders Den — is linked in the sections above.",
 };
 
 /* ---------------- Nav ---------------- */
