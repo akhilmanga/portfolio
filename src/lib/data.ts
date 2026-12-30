@@ -111,14 +111,12 @@ export const training = [
 ];
 
 export const toolkit = [
+  "Cursor",
   "Codex",
   "Claude",
-  "Google AI Studio",
-  "NotebookLM",
   "Notion",
   "Discord",
-  "Telegram",
-  "Framer",
+  "Slack",
 ];
 
 /* ---------------- Security research ---------------- */

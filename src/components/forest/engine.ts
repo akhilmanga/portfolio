@@ -65,6 +65,7 @@ void main() {
   if (uArches > 0.5 && scale.y < 1.0) {
     uv.y += (1.0 - scale.y / 1.075) * 0.32;
   }
+  vec2 coverUv = uv;
   float archFade = 1.0;
   // On portrait screens, show the full landscape below the heading.
   if (uArches > 0.5 && screenAspect < 1.0) {
@@ -72,6 +73,8 @@ void main() {
     float bandHeight = screenAspect / uImageAspect / visibleWidth;
     if (bandHeight < 0.85) {
       float centerY = 0.025 + bandHeight * 0.5;
+      // Day theme lifts the landscape so the arches sit behind the heading.
+      if (uDay > 0.5) centerY = 0.34 + bandHeight * 0.18;
       uv = vec2((vUv.x - 0.5) * visibleWidth + 0.5, (vUv.y - centerY) / bandHeight + 0.5);
       archFade = smoothstep(0.0, 0.10, uv.y) * (1.0 - smoothstep(0.86, 1.0, uv.y));
     }
@@ -133,6 +136,16 @@ void main() {
   }
 
   vec3 c = texture2D(uTexture, clamp(uv, 0.001, 0.999)).rgb;
+  if (uDay > 0.5) {
+    vec2 px = vec2(1.2) / max(uResolution, vec2(1.0));
+    vec3 blur = (
+      texture2D(uTexture, clamp(uv + vec2(px.x, 0.0), 0.001, 0.999)).rgb +
+      texture2D(uTexture, clamp(uv - vec2(px.x, 0.0), 0.001, 0.999)).rgb +
+      texture2D(uTexture, clamp(uv + vec2(0.0, px.y), 0.001, 0.999)).rgb +
+      texture2D(uTexture, clamp(uv - vec2(0.0, px.y), 0.001, 0.999)).rgb
+    ) * 0.25;
+    c = clamp(c + (c - blur) * mix(0.34, 0.62, uArches), 0.0, 1.0);
+  }
   vec3 natural = c;
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   vec3 emerald = vec3(l * 0.30, l * 1.02, l * 0.53);
@@ -164,7 +177,7 @@ void main() {
     c = mix(vec3(dayL), natural, 1.22);
     c = (c - 0.5) * 1.14 + 0.48;
     c *= vec3(0.98, 1.03, 0.99);
-    c = mix(c, vec3(0.78, 0.88, 0.84), smoothstep(0.42, 0.9, mist) * 0.10 * mistBand);
+    c = mix(c, vec3(0.78, 0.88, 0.84), smoothstep(0.42, 0.9, mist) * 0.045 * mistBand);
     vec2 dayOrigin = lightOrigin + vec2(uScroll * 0.16 + sin(uTime * 0.11) * 0.025, -uScroll * 0.04);
     vec2 dayLd = vUv - dayOrigin;
     float dayAngle = atan(dayLd.x, -dayLd.y);
@@ -204,11 +217,20 @@ void main() {
     float localShade = 1.0 - smoothstep(0.35, 1.15, length(reading));
     float mobileShade = step(screenAspect, 1.4);
     float shade = mix(0.12 + localShade * 0.80, mix(0.20, 0.90, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
-    if (uDay > 0.5) shade = mix(0.06 + localShade * 0.42, mix(0.12, 0.62, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
+    if (uDay > 0.5) shade = mix(0.03 + localShade * 0.26, mix(0.08, 0.40, smoothstep(0.25, 0.70, vUv.y)), mobileShade);
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) shade = 0.08;
     c = mix(c, shadeColor, shade);
     if (screenAspect < 1.0 && screenAspect / uImageAspect / 0.90 < 0.85) {
-      c = mix(shadeColor, c, archFade);
+      if (uDay > 0.5) {
+        vec3 fill = texture2D(uTexture, clamp(coverUv, 0.001, 0.999)).rgb;
+        float fillL = dot(fill, vec3(0.2126, 0.7152, 0.0722));
+        fill = mix(vec3(fillL), fill, 1.16);
+        fill = (fill - 0.5) * 1.08 + 0.5;
+        fill = mix(fill, shadeColor, 0.16);
+        c = mix(fill, c, archFade);
+      } else {
+        c = mix(shadeColor, c, archFade);
+      }
     }
     float bottomEdge = screenAspect < 1.0 ? 0.10 : 0.25;
     float edges = max(1.0 - smoothstep(0.0, bottomEdge, vUv.y), smoothstep(0.85, 1.0, vUv.y));

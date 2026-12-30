@@ -118,8 +118,8 @@ export function AiSafety() {
 
         {/* Fellowships */}
         <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-dashed border-cream/15 bg-canvas/40 px-6 py-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-ink-dim">
+          <div className="fellowship-strip mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-dashed border-cream/15 bg-canvas/40 px-6 py-5">
+            <p className="fellowship-label font-mono text-[11px] uppercase tracking-[0.26em] text-ink-dim">
               Fellowships of interest
             </p>
             <div className="flex flex-wrap gap-2" aria-label="Fellowships of interest">

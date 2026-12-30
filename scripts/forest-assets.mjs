@@ -30,7 +30,8 @@ for (const name of ["rainforest", "arches", "night", "rainforest-day", "arches-d
   }
   const foliage = ["foliage-left", "foliage-right", "canopy"].includes(name);
   if (!source) source = foliage ? path.join(root, "assets/forest", `${name}.webp`) : path.join(root, "assets/forest", `${name}.jpg`);
-  const hash = createHash("sha256").update(await fs.readFile(source)).update("v3-cinema").digest("hex");
+  const dayPhoto = name.endsWith("-day");
+  const hash = createHash("sha256").update(await fs.readFile(source)).update(dayPhoto ? "v4-day-detail" : "v3-cinema").digest("hex");
   const old = previous[name];
   if (old && old.hash === hash) {
     const files = [...old.webp, ...old.avif];
@@ -60,11 +61,13 @@ for (const name of ["rainforest", "arches", "night", "rainforest-day", "arches-d
       const dest = path.join(out, file);
       let pipeline = sharp(source).rotate();
       if (width > meta.width) {
-        pipeline = pipeline
-          .resize({ width, kernel: "lanczos3" })
-          .sharpen({ sigma: 0.7, m1: 0.5, m2: 1.8 });
+        pipeline = pipeline.resize({ width, kernel: "lanczos3" });
+        pipeline = dayPhoto
+          ? pipeline.modulate({ saturation: 1.08 }).linear(1.14, -12).sharpen({ sigma: 1.2, m1: 0.95, m2: 2.5 })
+          : pipeline.sharpen({ sigma: 0.7, m1: 0.5, m2: 1.8 });
       } else {
         pipeline = pipeline.resize({ width, withoutEnlargement: true });
+        if (dayPhoto) pipeline = pipeline.sharpen({ sigma: 0.65, m1: 0.45, m2: 1.5 });
       }
       if (format === "webp") await pipeline.webp({ quality: width >= 2560 ? 80 : 84, effort: 4 }).toFile(dest);
       else await pipeline.avif({ quality: width >= 2560 ? 52 : 58, effort: 3 }).toFile(dest);

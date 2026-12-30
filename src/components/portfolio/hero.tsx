@@ -51,7 +51,7 @@ export function Hero() {
       </motion.div>
 
       <motion.div
-        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-5 pb-28 pt-32 text-center sm:px-8"
+        className="hero-copy relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-5 pb-28 pt-32 text-center sm:px-8"
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
       >
         <p className="hero-enter hero-enter-0 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-haze">

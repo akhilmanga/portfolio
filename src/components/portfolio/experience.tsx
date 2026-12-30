@@ -44,11 +44,11 @@ export function Experience() {
             {/* painted spine */}
             <div
               aria-hidden="true"
-              className="absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-moss/50 via-cream/15 to-transparent"
+              className="experience-spine absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-moss/50 via-cream/15 to-transparent"
             />
             <div
               aria-hidden="true"
-              className="experience-progress absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-moss via-moss/70 to-moss/20"
+              className="experience-progress experience-spine absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-moss via-moss/70 to-moss/20"
             />
             <ol className="space-y-10">
               {experience.map((item, i) => (
@@ -56,7 +56,7 @@ export function Experience() {
                   {/* impasto dab dot pops in like a dab of paint */}
                   <motion.span
                     aria-hidden="true"
-                    className="absolute left-0 top-1.5 h-[15px] w-[15px] rounded-[62%_38%_55%_45%] shadow-[0_0_14px_rgba(0,0,0,0.45)]"
+                    className="experience-dot absolute left-0 top-1.5 h-[15px] w-[15px] rounded-[62%_38%_55%_45%] shadow-[0_0_14px_rgba(0,0,0,0.45)]"
                     style={{
                       background: `linear-gradient(135deg, ${dabColors[i % dabColors.length]}, color-mix(in srgb, ${dabColors[i % dabColors.length]} 45%, #a7f3d0))`,
                     }}
